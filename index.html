@@ -37,7 +37,7 @@
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,11,10,.96);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom);transform:translateZ(0)}
 .tabbar button{background:none;border:0;color:var(--muted);font:600 11px var(--hud);letter-spacing:.12em;text-transform:uppercase;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .tabbar button.on{color:var(--amber)}
-.tabbar .tplus span{display:block;width:34px;height:24px;line-height:22px;background:var(--amber);color:#1a1200;font-size:20px;font-weight:700}
+.tabbar .tplus span{display:flex;align-items:center;justify-content:center;width:34px;height:24px;background:var(--amber);color:#1a1200}.tabbar .tplus span svg{display:block}
 body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hstat{width:100%;display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--line);padding:10px 12px;color:var(--text);text-align:left}
 .hstat b{font:700 18px var(--hud);letter-spacing:.06em}
@@ -638,7 +638,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v45';
+const APP_VERSION = 'cf-v46';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1662,7 +1662,7 @@ function tabbar(){
   const hide = !B || !connected() || route === 'session' || route === 'connect';
   document.body.classList.toggle('has-tabs', !hide); el.style.display = hide ? 'none' : '';
   if (hide) return; const cur = TAB_OF[route] || '';
-  el.innerHTML = TABS.map(([r, l, d]) => r === '+' ? `<button class="tplus ${cur === '+' ? 'on' : ''}" data-a="log-sheet" aria-label="Log"><span>＋</span>${l}</button>`
+  el.innerHTML = TABS.map(([r, l, d]) => r === '+' ? `<button class="tplus ${cur === '+' ? 'on' : ''}" data-a="log-sheet" aria-label="Log"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span>${l}</button>`
     : `<button class="${cur === r ? 'on' : ''}" ${r === 'progress' ? 'data-a="prog-open"' : `data-a="go" data-v="${r}"`}><svg viewBox="0 0 24 24" width="20" height="20"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>${l}</button>`).join('');
 }
 
