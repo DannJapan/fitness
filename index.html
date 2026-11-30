@@ -607,7 +607,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v39';
+const APP_VERSION = 'cf-v42';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2143,12 +2143,16 @@ const DEFAULT_PRESETS = [
   { name: 'RMC press-up', phases: [{ label: 'DOWN', s: 2 }], voice: 'press', rmc: true },
   { name: 'RMC sit-up', phases: [{ label: 'UP', s: 2 }], voice: 'situp', rmc: true },
   { name: 'Deadbugs', phases: [{ label: 'DOWN', s: 2, f: 586 }, { label: 'UP', s: 2, f: 1172 }], voice: 'downcount', rmc: true, max: 24 },
+  { name: 'Single-leg glute bridge', phases: [{ label: 'UP', s: 1, f: 1172 }, { label: 'SQUEEZE', s: 2, f: 880 }, { label: 'DOWN', s: 2, f: 586 }], voice: 'bridge', countAt: 1, rmc: true },
+  { name: 'Bird dog', phases: [{ label: 'REACH', s: 2, f: 1172 }, { label: 'HOLD', s: 3, f: 880 }, { label: 'RETURN', s: 2, f: 586 }], voice: 'birddog', countAt: 1, rmc: true },
   { name: 'Slow tempo 3-1-1', phases: [{ label: 'DOWN', s: 3 }, { label: 'HOLD', s: 1 }, { label: 'UP', s: 1 }] }
 ];
 // v2: press-up preset fixed to one beep per rep (matches the test audio)
 let presets = store.get('cf_presets_v2', null) || JSON.parse(JSON.stringify(DEFAULT_PRESETS));
 // new built-in presets appear for existing users too
-DEFAULT_PRESETS.forEach((d, i) => { if (!presets.some(p => p.name.toLowerCase() === d.name.toLowerCase())) presets.splice(Math.min(i, presets.length), 0, JSON.parse(JSON.stringify(d))); });
+DEFAULT_PRESETS.forEach((d, i) => { const ex = presets.find(p => p.name.toLowerCase() === d.name.toLowerCase());
+  if (!ex) presets.splice(Math.min(i, presets.length), 0, JSON.parse(JSON.stringify(d)));
+  else if ((d.voice === 'bridge' || d.voice === 'birddog') && (!ex.voice || ex.voice === 'count')) Object.assign(ex, { voice: d.voice, countAt: d.countAt, rmc: true }); });
 let settings = Object.assign({ lead: 3, setup: 6, audioMode: 'mix', voice: true, cueVol: 1.5 }, store.get('barker_settings', {}));
 if (!['mix', 'pause'].includes(settings.audioMode)) settings.audioMode = 'mix';   // 'duck' removed (iPhone treats it as mix)
 function saveSettings(){ store.set('barker_settings', settings); }
@@ -2216,7 +2220,7 @@ function vSettings(){
   <p class="muted small" style="line-height:1.5;margin-top:0">Each phase beeps when it starts. Pull-up: beep every 2 s (up, down) with counts. Press-up: one beep per rep every 2 s. Deadbugs: same pace as pull-ups; low beep to lower, higher beep to bring back, "Down" then the count, stopping at 24.</p>
   <div id="presets">${presets.map((p, i) => `<div class="preset">
     <input class="inp" style="width:100%;text-align:left;margin-bottom:6px" data-p="${i}" data-pf="name" value="${esc(p.name)}">
-    <div class="row small muted" style="margin-bottom:6px">Stop after <input class="inp" style="width:64px" inputmode="numeric" data-p="${i}" data-pf="max" value="${esc(p.max || '')}" placeholder="—"> reps${p.voice ? ' · voice: ' + esc(p.voice === 'downcount' ? '"down", count' : p.voice === 'pull' ? 'count, "down"' : 'count') : ''}</div>
+    <div class="row small muted" style="margin-bottom:6px">Stop after <input class="inp" style="width:64px" inputmode="numeric" data-p="${i}" data-pf="max" value="${esc(p.max || '')}" placeholder="—"> reps${p.voice ? ' · voice: ' + esc(p.voice === 'downcount' ? '"down", count' : (p.voice === 'count' || p.voice === 'bridge' || p.voice === 'birddog') ? 'count on ' + String((p.phases[p.countAt || 0] || {}).label || '').toLowerCase() : p.voice === 'pull' ? 'count, "down"' : 'count') : ''}</div>
     ${p.phases.map((ph, k) => `<div class="ph"><input class="inp" style="width:100%;text-align:left" data-p="${i}" data-k="${k}" data-pf="label" value="${esc(ph.label)}">
       <input class="inp" style="width:100%" inputmode="decimal" data-p="${i}" data-k="${k}" data-pf="s" value="${esc(ph.s)}">
       <button class="mini" data-a="ph-del" data-p="${i}" data-k="${k}">✕</button></div>`).join('')}
@@ -2523,7 +2527,9 @@ const VOICE_KIT = {
   pull: { say: 'pull', testMax: 16, end: ['drop_off'] },
   press: { say: 'push', testMax: 60, end: ['stop', 'stand_up'] },
   situp: { say: 'sit', testMax: 85, end: ['stop'] },
-  downcount: { say: 'deadbug', testMax: 0, end: ['stop'] }
+  downcount: { say: 'deadbug', testMax: 0, end: ['stop'] },
+  bridge: { say: 'bridge', testMax: 0, end: ['stop'], count: true, sides: true },
+  birddog: { say: 'birddog', testMax: 0, end: ['stop'], count: true, sides: true }
 };
 function cadDefaultTarget(){
   const cs = curSetForCad(), P = presets[cad.preset] || {};
@@ -2548,7 +2554,7 @@ function cadOpen(presetName, i, mode, testKind){
   let k = presets.findIndex(p => p.name.toLowerCase() === String(presetName || '').toLowerCase());
   cad.preset = k >= 0 ? k : 0; sel.value = cad.preset; sel.disabled = cad.mode === 'test';
   cad.link = cad.mode === 'set' ? { i: Number(i) } : null;
-  cad.reps = 0; cad.started = false; cad.done = false;
+  cad.reps = 0; cad.started = false; cad.done = false; cad.sideB = false;
   cad.goal = cad.mode === 'test' ? 'test' : (cad.mode === 'free' && settings.cadGoal === 'test' ? 'test' : 'target');
   cad.tgt = cadDefaultTarget(); cadUI(); cadGoalUI();
   const cs = curSetForCad();
@@ -2611,7 +2617,8 @@ async function cadStart(){
       const maxReps = cad.goal === 'target' ? num(cad.tgt) : cadTestMax();
       if (maxReps && rep > maxReps) {
         // finished: final commands (or a closing beep), then stop
-        let t2 = cad.next; const endClips = cad.test ? cad.test.end : (kit ? kit.end : ['stop']);
+        let t2 = cad.next; let endClips = cad.test ? cad.test.end : (kit ? kit.end : ['stop']);
+        if (kit && kit.sides && !cad.sideB && voice.map && voice.map.change_sides) { endClips = endClips.concat(['change_sides']); cad.sideB = true; }
         if (voiced) endClips.forEach(n => { playClip(n, t2, cad.bag); t2 += clipLen(n) + 0.4; });
         else { beep(1568, t2, .15, .25, cad.bag); beep(1568, t2 + .25, .3, .25, cad.bag); t2 += .6; }
         cad.endAt = t2 + 0.3; cad.capped = true; break;
@@ -2626,6 +2633,8 @@ async function cadStart(){
         else { playClip(numClip(rep), cad.next + 1.0, cad.bag); cad.events.push({ at: cad.next + 1.0, rep }); }
       } else if (voiced && P.voice === 'press') {
         playClip(numClip(rep), cad.next + 0.8, cad.bag); cad.events.push({ at: cad.next + 0.8, rep });
+      } else if (voiced && (P.voice === 'count' || (kit && kit.count))) {
+        if (cad.phase === (P.countAt || 0)) { const off = Math.min(0.3, dur * 0.2); playClip(numClip(rep), cad.next + off, cad.bag); cad.events.push({ at: cad.next + off, rep }); }
       } else if (voiced && P.voice === 'situp') {
         const off = Math.min(0.8, dur * 0.4); playClip(numClip(rep), cad.next + off, cad.bag); cad.events.push({ at: cad.next + off, rep });
       } else if (cad.phase === L - 1) {
