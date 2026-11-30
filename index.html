@@ -10,6 +10,17 @@
 <meta name="apple-mobile-web-app-title" content="Commando Fit">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1080x2340.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/launch-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/launch/launch-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/launch/launch-750x1334.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>Commando Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +71,19 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .opseg button.on{color:var(--amber);border-bottom-color:var(--amber)}
 .trest{padding:14px 4px;font:600 15px var(--hud);letter-spacing:.06em;color:var(--muted)}
 .zenc .zlist{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}.zenc .zlist span{font-size:12px;border:1px solid var(--line2);padding:2px 7px;color:var(--muted)}
+#boot{position:fixed;inset:0;z-index:200;background:#070807;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transition:opacity .45s;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
+#boot.out{opacity:0;pointer-events:none}
+#boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,7,0) 30%,rgba(7,8,7,.75) 58%,#070807 82%),url('photos/boot-bg.webp') 18% 0/cover no-repeat;animation:bootbg 1.2s ease-out both}
+@keyframes bootbg{from{opacity:0}to{opacity:1}}
+#boot .bcore{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px;margin-top:calc(58vh - 15vw)}
+#boot img{width:30vw;max-width:132px;position:relative;border-radius:22%;animation:bootin .7s ease-out both}
+@keyframes bootin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#boot .bword{margin-top:18px;font:700 26px/1 Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.22em;color:#f3f4f1;padding-left:.22em}
+#boot .bbar{width:34vw;max-width:150px;height:2px;background:#1b2526;margin:14px 0 12px}#boot .bbar i{display:block;height:100%;width:0;background:#6fd3e6;transition:width .35s ease}
+#boot .bstat{font:600 11px Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8fdcea;min-height:14px}
+#boot .bmot{margin-top:26px;font:700 13px Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.2em;color:#f2b632;min-height:16px}
+#boot .bq{margin-top:6px;font:400 14px/1.45 Inter,sans-serif;color:#b9c2be;min-height:42px}
+#boot .bskip{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);font:600 10px Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.24em;color:#4d5650;text-align:center}#boot .bskip small{display:block;margin-top:6px;font:400 9px Inter,sans-serif;letter-spacing:.02em;color:#3d4540}
 #zen.zov{z-index:95;display:flex}
 #zen .zprog{height:3px;background:var(--line)}#zen .zprog i{display:block;height:100%;width:0;background:var(--green-hi)}
 #zen .ztitle{font-family:var(--head);font-weight:600;font-size:14px;color:var(--muted)}
@@ -557,6 +581,13 @@ body.typing #rest{display:none!important}
 </style>
 </head>
 <body>
+<div id="boot"><div class="bcore"><img src="icons/icon-192.png" alt=""><div class="bword">COMMANDO FIT</div>
+  <div class="bbar"><i id="bootBar"></i></div><div class="bstat" id="bootStat">// ESTABLISHING SECURE LINK</div>
+  <div class="bmot" id="bootMot"></div><div class="bq" id="bootQ"></div></div><div class="bskip">TAP TO SKIP<small>Photo: LPhot Daniel Shepherd / MOD © Crown copyright</small></div></div>
+<script>(function(){ try { var g = function(k){ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
+  var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var set = g('barker_settings') || {}, cached = !!g('barker_boot'), daily = set.bootDaily && g('cf_boot_day') !== day;
+  if (cached && !daily) { var b = document.getElementById('boot'); b.parentNode.removeChild(b); } } catch (e) {} })();</script>
 <header class="top"><div class="wrap">
   <img src="icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:7px"><div class="brand">COMMANDO FIT<small>Training log</small></div>
   <div class="spacer"></div>
@@ -607,7 +638,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v42';
+const APP_VERSION = 'cf-v44';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -724,6 +755,26 @@ function ensureSitups(){
   store.set('barker_boot', B);
   setTimeout(() => toast('Decline sit-ups added to ' + tn + ': 3 × 18'), 800);
 }
+// boot screen: waits for the first data, or plays once a day (Settings)
+const BOOT = { el: document.getElementById('boot'), t0: Date.now(), done: false };
+function bootType(el, txt, ms){ if (!el) return; let i = 0; const tick = () => { if (BOOT.done) return; el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, ms); }; tick(); }
+function bootRun(){
+  if (!BOOT.el) return;
+  const day = Math.floor(new Date(todayStr() + 'T00:00:00').getTime() / 864e5), sp = SPIRIT[day % SPIRIT.length], q = sp[2][Math.floor(day / SPIRIT.length) % sp[2].length];
+  const bar = $('#bootBar'), stat = $('#bootStat');
+  setTimeout(() => { if (bar) bar.style.width = B ? '70%' : '35%'; }, 60);
+  setTimeout(() => { bootType($('#bootMot'), '// ' + sp[1].toUpperCase(), 28); }, 250);
+  setTimeout(() => { bootType($('#bootQ'), q, 8); }, 450);
+  if (!B) { const lines = ['// ESTABLISHING SECURE LINK', '// AUTHENTICATING', '// SYNCING TRAINING RECORD']; let k = 0;
+    BOOT.iv = setInterval(() => { k = (k + 1) % lines.length; if (stat && !BOOT.done) stat.textContent = lines[k]; if (bar && !BOOT.done) bar.style.width = Math.min(90, parseFloat(bar.style.width || '35') + 12) + '%'; }, 1100); }
+  else { store.set('cf_boot_day', todayStr()); setTimeout(() => { if (stat) stat.textContent = '// LINK ESTABLISHED'; }, 700); setTimeout(bootEnd, 2000); }
+  BOOT.el.addEventListener('click', bootEnd);
+}
+function bootEnd(){
+  if (!BOOT.el || BOOT.done) return; BOOT.done = true; clearInterval(BOOT.iv);
+  const bar = $('#bootBar'), stat = $('#bootStat'); if (bar) bar.style.width = '100%'; if (stat && B) stat.textContent = '// LINK ESTABLISHED';
+  const el = BOOT.el; setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 500); }, B ? 260 : 0); BOOT.el = null;
+}
 async function refreshBoot(){
   try {
     const b = await call('getBootstrap');
@@ -732,6 +783,7 @@ async function refreshBoot(){
     rankNotice2();
     setTimeout(() => { if (['home', 'ops'].includes(route) && !$('#promo.show') && !$('#modal.show')) opsCheck(); }, 600);
     if (first || route === 'home') render();
+    if (BOOT.el) setTimeout(bootEnd, Math.max(0, 900 - (Date.now() - BOOT.t0)));
     $('#phase').textContent = B.phase; $('#phase').className = 'badge ' + B.phase;
   } catch (e) {
     console.log('boot failed', e);
@@ -2214,7 +2266,8 @@ function vSettings(){
     <div class="hint">Boosts beeps and voice above your music (up to the phone's maximum). A limiter stops it distorting at high settings. 200–300% for heavy music.</div>
     <div class="row" style="margin-top:10px"><button class="btn sm" data-a="test-audio">▶ Test sound</button>
       <button class="btn sm" data-a="voice-toggle">Voice: ${settings.voice !== false ? 'on' : 'off'}</button>
-      <button class="btn sm" data-a="zen-mute">Stretch music: ${zenMuted() ? 'off' : 'on'}</button></div>
+      <button class="btn sm" data-a="zen-mute">Stretch music: ${zenMuted() ? 'off' : 'on'}</button>
+      <button class="btn sm" data-a="boot-toggle">Daily boot screen: ${settings.bootDaily ? 'on' : 'off'}</button></div>
   </section>
   <section><div class="label">Cadence presets</div>
   <p class="muted small" style="line-height:1.5;margin-top:0">Each phase beeps when it starts. Pull-up: beep every 2 s (up, down) with counts. Press-up: one beep per rep every 2 s. Deadbugs: same pace as pull-ups; low beep to lower, higher beep to bring back, "Down" then the count, stopping at 24.</p>
@@ -2829,6 +2882,7 @@ document.addEventListener('click', e => {
     case 'cad-goal': if (cad.running || (cad.started && !cad.done)) break; cad.goal = v; if (cad.mode === 'free') { settings.cadGoal = v; saveSettings(); } cadGoalUI(); break;
     case 'cad-tgt': if (cad.running || (cad.started && !cad.done)) break; cad.tgt = Math.max(1, Math.min(200, (num(cad.tgt) || 0) + Number(v))); if (cad.mode === 'free') { settings.cadTgt = cad.tgt; saveSettings(); } cad.goal = 'target'; cadGoalUI(); break;
     case 'am': settings.audioMode = v; saveSettings(); resetAudio(); render(); break;
+    case 'boot-toggle': settings.bootDaily = !settings.bootDaily; saveSettings(); render(); break;
     case 'voice-toggle': settings.voice = settings.voice === false; saveSettings(); render(); break;
     case 'test-audio': { const a = audio(); loadVoice(); setTimeout(() => { const t = a.currentTime + 0.05; beep(RMC_BEEP.f, t, RMC_BEEP.d, .3); playClip('n01', t + 0.8); beep(RMC_BEEP.f, t + 2, RMC_BEEP.d, .3); playClip('n02', t + 2.8); }, voice.buf ? 0 : 1200); break; }
     case 'ov-add': {
@@ -3602,7 +3656,8 @@ document.addEventListener('visibilitychange', () => {
   if (connected()) flush();
 });
 if (S) route = 'session';
-render(); updateSync();
+render(); updateSync(); bootRun();
+if (!connected()) setTimeout(bootEnd, 1200); else setTimeout(() => { if (!B) bootEnd(); }, 9000);
 if (connected()) refreshBoot().then(flush);
 setInterval(() => { if (route === 'session' && document.activeElement.tagName !== 'INPUT') { const m = document.querySelector('.line-title .muted'); if (m && S) m.textContent = S.start_time + ' · ' + Math.round((Date.now() - S.start_ms) / 60000) + ' min'; } }, 30000);
 </script>
