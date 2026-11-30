@@ -75,11 +75,11 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #boot.out{opacity:0;pointer-events:none}
 #boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,7,0) 30%,rgba(7,8,7,.75) 58%,#070807 82%),url('photos/boot-bg.webp') 18% 0/cover no-repeat;animation:bootbg 1.2s ease-out both}
 @keyframes bootbg{from{opacity:0}to{opacity:1}}
-#boot .bcore{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px;margin-top:calc(58vh - 15vw)}
-#boot img{width:30vw;max-width:132px;position:relative;border-radius:22%;animation:bootin .7s ease-out both}
+#boot .bcore{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:340px;margin-top:calc(58vh - 22vw)}
+#boot img{width:46vw;max-width:210px;position:relative;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));animation:bootin .7s ease-out both}
 @keyframes bootin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 #boot .bword{margin-top:18px;font:700 26px/1 Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.22em;color:#f3f4f1;padding-left:.22em}
-#boot .bbar{width:34vw;max-width:150px;height:2px;background:#1b2526;margin:14px 0 12px}#boot .bbar i{display:block;height:100%;width:0;background:#6fd3e6;transition:width .35s ease}
+#boot .bbar{width:34vw;max-width:150px;height:2px;background:#1b2526;margin:18px 0 12px}#boot .bbar i{display:block;height:100%;width:0;background:#6fd3e6;transition:width .35s ease}
 #boot .bstat{font:600 11px Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8fdcea;min-height:14px}
 #boot .bmot{margin-top:26px;font:700 13px Rajdhani,'Space Grotesk',sans-serif;letter-spacing:.2em;color:#f2b632;min-height:16px}
 #boot .bq{margin-top:6px;font:400 14px/1.45 Inter,sans-serif;color:#b9c2be;min-height:42px}
@@ -581,7 +581,7 @@ body.typing #rest{display:none!important}
 </style>
 </head>
 <body>
-<div id="boot"><div class="bcore"><img src="icons/icon-192.png" alt=""><div class="bword">COMMANDO FIT</div>
+<div id="boot"><div class="bcore"><img src="icons/mark.webp" alt="Commando Fit">
   <div class="bbar"><i id="bootBar"></i></div><div class="bstat" id="bootStat">// ESTABLISHING SECURE LINK</div>
   <div class="bmot" id="bootMot"></div><div class="bq" id="bootQ"></div></div><div class="bskip">TAP TO SKIP<small>Photo: LPhot Daniel Shepherd / MOD © Crown copyright</small></div></div>
 <script>(function(){ try { var g = function(k){ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
@@ -589,7 +589,7 @@ body.typing #rest{display:none!important}
   var set = g('barker_settings') || {}, cached = !!g('barker_boot'), daily = set.bootDaily && g('cf_boot_day') !== day;
   if (cached && !daily) { var b = document.getElementById('boot'); b.parentNode.removeChild(b); } } catch (e) {} })();</script>
 <header class="top"><div class="wrap">
-  <img src="icons/icon-192.png" alt="" style="width:30px;height:30px;border-radius:7px"><div class="brand">COMMANDO FIT<small>Training log</small></div>
+  <img src="icons/mark-sm.png" alt="" style="width:36px;height:auto"><div class="brand">COMMANDO FIT<small>Training log</small></div>
   <div class="spacer"></div>
   <span id="phase" class="badge">—</span>
   <span id="sync" class="sync"></span>
@@ -638,7 +638,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v44';
+const APP_VERSION = 'cf-v45';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
