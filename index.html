@@ -104,6 +104,8 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pdd{position:relative}.pdd>button span{font-size:11px;margin-left:2px}
 .pdm{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--s2);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .pdd.open .pdm{display:block}.pdm button{border:0;border-bottom:1px solid var(--line);text-align:left;padding:12px 12px}.pdm button:last-child{border-bottom:0}
+.local .pick{display:none!important}
+.tabbar.t4{grid-template-columns:repeat(4,1fr)}
 .opsbar{display:flex;align-items:center;gap:10px;padding:10px 0}.opsbar span{font-size:12px;color:var(--muted)}
 .tops .thead{display:inline-block;background:#f2f6f8;color:#05090c;font:700 18px/1 var(--hud);letter-spacing:.06em;padding:6px 10px 4px;margin:8px 0 8px}
 .tops .tobj{font:500 14px/1.45 var(--hud);letter-spacing:.04em;color:#cfe3e8;margin-bottom:10px}.tops .tobj b{color:#fff}
@@ -584,7 +586,7 @@ body.typing #rest{display:none!important}
 <div id="boot"><div class="bcore"><img src="icons/mark.webp" alt="Commando Fit">
   <div class="bbar"><i id="bootBar"></i></div><div class="bstat" id="bootStat">// ESTABLISHING SECURE LINK</div>
   <div class="bmot" id="bootMot"></div><div class="bq" id="bootQ"></div></div><div class="bskip">TAP TO SKIP<small>Photo: LPhot Daniel Shepherd / MOD © Crown copyright</small></div></div>
-<script>(function(){ try { var g = function(k){ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
+<script>(function(){ try { var g = function(k){ var v = localStorage.getItem((window.LOCAL_NS || '') + k); return v ? JSON.parse(v) : null; };
   var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   var set = g('barker_settings') || {}, cached = !!g('barker_boot'), daily = set.bootDaily && g('cf_boot_day') !== day;
   if (cached && !daily) { var b = document.getElementById('boot'); b.parentNode.removeChild(b); } } catch (e) {} })();</script>
@@ -638,7 +640,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v46';
+const APP_VERSION = 'cf-v47';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -661,9 +663,9 @@ function fmtTime(sec){
 }
 const num = v => (v === '' || v === null || v === undefined || isNaN(Number(v))) ? '' : Number(v);
 const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
-  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem((window.LOCAL_NS || '') + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem((window.LOCAL_NS || '') + k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del(k){ try { localStorage.removeItem((window.LOCAL_NS || '') + k); } catch(e){} }
 };
 function toast(msg, err){ const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2600); }
 function daysUntil(d){ const a = new Date(todayStr() + 'T00:00:00'), b = new Date(d + 'T00:00:00'); return Math.round((b - a) / 864e5); }
@@ -1511,6 +1513,7 @@ function opsAchievements(){
 }
 let opsQueue = [];
 function opsCheck(){
+  if (CAMPAIGN.off) return;
   if (!B || !B.history) return;
   const seen = store.get('cf_ops_seen', null), all = opsAchievements();
   if (!seen) { const s = {}; all.forEach(a => s[a.k] = 1); store.set('cf_ops_seen', s); return; }     // first run: nothing to celebrate retroactively
@@ -1557,6 +1560,7 @@ function vHome(){
 }
 // campaign: sector countdown, recommended run, 3 weekly runs
 function vCampaignBox(){
+  if (CAMPAIGN.off) return '';
   const S2 = campaignState(), c = CAMPAIGN;
   if (S2.ended) return `<button class="cbox" data-a="go" data-v="ops"><div class="ch2"><span>OP ${esc(c.short)} // COMPLETE</span><span>${S2.done}/${S2.total}</span></div><div class="crec">${S2.result === 'gold' ? 'Medal with clasp' : S2.result === 'medal' ? 'Campaign medal' : 'No medal this time'} · Debrief ›</div></button>`;
   const open = S2.started ? S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed') : S2.ms.filter(m => m.week === 0);
@@ -1593,7 +1597,7 @@ function vTodayOps(){
   const hasRest = items.some(x => /^rest/i.test(x));
   const restMsg = hasRest ? '<div class="trest">Rest day. Stand easy: the streak holds.</div>' : '';
   const main = infos.find(f => !f.done) || null;
-  const S2 = campaignState(), live = S2.started && !S2.ended;
+  const S2 = campaignState(), live = !CAMPAIGN.off && S2.started && !S2.ended;
   const objFor = f => { if (!live || f.kind !== 'run') return '';
     const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed');
     const want = /interval/i.test(f.v) ? 'intervals' : /long/i.test(f.v) ? 'long' : /stride/i.test(f.v) ? 'strides' : 'easy';
@@ -1660,9 +1664,9 @@ const TAB_OF = { home: 'home', ops: 'ops', progress: 'progress', more: 'more', r
 function tabbar(){
   const el = $('#tabs'); if (!el) return;
   const hide = !B || !connected() || route === 'session' || route === 'connect';
-  document.body.classList.toggle('has-tabs', !hide); el.style.display = hide ? 'none' : '';
+  document.body.classList.toggle('has-tabs', !hide); el.style.display = hide ? 'none' : ''; el.classList.toggle('t4', !!CAMPAIGN.off);
   if (hide) return; const cur = TAB_OF[route] || '';
-  el.innerHTML = TABS.map(([r, l, d]) => r === '+' ? `<button class="tplus ${cur === '+' ? 'on' : ''}" data-a="log-sheet" aria-label="Log"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span>${l}</button>`
+  el.innerHTML = TABS.filter(t => !(CAMPAIGN.off && t[0] === 'ops')).map(([r, l, d]) => r === '+' ? `<button class="tplus ${cur === '+' ? 'on' : ''}" data-a="log-sheet" aria-label="Log"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span>${l}</button>`
     : `<button class="${cur === r ? 'on' : ''}" ${r === 'progress' ? 'data-a="prog-open"' : `data-a="go" data-v="${r}"`}><svg viewBox="0 0 24 24" width="20" height="20"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>${l}</button>`).join('');
 }
 
@@ -2284,13 +2288,13 @@ function vSettings(){
   <div class="f"><label>Countdown beeps (non-voice)</label><input id="leadIn" inputmode="numeric" value="${esc(settings.lead)}"></div></div>
   <div class="hint">Start → "Push-up cadence" → "Adopt the position" → this many seconds → "Stand by" → 3, 2, 1.</div></section>
   <section><div class="label">Weekly schedule</div><button class="btn block" data-a="go" data-v="schedule">Edit week and one-off days</button></section>
-  ${vNudges()}
+  ${window.LOCAL ? LOCAL.settingsHtml() : vNudges()}
   <section><div class="label">App</div><div class="card small"><span class="muted">Version ${esc(APP_VERSION)}</span>
-    <div class="big-btns"><button class="btn" data-a="app-update">Check for update</button><button class="btn" data-a="app-backup">Back up my sheet</button></div>
+    <div class="big-btns"><button class="btn" data-a="app-update">Check for update</button>${window.LOCAL ? '' : '<button class="btn" data-a="app-backup">Back up my sheet</button>'}</div>
     <div class="hint" style="margin-top:10px">Photos via Wikimedia Commons, photographers credited on each picture. UK Ministry of Defence photos © Crown copyright, licensed under the Open Government Licence v3.0; briefing hologram photos by LPhot Hutchins and AS1 Amber Mayall RAF / MOD © Crown copyright; U.S. military photos are in the public domain. This app is a personal project and is not affiliated with or endorsed by the Royal Marines or the MOD.</div>
-    <div class="hint">Back up saves a dated copy of your whole training log to your Google Drive.</div></div></section>
-  <section><div class="label">Sheet link</div><div class="card small"><div class="muted" style="word-break:break-all">${esc(cfg.url)}</div>
-    <div class="row" style="margin-top:10px"><button class="btn sm" data-a="go" data-v="connect">Change link or passphrase</button></div></div></section>`;
+    ${window.LOCAL ? '' : '<div class="hint">Back up saves a dated copy of your whole training log to your Google Drive.</div>'}</div></section>
+  ${window.LOCAL ? '' : `<section><div class="label">Sheet link</div><div class="card small"><div class="muted" style="word-break:break-all">${esc(cfg.url)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-a="go" data-v="connect">Change link or passphrase</button></div></div></section>`}`;
 }
 
 /* ================= session actions ================= */
