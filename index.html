@@ -1110,6 +1110,7 @@ function campaignState(){
       const own = take(r => r.mission === m.id && r.date >= from, null, m.id);
       if (own) m.run = own;
       else if (m.kind === 'intervals') m.run = take(r => r.date >= from && /interval|tempo/i.test(r.type || ''), null, m.id);
+      else if (m.kind === 'strides') m.run = take(r => r.date >= from && /stride/i.test((r.type || '') + ' ' + (r.notes || '')), null, m.id);
       else if (m.kind === 'long' && m.combat && (m.live = h.events.find(e => e.status === 'done' && e.type === 'Airsoft' && e.date >= mon && e.date >= from && e.date <= sun) || null)) {}
       else if (m.kind === 'long') {
         m.run = take(r => r.date >= from && num(r.s) >= m.min * 48, cand => cand.reduce((a, b) => num(b.s) > num(a.s) ? b : a), m.id);
@@ -1142,6 +1143,7 @@ function gradeOf(m){
   if (m.kind === 'test') { const v = bleepNum(m.bench.result); return v >= bleepNum('9.7') ? 'above' : v > bleepNum('8.5') ? 'met' : 'below'; }
   const s = num(m.run.s) || 0, z = num(m.run.z2p), full = s >= m.min * 57;
   if (m.kind === 'easy') return full ? (z !== '' && z >= 80 ? 'above' : 'met') : 'below';
+  if (m.kind === 'strides') { const o = mlReps(m.run); if (!full) return 'below'; return o && o.of ? (o.n >= o.of ? 'above' : 'met') : /all (6|six)|\[all reps\]/i.test(m.run.notes || '') ? 'above' : 'met'; }
   if (m.kind === 'long') return full && z !== '' && z >= 80 ? 'above' : 'met';
   if (m.kind === 'intervals') { const o = mlReps(m.run); if (o && o.of) return o.n >= o.of && o.even ? 'above' : 'met';
     const pp = mlPast(m.run); if (pp && pp.all && pp.even) return 'above';
@@ -1380,7 +1382,7 @@ function mlSave(m, sp){
   else if (tm && num(st.sp)) { reps = JSON.stringify({ sp: num(st.sp) }); sum = `Treadmill ${kmh(num(st.sp))} km/h, 1%.`; }
   const tags = (all ? ' [all reps]' : '') + (even && sp.mode !== 'strides' ? ' [even]' : '');
   f.notes = [m.name + ': ' + sum + tags, f.notes].filter(Boolean).join(' ').trim();
-  f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Easy' : 'Zone 2';
+  f.run_type = sp.kind === 'intervals' ? 'Intervals' : sp.kind === 'long' ? 'Long' : sp.kind === 'strides' ? 'Strides' : 'Zone 2';
   f.surface = sp.mode === 'shuttle' ? 'Track' : st.sf;
   const p = runPayload(f); p.mission = m.id; p.reps = reps;
   submit('saveRun', p, 'Run');
@@ -1583,6 +1585,7 @@ function aoNode(id){
   const r = m.run, g = m.grade && GRADE[m.grade];
   const why = !m.done ? '' : m.live && m.combat ? `Combat day: ${esc(m.live.name || 'airsoft')}, ${num(m.live.duration_h) || '?'} h in the field. Standard 3 h, above 5 h.` : m.live ? 'Live exercise: ' + esc(m.live.name || 'airsoft day') + ' counted for this mission.'
     : m.kind === 'test' ? `Bleep test ${esc(m.bench.result)}. Standard: beat 8.5. Above: 9.7 or better.`
+    : m.kind === 'strides' ? (o => `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${o && o.of ? ', ' + o.n + ' of ' + o.of + ' pick-ups' : ''}. Above standard: the full time and every pick-up.`)(mlReps(r))
     : m.kind === 'easy' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ', zone 2 not logged'}. Above standard needs the full time with 80%+ in zone 2.`
     : m.kind === 'long' ? `${Math.round((num(r.s) || 0) / 60)} of ${m.min} min${num(r.z2p) !== '' ? ', ' + r.z2p + '% in zone 2' : ''}. Above standard needs the full time with 80%+ in zone 2.`
     : m.kind === 'intervals' ? (o => (o && o.of ? `${o.n} of ${o.of} reps${o.ws && o.ws.length ? ' at ' + [...new Set(o.ws)].map(kmh).join('/') + ' km/h' : ''}, ${o.even ? 'even pace' : 'last rep slower than the first'}. ` : '') + 'Above standard: every rep done and the last rep as fast as the first.')(mlReps(r)) : '';
@@ -2477,7 +2480,7 @@ function vRun(){
     <button class="btn block go" type="button" style="margin-top:8px" data-a="run-paste">Fill in the form</button></details>
   <form class="form" id="f" style="margin-top:14px">
     <div class="two"><div class="f"><label>Date</label>${dateField('name="date"')}</div>
-      <div class="f"><label>Type</label><select name="run_type">${opt(['Zone 2','Easy','Long','Tempo','Intervals','Yomp','2.4 km test','Race'], (formPrefill.run || {}).type || 'Zone 2')}</select></div></div>
+      <div class="f"><label>Type</label><select name="run_type">${opt(['Zone 2','Easy','Long','Strides','Tempo','Intervals','Yomp','2.4 km test','Race'], (formPrefill.run || {}).type || 'Zone 2')}</select></div></div>
     <div class="f"><label>Surface</label><select name="surface">${opt(['Road','Track','Treadmill','Trail'], (formPrefill.run || {}).surface || 'Road')}</select></div>
     <div class="two"><div class="f"><label>Distance (km)</label><input name="distance_km" inputmode="decimal" placeholder="4.30"></div>
       <div class="f"><label>Workout time</label><input name="workout_time" placeholder="30:01"></div></div>
@@ -4034,7 +4037,7 @@ function histModal(e){
   } else if (e.k === 'run') {
     body = `<div class="form"><div class="two"><div class="f"><label>Distance (km)</label><input id="hKm" inputmode="decimal" value="${esc(r.km === null ? '' : r.km)}"></div><div class="f"><label>Time</label><input id="hTime" value="${esc(r.s ? fmtTime(r.s) : '')}" placeholder="30:01"></div></div>
       <div class="two"><div class="f"><label>Avg HR</label><input id="hHr" inputmode="numeric" value="${esc(r.hr === null ? '' : r.hr)}"></div><div class="f"><label>Zone 2 time</label><input id="hZ2" value="${esc(r.z2 ? fmtTime(r.z2) : '')}" placeholder="22:25"></div></div>
-      <div class="f"><label>Type</label><select id="hType">${opt(['Zone 2', 'Easy', 'Long', 'Tempo', 'Intervals', 'Yomp', '2.4 km test', 'Race'], r.type || 'Zone 2')}</select></div>
+      <div class="f"><label>Type</label><select id="hType">${opt(['Zone 2', 'Easy', 'Long', 'Strides', 'Tempo', 'Intervals', 'Yomp', '2.4 km test', 'Race'], r.type || 'Zone 2')}</select></div>
       ${r.shots ? '<div class="hint">Screenshots for this run are in your Drive folder "BARKER Screenshots".</div>' : ''}</div>`;
   } else if (e.k === 'swim') {
     body = `<div class="form"><div class="two"><div class="f"><label>Distance (m)</label><input id="hM" inputmode="numeric" value="${esc(r.m === null ? '' : r.m)}"></div><div class="f"><label>Time</label><input id="hTime" value="${esc(r.s ? fmtTime(r.s) : '')}"></div></div></div>`;
