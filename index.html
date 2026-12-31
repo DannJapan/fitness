@@ -128,6 +128,8 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .cdr.ops{border-left-color:#6fd3e6}.cdr.soon{border-left-color:var(--amber)}.cdr.soon .cdn{color:var(--amber)}
 .mlist{display:flex;flex-direction:column;border:1px solid var(--line)}
 .eased{color:var(--amber)}
+.pn{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pn>div{flex:1}.pn b{display:block;font:700 16px var(--hud);letter-spacing:.05em}.pn span{font-size:12.5px;color:var(--muted)}
+.pn i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--line2)}.pn.on i{background:var(--green-hi);box-shadow:0 0 8px var(--green-hi)}
 details.fold{padding:0;border:0;background:none;margin:0}
 .fold>summary{color:var(--text);display:flex;justify-content:space-between;align-items:center;background:var(--s1);border:1px solid var(--line);padding:12px 14px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary b{display:block;font:700 16px var(--hud);letter-spacing:.05em}.fold>summary span span{font-size:12px;color:var(--muted)}.fold[open]>summary .arr{transform:rotate(180deg)}
@@ -763,7 +765,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v61';
+const APP_VERSION = 'cf-v62';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -909,7 +911,7 @@ function bootEnd(){
 const phaseName = p => ({ Deload: 'Light', 'Stand down': 'Rest' }[p] || p || 'Build');
 function phaseBadge(){ const S1 = CAMPAIGN.off ? null : campaignState(), t = S1 && S1.inFob && B.phase === 'Build' ? 'FOB' : B.phase || 'Build';
   $('#phase').textContent = phaseName(t); $('#phase').className = 'badge ' + t.replace(/\s+/g, ''); }
-const NEED_API = 61;     // the Code.gs version this app expects
+const NEED_API = 62;     // the Code.gs version this app expects
 async function refreshBoot(){
   try {
     const b = await call('getBootstrap', { ops: opsInfo() });
@@ -919,7 +921,7 @@ async function refreshBoot(){
     setTimeout(() => { if (['home', 'ops'].includes(route) && !$('#promo.show') && !$('#modal.show')) opsCheck(); }, 600);
     if (first || route === 'home') render();
     if (BOOT.el) setTimeout(bootEnd, Math.max(0, 900 - (Date.now() - BOOT.t0)));
-    phaseBadge();
+    phaseBadge(); pushHeal();
   } catch (e) {
     console.log('boot failed', e);
     if (e.server && /passphrase/i.test(e.message)) { toast('Wrong passphrase. Check it in Settings.', true); }
@@ -2130,7 +2132,7 @@ function vWarnings(P){
 // the app is newer than the script behind the sheet: say so until the new Code.gs is in
 function vScriptNote(){
   if (window.LOCAL || !B.progress || (B.api || 0) >= NEED_API) return '';
-  return '<div class="snote"><b>SCRIPT UPDATE WAITING</b>Paste the new Code.gs into Apps Script, then Deploy → Manage deployments → New version. Until then the rank fix is off.</div>';
+  return '<div class="snote"><b>SCRIPT UPDATE WAITING</b>Paste the new Code.gs into Apps Script, then Deploy → Manage deployments → New version. Until then ' + ((B.api || 0) < 61 ? 'the rank fix is off and ' : '') + 'phone notifications can\'t be switched on.</div>';
 }
 // one row: rank, XP to next rank, streak
 function vStatusRow(){
@@ -2799,19 +2801,78 @@ function saveNudge(p){
   B.nudges = Object.assign({}, B.nudges || {}, p); render();
   call('saveNudges', p).then(r => { if (r && r.nudges) { B.nudges = r.nudges; store.set('barker_boot', B); render(); } toast('Reminders saved'); }).catch(() => toast('Needs signal. Try again.', true));
 }
+/* ---------- Notifications: sent by the sheet's script straight to this phone (sw.js shows them) ---------- */
+let pushWait = '', pushErr = '';
+const pushOnPhone = () => !!store.get('cf_push', null) && 'Notification' in window && Notification.permission === 'granted';
+const pushStep = 'One step left, once only: in Apps Script choose setupNudges in the function list, press Run and allow it. Then send a test.';
+const pushWhy = w => w === 'permission' ? pushStep : /switched off|^gone/.test(w) ? 'This phone has stopped taking notifications. Turn them on again here.' : /^plain/.test(w) ? 'It rang, but without its words (' + w.replace(/^plain ring only, /, '') + ').' : 'Not delivered: ' + w + '.';
+// what stands in the way of switching it on, if anything
+function pushBlock(){
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if ((B.api || 0) < NEED_API) return 'Paste the new Code.gs into Apps Script first, then switch this on here.';
+  if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) return ios && !app ? 'Open Commando Fit from its icon on your Home Screen, then switch this on.' : 'This browser can\'t take notifications.';
+  if (Notification.permission === 'denied') return ios ? 'Notifications are blocked. On your iPhone go to Settings → Notifications → Commando Fit and allow them.' : 'Notifications are blocked for this site in your browser\'s settings.';
+  return '';
+}
+const soon = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms))]);
+// gets this phone's address from Apple (or Google) and gives it to the script
+async function pushLink(hello){
+  const reg = await soon(navigator.serviceWorker.ready, 10000), key = (await call('pushKey')).key, raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  let sub = await reg.pushManager.getSubscription(); const old = sub && sub.options && sub.options.applicationServerKey;
+  if (old && String(new Uint8Array(old)) !== String(raw)) { await sub.unsubscribe(); sub = null; }      // linked to another sheet before
+  sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
+  const r = await call('savePush', { sub: sub.toJSON(), from: location.origin + location.pathname, hello: !!hello });
+  store.set('cf_push', { id: r.phone, ep: sub.endpoint }); B.nudges = r.nudges; store.set('barker_boot', B);
+  return r;
+}
+async function pushOn(){
+  if (pushWait) return; pushErr = ''; pushWait = 'Asking your phone…'; render();
+  try {
+    const ok = await Notification.requestPermission();          // asked first, while the tap still counts
+    if (ok === 'granted') { pushWait = 'Linking…'; render();
+      const r = await pushLink(true); pushErr = !r.ready ? pushStep : r.sent === 'ok' ? '' : pushWhy(r.sent);
+      toast(r.sent === 'ok' ? 'Notifications are on. The first one is on its way.' : 'Linked, but the first message didn\'t go', r.sent !== 'ok'); }
+  } catch (e) { console.log('push', e); pushErr = e.server ? e.message + '.' : 'That needs signal. Try again in a moment.'; }
+  pushWait = ''; render();
+}
+async function pushOff(){
+  const p = store.get('cf_push', null); store.set('cf_push', null); pushErr = ''; render();
+  try { const reg = await soon(navigator.serviceWorker.ready, 5000), sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+  if (p) call('savePush', { off: p.ep }).then(r => { B.nudges = r.nudges; store.set('barker_boot', B); render(); toast('Notifications are off on this phone'); }).catch(() => toast('Off on this phone'));
+}
+async function pushTest(){
+  pushErr = ''; toast('Sending a test…');
+  try { const r = await call('testNudge'), n = (r.sent || []).length; if (r.nudges) { B.nudges = r.nudges; store.set('barker_boot', B); }
+    pushErr = r.why ? pushWhy(r.why) : r.ready === false ? pushStep : '';
+    toast(n ? 'Test sent by ' + r.sent.join(' and ') : 'Nothing sent: notifications and email are both off', !n); }
+  catch (e) { if (e.server && /permission/i.test(e.message)) pushErr = pushStep; else toast(e.server ? e.message : 'That needs signal. Try again.', true); }
+  render();
+}
+// if the phone or the script has lost the link, put it back without asking (once per opening)
+async function pushHeal(){
+  if (pushHeal.done || !pushOnPhone() || (B.api || 0) < NEED_API) return; pushHeal.done = true;
+  try { const p = store.get('cf_push', null), reg = await soon(navigator.serviceWorker.ready, 10000), sub = await reg.pushManager.getSubscription();
+    if (!sub || sub.endpoint !== p.ep || !((B.nudges || {}).phones || []).includes(p.id)) await pushLink(); } catch (e) { console.log('push link', e); }
+}
+// opening the app clears its reminders and the number on the icon
+function pushSeen(){
+  if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+  if (pushOnPhone()) navigator.serviceWorker.ready.then(r => r.getNotifications()).then(l => l.forEach(n => n.close())).catch(() => {});
+}
+// where a tapped reminder leads. Never pulls you out of a session or a half-filled form
+function pushGo(to){ if (B && ['home', 'sitrep'].includes(to) && !['session', 'run', 'swim', 'mlog', 'event', 'bench', 'inbody', 'daily', 'plans'].includes(route)) { closeModal(); go(to); } }
 function vNudges(){
-  const N = B.nudges; if (!N) return `<section><div class="label">Reminders</div><div class="card small muted">Update Code.gs in Apps Script to switch on reminders.</div></section>`;
+  const N = B.nudges; if (!N) return '<section><div class="label">Reminders</div><div class="card small muted">Update Code.gs in Apps Script to switch on reminders.</div></section>';
+  const on = pushOnPhone(), block = on ? '' : pushBlock(), idle = on && !N.installed && !pushErr;
   const hrs = sel => `<option value="-1" ${sel === -1 ? 'selected' : ''}>Off</option>` + Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${sel === h ? 'selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('');
-  return `<section><div class="label">Reminders</div>
-    ${N.installed ? '' : `<div class="warn" style="margin:0 0 10px">Not switched on yet. One-time step: open Apps Script, choose <b>setupNudges</b> in the function list, press Run and allow the permissions.</div>`}
-    <div class="form"><div class="seg"><button type="button" class="${N.on ? 'on' : ''}" data-a="ng-on" data-v="1">On</button><button type="button" class="${!N.on ? 'on' : ''}" data-a="ng-on" data-v="0">Off</button></div>
-    <div class="two" style="margin-top:10px"><div class="f"><label>Morning orders</label><select id="ngAm">${hrs(Number(N.morning))}</select></div>
-      <div class="f"><label>Evening streak check</label><select id="ngPm">${hrs(Number(N.evening))}</select></div></div>
-    <div class="f"><label>Email copy</label><div class="seg"><button type="button" class="${N.email ? 'on' : ''}" data-a="ng-email" data-v="1">On</button><button type="button" class="${!N.email ? 'on' : ''}" data-a="ng-email" data-v="0">Off: ntfy only</button></div>
-      ${!N.email && !N.ntfy ? '<div class="warn">Email is off and there is no ntfy topic, so nothing will be sent.</div>' : ''}</div>
-    <div class="f"><label>ntfy topic (phone banners)</label><input id="ngTopic" autocapitalize="off" autocomplete="off" value="${esc(N.ntfy || '')}" placeholder="e.g. cf-dann-7k2q9x"></div>
-    <div class="row"><button type="button" class="btn sm" data-a="ng-save">Save</button><button type="button" class="btn sm" data-a="ng-test">Send a test</button></div></div>
-    <div class="hint" style="margin-top:8px">Morning: today's plan and your streak. Evening: only if nothing is logged yet. Messages arrive within the hour you pick, as an email to your own Gmail and/or an ntfy banner. For proper lock-screen banners, install the free <b>ntfy</b> app, subscribe to a hard-to-guess topic name and type the same name here.</div></section>`;
+  return `<section id="reminders"><div class="label">Reminders</div><div class="card form">
+    <div class="pn ${on ? 'on' : ''}"><i></i><div><b>Notifications ${on ? 'on' : 'off'}</b><span>${on ? 'Straight to this phone' : N.email && N.installed ? 'Reminders go to your email for now' : 'Nothing is being sent'}</span></div>${on ? '<button type="button" class="btn sm" data-a="pn-off">Turn off</button>' : ''}</div>
+    ${on ? '' : block ? `<div class="warn">${esc(block)}</div>` : `<button type="button" class="btn go block" data-a="pn-on" ${pushWait ? 'disabled' : ''}>${pushWait || 'Turn on notifications'}</button>`}
+    ${pushErr || idle ? `<div class="warn">${esc(pushErr || pushStep)}</div>` : ''}
+    <div class="two" style="margin-top:14px"><div class="f"><label>Morning orders</label><select data-ng="morning">${hrs(Number(N.morning))}</select></div>
+      <div class="f"><label>Evening check</label><select data-ng="evening">${hrs(Number(N.evening))}</select></div></div>
+    <div class="row"><button type="button" class="btn sm" data-a="ng-test">Send a test</button><button type="button" class="btn sm" data-a="ng-email" data-v="${N.email ? 0 : 1}">Email copy: ${N.email ? 'on' : 'off'}</button></div></div>
+    <div class="hint" style="margin-top:8px">Morning: the day's plan and your streak. Evening: only if nothing is logged on a training day. They land within 15 minutes of the hour.</div></section>`;
 }
 let presetsOpen = false;
 function vSettings(){
@@ -4491,15 +4552,16 @@ document.addEventListener('click', e => {
       if (cur.start > y) B.phases = B.phases.filter(p => p !== cur); else cur.end = y;
       submit('savePhases', { phases: B.phases }, 'Medical chit'); store.set('barker_boot', B); render(); toast('Medical chit ended. Back to it.'); break; }
     case 'repair-day': dailyState = null; dailyDate = v; go('daily'); break;
-    case 'ng-on': saveNudge({ on: v === '1' }); break;
-    case 'ng-email': saveNudge({ email: v === '1' }); break;
-    case 'ng-save': saveNudge({ morning: Number($('#ngAm').value), evening: Number($('#ngPm').value), ntfy: $('#ngTopic').value.trim() }); break;
-    case 'ng-test': toast('Sending a test…'); call('testNudge').then(r => toast(r.sent && r.sent.length ? 'Test sent by ' + r.sent.join(' and ') : 'Nothing sent: no channel is on', !(r.sent && r.sent.length))).catch(() => toast('Could not send. Run setupNudges in Apps Script first.', true)); break;
+    case 'pn-on': pushOn(); break;
+    case 'pn-off': pushOff(); break;
+    case 'ng-email': saveNudge(v === '1' ? { email: true, on: true } : { email: false }); break;
+    case 'ng-test': pushTest(); break;
     case 'app-backup': toast('Making a backup copy…'); call('backup').then(r => toast('Saved to your Drive: ' + r.name)).catch(() => toast('Backup needs signal. Try again.', true)); break;
   }
 });
 document.addEventListener('change', e => {
-  if (e.target.id === 'progEx') { progEx = e.target.value; render(); }
+  if (e.target.dataset && e.target.dataset.ng) saveNudge({ [e.target.dataset.ng]: Number(e.target.value) });
+  else if (e.target.id === 'progEx') { progEx = e.target.value; render(); }
   else if (e.target.dataset && e.target.dataset.pk === 'exercise' && planDraft && e.target.value === '__new__') {
     const i = Number(e.target.closest('.pitem').dataset.i); e.target.value = planDraft.items[i].exercise; planDraft.replaceIdx = i; exerciseModal(); }
   else if (e.target.dataset && e.target.dataset.pk === 'exercise' && planDraft) { syncPlanDraft(); const it = planDraft.items[Number(e.target.closest('.pitem').dataset.i)]; if (it && !it.cadence) it.cadence = EX(it.exercise).cadence || ''; render(); }
@@ -4525,6 +4587,7 @@ window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (cad.running) cadStop(); return; }   // iPhone stops audio in the background: pause cleanly
+  pushSeen();
   const newDay = todayStr() !== drawnDay;
   drawnDay = todayStr();
   if (newDay && route !== 'session') { dailyState = null; if (route !== 'home') go('home'); else render(); }
@@ -4532,7 +4595,10 @@ document.addEventListener('visibilitychange', () => {
   if (connected()) flush();
 });
 if (S) route = 'session';
-render(); updateSync(); bootRun();
+// opened by tapping a reminder: start on the screen it is about
+{ const to = new URLSearchParams(location.search).get('go'); if (to) { history.replaceState(null, '', location.pathname); if (!S && to === 'sitrep') { navStack = ['home']; route = 'sitrep'; } } }
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.go) pushGo(e.data.go); });
+render(); updateSync(); bootRun(); pushSeen();
 if (!connected()) setTimeout(bootEnd, 1200); else setTimeout(() => { if (!B) bootEnd(); }, 9000);
 if (connected()) refreshBoot().then(flush);
 setInterval(() => { if (route === 'session' && document.activeElement.tagName !== 'INPUT') { const m = document.querySelector('.line-title .muted'); if (m && S) m.textContent = S.start_time + ' · ' + Math.round((Date.now() - S.start_ms) / 60000) + ' min'; } }, 30000);

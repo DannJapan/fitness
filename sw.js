@@ -2,7 +2,7 @@
 // Bump VERSION whenever index.html changes so phones pick up the new version.
 // Audio, photos and fonts live in their own caches and survive updates. Audio files carry a number (?v=) set in index.html.
 // Bump MEDIA only if a photo is replaced under the same file name.
-const VERSION = 'cf-v61', MEDIA = 'cf-media-1', FONTS = 'cf-fonts-1', WAIT = 2000;
+const VERSION = 'cf-v62', MEDIA = 'cf-media-1', FONTS = 'cf-fonts-1', WAIT = 2000;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark-sm.png'];
 const isMedia = u => /\/(audio|photos)\/[^?]+\.(mp3|json|webp|jpe?g|png)$/i.test(u.pathname) && !/\/photos\.json$/.test(u.pathname);
 
@@ -52,7 +52,8 @@ async function fromFonts(e) {
 // The app itself: the newest copy if it arrives in time, otherwise the saved one (the newest is kept for next time).
 async function fromShell(e) {
   const req = e.request, c = await caches.open(VERSION), hit = (await c.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await c.match('index.html') : undefined);
-  const net = fetch(req).then(res => { if (res.status === 200) e.waitUntil(c.put(req, res.clone()).catch(() => {})); return res; });
+  const key = req.mode === 'navigate' ? new URL(req.url).pathname : req;          // one saved copy of the page, however it was opened
+  const net = fetch(req).then(res => { if (res.status === 200) e.waitUntil(c.put(key, res.clone()).catch(() => {})); return res; });
   if (!hit) return net;
   e.waitUntil(net.catch(() => {}));
   return Promise.race([net.then(res => res.ok || res.type === 'opaqueredirect' ? res : hit).catch(() => hit), new Promise(r => setTimeout(() => r(hit), WAIT))]);
@@ -63,4 +64,21 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(fromFonts(e));
   if (url.origin !== location.origin || /\/sw\.js$/.test(url.pathname)) return;
   e.respondWith(isMedia(url) ? fromMedia(e) : fromShell(e));
+});
+
+// Reminders, sent by the sheet's script. Shown even when the app is closed; a tap opens the screen it is about.
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json(); } catch (x) {}
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.t || 'Commando Fit', { body: d.b || 'Your orders are in. Tap to open.', tag: 'cf-' + (d.k || 'note'), renotify: true, icon: 'icons/icon-192.png', data: { go: d.go || 'home' } });
+    if (d.n && self.navigator.setAppBadge) await self.navigator.setAppBadge(d.n).catch(() => {});
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const go = (e.notification.data || {}).go || 'home';
+  e.waitUntil((async () => {
+    for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      if (c.url.startsWith(self.registration.scope)) { c.postMessage({ go }); try { await c.focus(); return; } catch (x) {} }
+    await self.clients.openWindow('./?go=' + go);
+  })());
 });
