@@ -602,6 +602,8 @@ details[open] summary{margin-bottom:14px}
 /* rest bar */
 body.typing #rest{display:none!important}
 #rest{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateZ(0);will-change:transform;padding-bottom:env(safe-area-inset-bottom);background:#0e100e;border-top:3px solid var(--amber);display:none}
+.rsay{position:fixed;z-index:31;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);max-width:560px;margin:0 auto;background:#03090c;border-left:3px solid var(--amber);padding:10px 14px;font:600 17px/1.35 Rajdhani,var(--head);color:#f2f6f2;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}.rsay.in{opacity:1;transform:none}
+.gvbar{display:flex;align-items:center;gap:12px;margin-top:14px}.gvbar>span{font:600 15px var(--head);color:var(--muted)}.gvbar .seg{flex:1}.gvbar .seg button{min-height:44px;padding:8px 6px;font-size:15px}
 #rest .wrap{display:flex;align-items:center;gap:8px;height:76px}
 #rest .rt{font-family:var(--head);font-weight:700;font-size:40px;min-width:100px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #rest .rl{font-family:var(--head);font-weight:600;font-size:12px;color:var(--amber)}
@@ -792,6 +794,7 @@ body.typing #rest{display:none!important}
 <main class="wrap" id="view"></main>
 <nav id="tabs" class="tabbar" style="display:none"></nav>
 
+<div class="rsay" id="restSay" aria-live="polite"></div>
 <div id="rest"><div class="wrap">
   <div><div class="rl" id="restLabel">Rest</div><div class="rt" id="restTime">0:00</div></div>
   <div class="spacer"></div>
@@ -833,7 +836,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v66';
+const APP_VERSION = 'cf-v67';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1036,7 +1039,7 @@ function startSession(tname){
     S.items.push({ exercise: t.exercise, measure: ex.measure || 'reps_weight', load_note: ex.load_note || '', cadence: t.cadence || ex.cadence || (/\bsit[- ]?ups?\b/i.test(t.exercise) ? 'RMC sit-up' : ''),
                    note: tg.note || t.note || '', target, ease, status: 'active', niggle: '', exNote: '', sets });
   });
-  saveDraft(); go('session');
+  saveDraft(); go('session'); audio(); gvStart();
 }
 
 function targetText(it){
@@ -1950,7 +1953,7 @@ function commandoTests(){
 /* ---------- Voice packs ----------
    A pack is one file of plain mp3 frames: 24 ms and 144 bytes each, and every clip starts on a frame. So one clip can be cut out
    without decoding the rest, and a live mission can be glued together from clips and silence just by copying bytes. */
-const MF = { s: 0.024, b: 144 }, VOICED = ['ops_frostline', 'live', 'fl3', 'fl4', 'fl5', 'fl6', 'fl7'];      // VOICED: the packs recorded so far
+const MF = { s: 0.024, b: 144 }, VOICED = ['ops_frostline', 'live', 'fl3', 'fl4', 'fl5', 'fl6', 'fl7', 'gym'];      // VOICED: the packs recorded so far
 const packs = {};
 // this sector's sounds and the next one's, saved ahead of time so a mission starts without signal
 const packsAhead = () => { if (CAMPAIGN.off || !B) return []; const w = campaignState().wi; return ['live', 'fl' + (w + 1), 'fl' + (w + 2)].concat(w < 3 ? ['ops_frostline'] : []).filter(n => VOICED.includes(n)).flatMap(n => [aud(n + '.mp3'), aud(n + '.json')]); };
@@ -2937,7 +2940,7 @@ function vSession(){
   const mins = Math.round((Date.now() - S.start_ms) / 60000);
   return `<div class="line-title"><button class="back" data-a="back">← Back</button><div class="spacer"></div><span class="muted small num">${esc(S.start_time)} · ${mins} min</span></div>
     <div class="page-h"><h1>${esc(S.template)}</h1><div class="sub">${fmtDay(S.date)} · ${esc(phaseName(B.phase))} week · ${fmtTime(S.rest_s)} rest</div></div>
-    ${body}
+    ${gvBar()}${body}
     <section><button class="btn block go fwd" data-a="finish">Finish session</button></section>
     <section><button class="btn block danger" data-a="discard">Discard session</button></section>`;
 }
@@ -3409,13 +3412,11 @@ function tickSet(i, j){
   const it = S.items[i], s = it.sets[j];
   s.done = !s.done; saveDraft(); render();
   if (s.done) {
+    const v = gvMode() === 'off' ? {} : gvTick(i, j);
     if (S.kind === 'circuit') {
       const roundDone = S.items.every(x => x.status === 'skipped' || x.sets[j].done);
-      if (roundDone && j < S.rounds - 1) startRest(S.rest_s, 'Rest: round ' + (j + 2) + ' next');
-    } else {
-      const remaining = it.sets.some(x => !x.done);
-      startRest(S.rest_s, remaining ? 'Rest: ' + it.exercise : 'Rest: next exercise');
-    }
+      if (roundDone && j < S.rounds - 1) startRest(S.rest_s, 'Rest: round ' + (j + 2) + ' next', v); else { stopRest(); gvSay(...(v.end || v.now || [])); }
+    } else { const st = gvState(i); if (!st.left && st.nx < 0) { stopRest(); gvSay(...(v.end || [])); toast('Every set done. Finish the session when you\'re ready'); } else startRest(S.rest_s, st.left ? 'Rest: ' + it.exercise : 'Next: ' + S.items[st.nx].exercise, v); }
   }
 }
 
@@ -3690,11 +3691,77 @@ async function keepAwake(on){
   } catch (e) { /* not allowed in this frame — keep the screen on manually */ }
 }
 
+/* ---------- The gym voice ----------
+   Calls the rest, the next set and the next exercise over the music, with a line to keep you going now and then. The recordings are one pack
+   (gym.mp3) and the words are in its index, so every line is also shown above the rest clock. Lines come out of a shuffled bag, so none
+   repeats until its group has been used up. */
+const GV = { run: 0, srcs: [], best: {}, half: false, n: 0, told: {} };
+const gvKind = () => S && S.kind === 'drill' ? 'drill' : 'gym', gvMode = () => (settings.gv || {})[gvKind()] || (gvKind() === 'drill' ? 'off' : 'full');
+const GVX = [/lat ?pull/, /bench press/, /(iso|plate).*row|row.*plate/, /(db|dumbbell).*shoulder|shoulder press.*(db|dumbbell)/, /pallof/, /pull-?ups?/, /split squat/, /leg press/, /leg extension/, /leg curl/, /single-?leg (rdl|romanian|deadlift)/, /ski ?erg/, /(push|press)-?ups?/, /sled/, /row ?\(erg\)|row ?erg|rower/, /farmer/, /cat-?cow/, /dead ?bug/, /bird ?dog/, /side plank/, /glute bridge/];
+const gvName = ex => { const k = GVX.findIndex(r => r.test(String(ex).toLowerCase())); return 'next.' + (k < 0 ? 22 : k + 1); };
+function gvPick(g, skip){
+  const p = packs.gym && packs.gym.got; if (!p) return null; const all = Object.keys(p.m).filter(k => k.startsWith(g + '.') && !(skip || []).includes(k)), st = store.get('cf_gv', {}); let bag = (st[g] || []).filter(k => all.includes(k));
+  if (!bag.length) { bag = all.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (bag.length > 1 && bag[0] === (st._ || {})[g]) bag.push(bag.shift()); }
+  const id = bag.shift(); st[g] = bag; (st._ = st._ || {})[g] = id; store.set('cf_gv', st); return id;
+}
+const gvBusy = () => cad.running || bt.running || !!ZP || !!lv.P || !!document.querySelector('.ov.show');
+function gvHush(){ GV.run++; GV.srcs.forEach(s => { try { s.stop(); } catch (e) {} }); GV.srcs = []; gvShow(''); }
+function gvShow(t){ const e = $('#restSay'); if (!e) return; clearTimeout(GV.tm); if (!t) return e.classList.remove('in'); e.textContent = t; e.classList.add('in'); }
+// says the lines one after another; a newer call cuts an older one short
+async function gvSay(...ids){
+  ids = ids.filter(Boolean); if (!ids.length || gvMode() === 'off' || gvBusy()) return; gvHush(); const my = GV.run;
+  let p; try { p = await packLoad('gym'); } catch (e) { return; } if (my !== GV.run) return; const a = audio();
+  for (const id of ids) {
+    const c = p.m[id]; if (!c) continue; let buf; try { buf = await new Promise((res, rej) => a.decodeAudioData(mp3Cut(p, c), res, rej)); } catch (e) { continue; } if (my !== GV.run || gvBusy()) return;
+    const s = a.createBufferSource(), g = a.createGain(); g.gain.value = 0.8; s.buffer = buf; s.connect(g).connect(out()); s.start(a.currentTime + 0.03, c[3], c[2] + 0.05); GV.srcs.push(s); gvShow(p.m._t && p.m._t[id]);
+    await new Promise(r => setTimeout(r, c[2] * 1000 + 320)); if (my !== GV.run) return;
+  }
+  GV.tm = setTimeout(() => { if (my === GV.run) gvShow(''); }, 1600);
+}
+// where the session stands: what is left, and what comes next
+function gvState(i){
+  const live = S.items.filter(x => x.status !== 'skipped'), all = live.reduce((n, x) => n + x.sets.length, 0), did = live.reduce((n, x) => n + x.sets.filter(s => s.done).length, 0), left = S.items[i] ? S.items[i].sets.filter(s => !s.done).length : 0;
+  const order = S.items.map((x, k) => k).sort((a, b) => (a > i ? 0 : 1) - (b > i ? 0 : 1) || a - b), nx = order.find(k => k !== i && S.items[k].status !== 'skipped' && S.items[k].sets.some(s => !s.done));
+  return { all, did, left, nx: nx === undefined ? -1 : nx, lastEx: S.items.filter(x => x.status !== 'skipped' && x.sets.some(s => !s.done)).length === 1 };
+}
+const gvOp = () => !CAMPAIGN.off && !!B && todayStr() >= holdFrom() && !campaignState().ended && campaignState().started;
+function gvStart(){
+  GV.best = {}; GV.half = false; GV.n = 0; if (gvMode() === 'off') return; const h = new Date().getHours(), last = HX().sessions.filter(isLift).map(s => s.date).sort().pop(), gap = last ? daysBetweenStr(last, todayStr()) : 0, drill = gvKind() === 'drill', builds = gvOp() && fobLifts() < FOB_PARTS.length && !drill;
+  packLoad('gym').then(() => { if (S) gvSay(!drill && gap >= 10 ? gvPick('back') : h >= 21 ? gvPick('late') : h < 7 ? gvPick('early') : gvPick('start', builds ? [] : ['start.4']), S.items[0] && S.items[0].exercise !== 'Guided stretches' ? gvName(S.items[0].exercise) : null); }).catch(() => {});
+}
+// a set has just been ticked
+function gvTick(i, j){
+  const it = S.items[i], s = it.sets[j], st = gvState(i), w = num(s.weight), done = num(setVal(s)), want = num(it.target.reps), circuit = S.kind === 'circuit'; GV.mid = null;
+  if (!st.left && st.nx < 0 && !circuit || circuit && st.did === st.all) return { end: [gvPick('end', gvOp() && gvKind() === 'gym' && fobLifts() < FOB_PARTS.length ? [] : ['end.2'])] };
+  if (circuit) { const up = S.items.findIndex((x, k) => k > i && x.status !== 'skipped' && x.sets[j] && !x.sets[j].done); return up >= 0 ? { now: [gvName(S.items[up].exercise)] } : { now: [gvPick('round', ['round.3', 'round.4'])], warn: j === S.rounds - 2 ? 'round.4' : 'round.3' }; }
+  let was = 0; HX().lifts.forEach(L => { if (L.ex === it.exercise) doneSets(L).forEach(x => { was = Math.max(was, num(x.w) || 0); }); });
+  const best = it.measure === 'reps_weight' && w > 0 && was > 0 && w > was && !(GV.best[it.exercise] >= w) && done >= (want || 1); if (best) GV.best[it.exercise] = w;
+  const now = [best ? gvPick('best') : want && done > want ? gvPick('extra') : want && done && done < want && it.measure !== 'reps' ? gvPick('short') : !st.left ? gvPick('done') : gvPick('rest')], out = { now };
+  if (!st.left) { const n = S.items[st.nx], L = B.last && B.last[n.exercise], lw = L ? Math.max(0, ...L.sets.filter(x => x.status !== 'skipped').map(x => num(x.weight) || 0)) : 0; out.next = [st.lastEx ? gvPick('lastex') : null, st.lastEx && gvName(n.exercise) === 'next.22' ? null : gvName(n.exercise), n.measure === 'reps_weight' && !n.ease && lw > 0 && num(n.target.weight) > lw ? gvPick('up') : null]; }
+  else if (st.left === 1) out.warn = gvPick('last');
+  if (!GV.half && st.did * 2 >= st.all && st.all >= 6) { GV.half = true; out.mid = gvPick('half'); }
+  else if (gvMode() === 'full' && ++GV.n % 2 === 0) { const t = (S.template + ' ' + it.exercise).toLowerCase(), r = Math.random(); out.mid = gvPick(/leg|squat|rdl/.test(t) && r < .35 ? 'legs' : /push|pull|row|bench/.test(t) && r < .25 ? 'push' : gvOp() && r > .68 ? 'tale' : 'say'); }
+  return out;
+}
+// the rest clock drives the lines: one at the start, one halfway, a warning, then go
+function gvRest(left){
+  const g = rest.gv; if (!g || gvMode() === 'off') return; const at = (k, t, f) => { if (!g[k] && left <= t) { g[k] = 1; if (left > t - 2.5) f(); } }, half = Math.round(rest.len * .55);
+  if (!g.a) { g.a = 1; gvSay(...(g.now || [])); }
+  if (g.next && !g.b && rest.len - left >= Math.min(7, rest.len * .25)) { g.b = 1; gvSay(...g.next); }
+  if (g.mid && rest.len >= 45) at('c', Math.max(22, g.next ? half - 8 : half), () => gvSay(g.mid));
+  if (g.warn && rest.len >= 30) at('d', 15, () => gvSay(g.warn)); if (rest.len >= 25) at('e', 10, () => gvSay(g.warn ? 'ten.1' : gvPick('ten'))); at('f', 0, () => setTimeout(() => gvSay(gvPick('go')), 420));
+  if (!g.g && left <= -150) { g.g = 1; if (left > -165) gvSay(gvPick('over')); }
+}
+function gvBar(){
+  const m = gvMode(); return `<div class="gvbar"><span>Voice</span><div class="seg">${[['off', 'Off'], ['calls', 'Calls'], ['full', 'Calls + lines']].map(([k, l]) => `<button type="button" class="${m === k ? 'on' : ''}" data-a="gv" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+}
+function gvSet(m){ settings.gv = Object.assign({}, settings.gv, { [gvKind()]: m }); saveSettings(); gvHush(); render(); if (m !== 'off') packLoad('gym').then(() => gvSay(gvPick(m === 'full' ? 'say' : 'rest'))).catch(() => toast('The voice needs signal the first time', true)); }
+
 /* ================= rest timer ================= */
 let rest = { end: 0, int: null, label: '' };
-function startRest(sec, label){
+function startRest(sec, label, gv){
   if (!sec) return;
-  audio(); rest.end = Date.now() + sec * 1000; rest.label = label || 'Rest'; rest.beeped = false;
+  audio(); rest.end = Date.now() + sec * 1000; rest.label = label || 'Rest'; rest.beeped = false; rest.len = sec; rest.gv = gv || null;
   $('#rest').style.display = 'block'; $('#restLabel').textContent = rest.label;
   clearInterval(rest.int); rest.int = setInterval(tickRest, 250); tickRest(); keepAwake(true);
 }
@@ -3702,9 +3769,10 @@ function tickRest(){
   const left = Math.round((rest.end - Date.now()) / 1000);
   $('#restTime').textContent = (left < 0 ? '+' : '') + fmtTime(Math.abs(left));
   $('#rest').classList.toggle('over', left < 0);
-  if (left <= 0 && !rest.beeped) { rest.beeped = true; const t = audio().currentTime; beep(1175, t, .15); beep(1175, t + .25, .15); beep(1568, t + .5, .3); }
+  if (left <= 0 && !rest.beeped) { rest.beeped = true; const t = audio().currentTime, v = rest.gv && gvMode() !== 'off' && !gvBusy(); if (v) beep(1568, t, .28); else { beep(1175, t, .15); beep(1175, t + .25, .15); beep(1568, t + .5, .3); } }
+  if (rest.gv && S) gvRest((rest.end - Date.now()) / 1000);
 }
-function stopRest(){ clearInterval(rest.int); $('#rest').style.display = 'none'; keepAwake(false); }
+function stopRest(){ if (rest.gv) { rest.gv = null; gvHush(); } clearInterval(rest.int); $('#rest').style.display = 'none'; keepAwake(false); }
 
 /* ================= station timer (timed circuit stations) ================= */
 function stationTimer(i, j){
@@ -4072,8 +4140,9 @@ document.addEventListener('click', e => {
     case 'resume': go('session'); break;
     case 'tick': tickSet(Number(i), Number(j)); break;
     case 'split': { const s = it.sets[Number(j)]; s.splitOn = !s.splitOn; if (s.splitOn && !s.a) { s.a = s.reps; s.b = ''; } if (!s.splitOn) s.reps = setVal(s) || s.reps; saveDraft(); render(); break; }
-    case 'skip': it.status = it.status === 'skipped' ? 'active' : 'skipped'; saveDraft(); render(); break;
-    case 'all-done': it.sets.forEach(s => s.done = true); saveDraft(); render(); startRest(S.rest_s, 'Rest: next exercise'); break;
+    case 'skip': { it.status = it.status === 'skipped' ? 'active' : 'skipped'; saveDraft(); render(); if (it.status === 'skipped') { const n = gvState(Number(i)).nx; gvSay(gvPick('skip'), n < 0 || S.kind === 'circuit' ? null : gvName(S.items[n].exercise)); } break; }
+    case 'gv': gvSet(v); break;
+    case 'all-done': { const k = it.sets.findIndex(s => !s.done); it.sets.forEach((s, n) => { if (n !== k) s.done = true; }); if (k >= 0) tickSet(Number(i), k); break; }
     case 'add-set': { const p = it.sets[it.sets.length - 1] || {}; it.sets.push({ reps: p.reps, a: '', b: '', splitOn: false, weight: p.weight, time_s: p.time_s, distance_m: p.distance_m, done: false, round: '' }); saveDraft(); render(); break; }
     case 'del-set': if (it.sets.length > 1) { it.sets.pop(); saveDraft(); render(); } break;
     case 'niggle': textPrompt('Niggle: where & what?', it.niggle || '', val => { it.niggle = val; saveDraft(); render(); }); break;
@@ -4085,7 +4154,7 @@ document.addEventListener('click', e => {
     case 'unt': finishSheet.unt = v; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); break;
     case 'discard': confirmBox('Discard session?', 'Nothing from this session will be saved.', 'Discard', () => { S = null; saveDraft(); stopRest(); go('home'); }); break;
     case 'modal-close': closeModal(); break;
-    case 'rest-adj': rest.end += Number(v) * 1000; rest.beeped = false; tickRest(); break;
+    case 'rest-adj': rest.end += Number(v) * 1000; rest.beeped = false; if (rest.gv) { const l = (rest.end - Date.now()) / 1000; if (l > 15) rest.gv.d = 0; if (l > 10) rest.gv.e = 0; if (l > 0) rest.gv.f = 0; } tickRest(); break;
     case 'rest-stop': stopRest(); break;
     case 'cad-open': audio(); cadOpen(v, i); break;
     case 'cad-close': if (cad.mode === 'bleep') { bleepClose(); break; } cadStop(); $('#cad').classList.remove('show'); break;
@@ -5124,7 +5193,7 @@ if (window.visualViewport) {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(e => console.log('sw', e));
   // once the app has settled, make sure the app itself and the voice cues are saved on the phone
-  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead(), CAMPAIGN.off ? [] : ['fob.js', 'fob.bin', 'fob.webp'].map(baseFile)).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead(), aud('gym.mp3'), aud('gym.json'), CAMPAIGN.off ? [] : ['fob.js', 'fob.bin', 'fob.webp'].map(baseFile)).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
 }
 window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
