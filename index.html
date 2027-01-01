@@ -105,7 +105,7 @@ body.has-tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pdd{position:relative}.pdd>button span{font-size:11px;margin-left:2px}
 .pdm{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--s2);border:1px solid var(--line2);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .pdd.open .pdm{display:block}.pdm button{border:0;border-bottom:1px solid var(--line);text-align:left;padding:12px 12px}.pdm button:last-child{border-bottom:0}
-.local .pick{display:none!important}
+.local .pick{display:none!important}.local .readbox .pick{display:flex!important}
 .tabbar.t4{grid-template-columns:repeat(4,1fr)}
 .opsbar{display:flex;align-items:center;gap:10px;padding:10px 0}.opsbar span{font-size:12px;color:var(--muted)}
 .tops .thead{display:inline-block;background:#f2f6f8;color:#05090c;font:700 18px/1 var(--hud);letter-spacing:.06em;padding:6px 10px 4px;margin:8px 0 8px}
@@ -298,6 +298,9 @@ section{margin:22px 0}
 .aosvg .node.done .sq{stroke:#6fd3e6}.aosvg .node.done .lb2{fill:#8fdcea}.aosvg .node.done.gold .ic{fill:#f5c542}.aosvg .node.done.silver .ic{fill:#dfe6ea}.aosvg .node.done.bronze .ic{fill:#cd8b4f}
 .aosvg .node.missed .sq{stroke:#ff2d42;fill:rgba(70,0,8,.85)}.aosvg .node.missed .ic,.aosvg .node.missed .lb2{fill:#ff4d5e}.aosvg .node.missed .lb{fill:#ffb3ba}
 .aosvg .node.locked .sq{stroke:rgba(240,246,248,.75);fill:rgba(4,14,18,.7)}.aosvg .node.locked .lk{fill:none;stroke:#f2f7f9;stroke-width:2.5}.aosvg .node.locked .lb{fill:rgba(242,247,249,.75)}.aosvg .node.locked .lb2{fill:rgba(220,235,240,.55)}
+.aol{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .15s;white-space:nowrap;padding:2px 7px 3px;background:rgba(3,10,13,.66);font-family:Rajdhani,var(--head);line-height:1.12;will-change:transform}.aol.on{opacity:1;visibility:visible}.aol b{display:block;font-weight:700;font-size:15px;letter-spacing:.05em;color:#f2f7f9}.aol i{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.12em;color:#cfe3e8}
+.aol.open i{color:var(--amber)}.aol.done i{color:#8fdcea}.aol.missed b{color:#ffb3ba}.aol.missed i{color:#ff6b78}.aol.locked b{color:rgba(242,247,249,.8)}.aol.locked i{color:rgba(220,235,240,.66)}
+.aol.sec{background:none;pointer-events:none;z-index:-1}.aol.sec b{font-size:16px;letter-spacing:.14em;color:rgba(225,243,248,.88);text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000}.aol.sec.lock b{opacity:.6}#aoLabs{position:absolute;inset:0;pointer-events:none;z-index:0}.aol[data-a]{pointer-events:auto;cursor:pointer}
 .aosvg .node.lz rect{fill:#e9f4f7;stroke:none}
 .aosvg .node .tbox{fill:none;stroke:#fff;stroke-width:3}
 .aosvg .node .pulse{fill:none;stroke:var(--amber);stroke-width:4;animation:aopulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -761,6 +764,7 @@ body.typing #rest{display:none!important}
 .fobtag{position:absolute;left:0;top:0;opacity:0;pointer-events:none;background:rgba(3,9,12,.88);border:1px solid #5fc4d8;padding:5px 10px 6px;text-align:center;transition:opacity .2s;white-space:nowrap;z-index:2}.fobtag b{display:block;font:700 16px var(--hud);letter-spacing:.06em;color:#e8f6f9}.fobtag i{display:block;font:600 13px Rajdhani,var(--head);color:#8fdcea}.fobtag.nx{border-color:var(--amber)}.fobtag.nx i{color:var(--amber)}
 .fobx{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;background:rgba(3,9,12,.6);border:1px solid #2b5660;color:#8fdcea;display:flex;align-items:center;justify-content:center;padding:0}.fobx svg{width:20px;height:20px}.fobhint{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(3,9,12,.9) 70%);text-align:center;font:600 15px Rajdhani,var(--head);color:#cfe3e8;pointer-events:none;z-index:2}
 .fob3.full{position:fixed;inset:0;height:auto;margin:0;z-index:80;background:#05090b}.fob3.full .fobx{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:rgba(3,9,12,.8)}.fob3.full .fobhint{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);font-size:16px}
+.readbox{margin:14px 0}.rdl{margin-top:10px;border-left:3px solid var(--line2);padding:8px 12px;background:var(--card,#121412);font-size:15px;line-height:1.45}.rdl b{display:block;font:700 16px var(--head)}.rdl span{display:block;color:var(--muted);margin-top:3px}.rdl span.warn{color:var(--amber)}.rdl.ok{border-color:var(--green-hi)}.rdl.no{border-color:var(--amber)}
 .fobsvg{display:block;width:100%;height:auto}.fobsvg .new{animation:fobin .7s cubic-bezier(.2,.9,.3,1.2) both}@keyframes fobin{from{opacity:0;transform:translateY(-26px)}}
 .fobsvg .blip{animation:lvup .9s ease-in-out infinite alternate}.fobsvg .smoke{animation:lvup 2.4s ease-in-out infinite alternate}
 .hchip{font:700 12px var(--hud);font-style:normal;letter-spacing:.08em;border:1px solid var(--line2);color:var(--muted);padding:4px 9px 3px}.hchip.on{border-color:#6fd3e6;background:#6fd3e6;color:#04141a}
@@ -836,7 +840,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v67';
+const APP_VERSION = 'cf-v68';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1054,7 +1058,7 @@ function targetText(it){
 
 /* ================= views ================= */
 let navStack = [];
-function go(r){ if (r !== route) { if (['home', 'ops', 'progress', 'more'].includes(r)) navStack = route && route !== 'connect' ? [route] : []; else navStack.push(route); if (navStack.length > 30) navStack.shift(); } route = r; render(); window.scrollTo(0, 0); }
+function go(r){ if (r !== route) readClear(); if (r !== route) { if (['home', 'ops', 'progress', 'more'].includes(r)) navStack = route && route !== 'connect' ? [route] : []; else navStack.push(route); if (navStack.length > 30) navStack.shift(); } route = r; render(); window.scrollTo(0, 0); }
 function goBack(){ let r = navStack.pop(); while (r && r === route) r = navStack.pop(); route = r || 'home'; render(); window.scrollTo(0, 0); }
 
 let lastRoute = null;
@@ -1071,10 +1075,10 @@ function render(){
   const fn = { more: vMore, rank: () => { progTab = 'rank'; return vProgress(); }, home: vHome, session: vSession, run: vRun, swim: vSwim, daily: vDaily, event: vEvent, bench: vBench, settings: vSettings, rank: vRank, schedule: vSchedule, inbody: vInBody, report: vReport, progress: vProgress, plans: vPlans, history: vHistory, ops: vOps, mlog: vMlog, sitrep: vSitrep, defweek: vSchedule }[route] || vHome;
   v.innerHTML = fn();
   tabbar();
-  if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoApply(); } aoView.placed = true; } else aoView.placed = false;
+  if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoLayout.hud = null; aoApply(); } aoView.placed = true; } else aoView.placed = false;
   document.body.style.overflow = ''; if (route === 'ops' && opsTab === 'base') fobMount();
   if (keepY !== null) window.scrollTo(0, keepY);
-  if (route === 'run' || route === 'swim') bindShots();
+  if (route === 'run' || route === 'swim' || route === 'mlog') bindShots();
   if (route === 'inbody') { const inp = $('#ibShotIn'); if (inp) inp.onchange = async () => { for (const f of inp.files) ibShots.push(await compress(f)); $('#ibThumbs').innerHTML = ibShots.map(x => `<img src="data:${x.mime};base64,${x.data}">`).join(''); }; }
 }
 
@@ -1410,7 +1414,7 @@ function mlRec(m, sp, own){
 }
 function mlPastList(runs){ return runs.map(mlPast).filter(Boolean); }
 function mlMission(id){ const S = campaignState(); return S.ms.find(x => x.id === id) || null; }
-function mlOpen(id){ mlId = id; shots = []; go('mlog'); }
+function mlOpen(id){ mlId = id; shots = []; readClear(); go('mlog'); }
 function mlInit(m, sp, R){
   if (ML && ML.id === m.id) return ML;
   const n = sp.of || 0;
@@ -1496,7 +1500,7 @@ function vMlog(){
   const evenUI = sp.mode === 'reps' && tm ? `<div class="mlli auto" id="mlEven">${mlEven(sp, st) ? '✓ Even pace: last rep as fast as the first' : '✗ Last rep slower than the first'}</div>`
     : sp.mode === 'reps' || sp.mode === 'shuttle' ? `<div class="mlli ${st.even ? 'on' : ''}">${ck(st.even, 'data-ml="even"')}<span>Last ${sp.mode === 'shuttle' ? 'round' : 'rep'} as fast as the first</span></div>` : '';
   const distAuto = sp.mode === 'reps' && tm;
-  const debrief = `<details class="mlpaste"><summary>PASTE FROM CLAUDE</summary><div class="hint">Send Claude your watch screenshots and paste the block back here.</div>
+  const debrief = `${readBox()}<details class="mlpaste"><summary>PASTE FROM CLAUDE</summary><div class="hint">Send Claude your watch screenshots and paste the block back here.</div>
       <textarea id="runPaste" placeholder="Paste the block here" style="min-height:70px;font-family:monospace;font-size:13px;margin-top:8px"></textarea>
       <button class="btn block" type="button" style="margin-top:8px" data-a="run-paste">Fill in below</button></details>
     <form class="form" id="f" onsubmit="return false"><div class="f"><label>Date</label>${dateField('name="date"', f.date || todayStr())}</div>
@@ -2119,8 +2123,9 @@ function aoClockText(deadline){
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60, p = n => String(n).padStart(2, '0');
   return (d ? d + 'D ' : '') + p(h) + ':' + p(m) + ':' + p(s);
 }
+let aoNames = [], aoRoute = [];
 function aoSvg(S, focus){
-  const cur = aoCurrent(S), ringAt = focus ? (AO.nodes[focus] || null) : cur.at, pts = [AO.sea, AO.lz].concat(S.ms.flatMap(m => AO.nodes.fob && (m.id === 'kt1' || m.id === 'w3m1') ? [AO.nodes.fob, AO.nodes[m.id]] : [AO.nodes[m.id]])).concat([AO.exfil]);
+  aoNames = []; const cur = aoCurrent(S), ringAt = focus ? (AO.nodes[focus] || null) : cur.at, pts = [AO.sea, AO.lz].concat(S.ms.flatMap(m => AO.nodes.fob && (m.id === 'kt1' || m.id === 'w3m1') ? [AO.nodes.fob, AO.nodes[m.id]] : [AO.nodes[m.id]])).concat([AO.exfil]);
   // the route: solid up to the furthest finished or current node, dotted beyond
   const reach = S.started ? Math.max(1, S.inFob ? pts.indexOf(AO.nodes.fob) : 0, ...S.ms.map(m => (m.done || aoSectorUnlocked(S, m.week)) ? pts.indexOf(AO.nodes[m.id]) : 0)) : 1;
   const path = l => l.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
@@ -2129,32 +2134,59 @@ function aoSvg(S, focus){
     [...Array(Math.ceil(AO.h / 160))].map((_, i) => `<text x="6" y="${i * 160 + 36}">${String(71 + i).padStart(2, '0')}</text>`).join('');
   const held = holdState().weeks, sectors = S.weeks.map((mon, w) => { const ns = S.ms.filter(m => m.week === w).map(m => AO.nodes[m.id]);
     const at = AO.sec[w] || [ns.reduce((a, p) => a + p[0], 0) / 3, Math.min(...ns.map(p => p[1])) - 70], open = aoSectorUnlocked(S, w);
-    return `<text class="sec ${open ? '' : 'lock'}" x="${at[0]}" y="${at[1]}" text-anchor="middle">SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}${(x => x.length && x.every(k => k.st === 'closed') ? ' ✓' : '')(held.filter(k => k.mon >= mon && k.mon <= S.ends[w] && !k.rest))}</text>`; }).join('');
+    const ok = (x => x.length && x.every(k => k.st === 'closed') ? ' ✓' : '')(held.filter(k => k.mon >= mon && k.mon <= S.ends[w] && !k.rest));
+    aoNames.push({ sec: 1, at, pri: w === S.wi ? 20 : 30 + Math.abs(w - S.wi), cls: 'sec' + (open ? '' : ' lock'), html: `<b>SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}${ok}</b>` }); return ''; }).join('');
   const rings = ringAt ? `<g class="rings" transform="translate(${ringAt[0]} ${ringAt[1]})"><g class="spin"><circle r="150"/><circle r="165"/><circle r="260" class="r2"/></g></g>` : '';
+  aoNames.push({ at: AO.lz, r: 16, pri: 15, cls: 'lz', html: '<b>LZ // BLACK SAND</b>' }, { at: AO.exfil, r: 16, pri: 16, cls: 'lz', html: '<b>EXFIL</b>' }); if (CAMPAIGN.fob && AO.nodes.fob) aoNames.push({ at: AO.nodes.fob, r: 18, pri: S.inFob ? 0 : 3, cls: 'lz', a: 'fob-info', html: '<b>FOB // ESTABLISHED</b>' }); aoRoute = pts;
   const LOCK = '<path class="lk" d="M-9 -1h18v13h-18z M-5.5 -1v-5a5.5 5.5 0 0 1 11 0v5"/>';
   const nodes = S.ms.map((m, i) => { const [x, y] = AO.nodes[m.id], open = aoSectorUnlocked(S, m.week), isCur = cur.node && cur.node.id === m.id;
     const cls = !open || m.status === 'blocked' || m.status === 'waived' ? 'locked' : m.status === 'done' ? 'done ' + (m.grade ? GRADE[m.grade][2] : '') : m.status === 'missed' ? 'missed' : 'open';
     const icon = m.status === 'waived' && open ? '<text class="ic" y="9" text-anchor="middle">–</text>' : cls === 'locked' ? LOCK : `<text class="ic" y="9" text-anchor="middle">${m.status === 'done' ? (m.grade ? GRADE[m.grade][0] : '✓') : m.status === 'missed' ? '✕' : m.kind === 'test' ? '◆' : m.kind === 'intervals' ? '▲' : '●'}</text>`;
     const sub = !open ? 'CLASSIFIED' : m.status === 'blocked' ? 'PRIORITY FIRST' : m.status === 'missed' ? 'MISSED // ON RECORD' : m.status === 'waived' ? 'WAIVED // LIGHT WEEK' : m.status === 'done' ? (m.grade ? m.grade.toUpperCase() + ' STANDARD' : 'COMPLETE') : m.priority ? 'PRIORITY TARGET' : m.kind === 'test' ? 'FINAL OBJECTIVE' : m.optional ? 'OPTIONAL' : m.kind.toUpperCase();
+    aoNames.push({ at: [x, y], r: isCur ? 40 : 22, left: AO.left[m.id], pri: isCur ? 0 : cls === 'open' ? 1 : 4 + Math.abs(m.week - S.wi) * 2 + (cls === 'locked' ? 1 : 0), cls, v: m.id, a: 'ao-node', html: `<b>${String(i + 1).padStart(2, '0')}. ${open ? esc(m.name).toUpperCase() : REDACT}</b><i>${sub}</i>` });
     return `<g class="node ${cls} ${isCur ? 'cur' : ''}" data-a="ao-node" data-v="${m.id}" transform="translate(${x} ${y})">
       ${isCur ? '<rect class="pulse" x="-34" y="-34" width="68" height="68"/><rect class="tbox" x="-38" y="-38" width="76" height="76"/>' : ''}<rect class="sq" x="-20" y="-20" width="40" height="40"/>${icon}
-      ${(lx => `<text class="lb" x="${lx}" y="-4"${lx < 0 ? ' text-anchor="end"' : ''}>${String(i + 1).padStart(2, '0')}. ${open ? esc(m.name).toUpperCase() : REDACT}</text><text class="lb2" x="${lx}" y="20"${lx < 0 ? ' text-anchor="end"' : ''}>// ${sub}</text>`)((AO.left[m.id] ? -1 : 1) * (isCur ? 50 : 32))}</g>`; }).join('');
+</g>`; }).join('');
   return `<svg class="aosvg" viewBox="0 0 ${AO.w} ${AO.h}" width="${AO.w}" height="${AO.h}">
     <defs><pattern id="aodots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(150,225,240,.2)"/></pattern></defs><rect width="${AO.w}" height="${AO.h}" fill="url(#aodots)"/><g class="grid">${grid}</g><g class="glab">${glabels}</g>${rings}
     <path class="route ahead" d="${path(pts)}"/><path class="route done" d="${path(pts.slice(0, reach + 1))}"/>
-    ${shipSvg('aoship')}<g class="node lz" transform="translate(${AO.lz[0]} ${AO.lz[1]})"><rect x="-14" y="-14" width="28" height="28"/><text class="lb" x="24" y="8">LZ // BLACK SAND</text></g>${CAMPAIGN.fob && AO.nodes.fob ? `<g class="node lz fob" data-a="fob-info" transform="translate(${AO.nodes.fob[0]} ${AO.nodes.fob[1]})"><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/><text class="lb" x="24" y="13">FOB // ESTABLISHED</text></g>` : ''}
-    <g class="node lz" transform="translate(${AO.exfil[0]} ${AO.exfil[1]})"><rect x="-14" y="-14" width="28" height="28"/><text class="lb" x="24" y="6">EXFIL</text></g>
+    ${shipSvg('aoship')}<g class="node lz" transform="translate(${AO.lz[0]} ${AO.lz[1]})"><rect x="-14" y="-14" width="28" height="28"/></g>${CAMPAIGN.fob && AO.nodes.fob ? `<g class="node lz fob" data-a="fob-info" transform="translate(${AO.nodes.fob[0]} ${AO.nodes.fob[1]})"><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/></g>` : ''}
+    <g class="node lz" transform="translate(${AO.exfil[0]} ${AO.exfil[1]})"><rect x="-14" y="-14" width="28" height="28"/></g>
     ${sectors}${nodes}</svg>`;
 }
 function vAoMap(S){
   const cur = aoCurrent(S);
-  return `<div class="aomap" id="aoMap"><div class="aoworld" id="aoWorld" style="width:${AO.w}px;height:${AO.h}px"><img src="${AO.img}" alt="" draggable="false">${aoSvg(S)}</div>
+  return `<div class="aomap" id="aoMap"><div class="aoworld" id="aoWorld" style="width:${AO.w}px;height:${AO.h}px"><img src="${AO.img}" alt="" draggable="false">${aoSvg(S)}</div><div id="aoLabs">${aoNames.map(n => `<div class="aol ${n.cls}"${n.a ? ` data-a="${n.a}"${n.v ? ` data-v="${n.v}"` : ''}` : ''}>${n.html}</div>`).join('')}</div>
     <div class="aohud tl"><b>${S.inFob ? 'FOB' : S.stood ? 'STOOD DOWN' : S.started ? 'SECTOR ' + (S.wi + 1) : 'OP ' + esc(CAMPAIGN.short)}</b><span>// ${S.inFob ? 'REST AND REFIT' : S.stood ? 'SECTOR ' + (S.wi + 1) : S.started ? esc(CAMPAIGN.phases[S.wi]).toUpperCase() : 'AWAITING INSERTION'}</span><span>${S.done}/${S.total}${S.stars ? ' · ' + S.stars + '★' : ''}</span></div>
     <div class="aohud br"><span>${cur.label}</span><b id="aoClock">${aoClockText(cur.deadline)}</b></div>
     <div class="aobtns"><button data-a="ao-zoom" data-v="1.4">+</button><button data-a="ao-zoom" data-v="0.7">−</button><button data-a="ao-centre">◎</button></div>
     <div class="aoscan"></div></div>`;
 }
-function aoApply(){ const w = $('#aoWorld'); if (w) w.style.transform = `translate(${aoView.x}px,${aoView.y}px) scale(${aoView.s})`; }
+function aoApply(){ const w = $('#aoWorld'); if (w) w.style.transform = `translate(${aoView.x}px,${aoView.y}px) scale(${aoView.s})`; aoLayout(); }
+// Gives every name a spot next to its marker: the side it had, then right, left, below, above. The most important go first. One that would
+// run off the edge, sit under the clock or cover another name takes the next side, and if none is free it waits until you zoom in.
+function aoLayout(){
+  const box = $('#aoMap'), L = $('#aoLabs'); if (!box || !L || L.children.length !== aoNames.length) return; const W = box.clientWidth, H = box.clientHeight, { x: tx, y: ty, s } = aoView, els = L.children;
+  if (!aoLayout.hud || aoLayout.box !== box) { const r0 = box.getBoundingClientRect(); aoLayout.box = box; aoLayout.hud = ['.aohud.tl', '.aohud.br', '.aobtns'].map(q => box.querySelector(q)).filter(Boolean).map(e => { const r = e.getBoundingClientRect(); return [r.left - r0.left - 4, r.top - r0.top - 4, r.right - r0.left + 4, r.bottom - r0.top + 4]; }); aoNames.forEach((n, i) => { n.w = els[i].offsetWidth; n.h = els[i].offsetHeight; }); }
+  const P = aoNames.map(n => [n.at[0] * s + tx, n.at[1] * s + ty]), R = aoNames.map(n => n.sec ? 0 : Math.max(9, n.r * s)), put = [], hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const inBox = ([x, y], b) => x > b[0] && x < b[2] && y > b[1] && y < b[3], line = aoRoute.map(p => [p[0] * s + tx, p[1] * s + ty]), cross = b => { let n = 0; for (let i = 1; i < line.length; i++) for (let k = 1; k < 8; k++) if (inBox([line[i - 1][0] + (line[i][0] - line[i - 1][0]) * k / 8, line[i - 1][1] + (line[i][1] - line[i - 1][1]) * k / 8], b)) n++; return n; };
+  aoNames.map((n, i) => i).sort((a, b) => aoNames[a].pri - aoNames[b].pri).forEach(i => {
+    const n = aoNames[i], [x, y] = P[i], g = R[i] + 7, w = n.w, h = n.h, el = els[i], side = (k, l, t) => [k, [l, t, l + w, t + h]]; let best = null, bc = 1e9;
+    if (w && (n.sec ? x > -w * .4 && x < W + w * .4 && y > AOTOP && y < H : x > -4 && x < W + 4 && y > AOTOP && y < H + 4)) {
+      const mid = clamp01(x - w / 2, 6, W - w - 6), C = n.sec ? [side('m', mid, y - h / 2), side('u', mid, y - h / 2 - 24), side('d', mid, y - h / 2 + 24)] : [side('r', x + g, y - h / 2), side('l', x - g - w, y - h / 2)].concat(Math.abs(mid + w / 2 - x) < w / 2 + 8 ? [side('b', mid, y + g - 3), side('t', mid, y - g - h + 3)] : []);
+      for (const [k, b] of C) { if (b[0] < 4 || b[2] > W - 4 || b[1] < AOTOP + 2 || b[3] > H - 2 || aoLayout.hud.some(q => hit(b, q)) || put.some(q => hit(b, q))) continue;
+        let c = { r: n.left ? 5 : 0, l: n.left ? 0 : 5, b: 9, t: 10, m: 0, u: 4, d: 4 }[k] - (n.side === k ? 7 : 0) + cross(b) * (n.sec ? 1 : 3); P.forEach((q, j) => { if (j !== i && !aoNames[j].sec && hit(b, [q[0] - R[j], q[1] - R[j], q[0] + R[j], q[1] + R[j]])) c += n.sec ? 60 : 26; }); if (c < bc) { bc = c; best = [k, b]; } }
+      if (best && bc > (n.sec ? 30 : n.pri < 4 ? 200 : 45)) best = null; }
+    n.side = best ? best[0] : ''; el.classList.toggle('on', !!best); if (best) { put.push(best[1]); el.style.transform = `translate(${best[1][0].toFixed(1)}px,${best[1][1].toFixed(1)}px)`; el.style.textAlign = best[0] === 'l' ? 'right' : 'rbt'.includes(best[0]) && best[0] !== 'r' || n.sec ? 'center' : 'left'; }
+  });
+}
+const clamp01 = (v, a, b) => Math.max(a, Math.min(Math.max(a, b), v));
+// what the map opens on: everything in the current sector, with room for the names
+function aoFrame(S){
+  const box = $('#aoMap'), cur = aoCurrent(S); if (!box) return; const ids = S.ended || !S.started ? [] : S.ms.filter(m => m.week === S.wi).map(m => m.id), pts = ids.map(k => AO.nodes[k]).filter(Boolean); if (AO.nodes.fob && (S.inFob || S.wi === 2 && pts.length)) pts.push(AO.nodes.fob);
+  if (pts.length < 2) return aoCentre(cur.at || AO.lz, Math.max(box.clientHeight / AO.h * 1.3, 0.38)); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), W = box.clientWidth, H = box.clientHeight - AOTOP - 64;
+  const s = Math.max(.38, Math.min(.72, (W - 190) / Math.max(1, x1 - x0), (H - 120) / Math.max(1, y1 - y0))); aoCentre([(x0 + x1) / 2, (y0 + y1) / 2 + 32 / s], s);
+}
 const AOTOP = 38;      // the strip along the top of the map
 function aoClamp(){
   const box = $('#aoMap'); if (!box) return; const bw = box.clientWidth, bh = box.clientHeight;
@@ -2168,7 +2200,7 @@ function aoCentre(pt, s){
 function aoMount(){
   const box = $('#aoMap'); if (!box) return;
   const S = campaignState(), cur = aoCurrent(S);
-  aoCentre(cur.at || AO.lz, Math.max(box.clientHeight / AO.h * 1.3, 0.38));
+  aoLayout.hud = null; aoFrame(S); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { aoLayout.hud = null; aoLayout(); });
   const P = new Map(); let last = null;
   box.addEventListener('pointerdown', e => { if (e.target.closest('.aobtns')) return; box.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); aoMoved = false; last = null; });
   box.addEventListener('pointermove', e => {
@@ -2704,7 +2736,7 @@ function logSheet(){
     ${t('ls-go', 'run', 'Run', 'Numbers or screenshots', 'hot')}${t('ls-go', 'daily', 'Daily', 'Walk, stretch, deadbugs')}
     ${t('ls-go', 'swim', 'Swim', 'Distance and time')}${t('ls-go', 'event', 'Airsoft and events', 'Game days and races')}
     ${t('ls-go', 'bench', 'Benchmark', 'Bleep, press, sit, pull')}${t('ls-go', 'inbody', 'InBody', 'Scans and body charts')}
-    ${t('ls-cad', '', 'Cadence', 'Metronomes')}${t('ls-paste', '', 'Paste from Claude', 'Run block')}
+    ${t('ls-cad', '', 'Cadence', 'Metronomes')}${t('ls-shots', '', 'Watch screenshots', 'Fill in a run')}
   </div><div class="eyebrow2" style="margin-top:14px">// START SESSION</div><div class="lsg">${temps}</div></div>`);
 }
 // bottom tab bar
@@ -3089,11 +3121,51 @@ function shotsField(){
     <div class="hint">Optional. Kept in your Drive for reference. Type the key numbers too, or add them later in History.</div></div>`;
 }
 function bindShots(){
-  const inp = $('#shotIn'); if (!inp) return;
+  const inp = $('#shotIn'); if (!inp) return; const reads = route !== 'swim';
   inp.onchange = async () => {
-    for (const f of inp.files) shots.push(await compress(f));
+    const fs = [...inp.files]; if (!fs.length) return; if (reads) readSay({ busy: fs.length });
+    if (!(reads && window.LOCAL)) for (const f of fs) { try { shots.push(await compress(f)); } catch (e) {} }
     $('#thumbs').innerHTML = shots.map(s => `<img src="data:${s.mime};base64,${s.data}">`).join('');
+    if (reads) { readFiles = readFiles.concat(fs); await readRun(); } const again = $('#shotIn'); if (again) again.value = '';
   };
+}
+/* ---------- Watch screenshots ----------
+   base/read.js reads the numbers off Apple's workout screens, here on the phone, and this puts them in the form. Adding more pictures
+   reads them all again together, so the summary can come first and the splits later. */
+const READ_V = 1; let readJs = null, readFiles = [], readMsg = null;
+const readClear = () => { readFiles = []; readMsg = null; };
+const readLoad = () => window.READRUN ? Promise.resolve() : (readJs = readJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'base/read.js?v=' + READ_V; s.onload = ok; s.onerror = () => { readJs = null; s.remove(); no(new Error('reader')); }; document.head.appendChild(s); }));
+function readBox(){
+  return `<div class="readbox"><label class="btn block go pick"><input type="file" id="shotIn" accept="image/*" multiple style="display:none">＋ Add watch screenshots</label>
+    <div class="hint">The summary, splits and heart rate screens from Fitness. The app reads them and fills in the form for you to check.${window.LOCAL ? '' : ' The pictures go to your Drive when you save.'}</div>
+    <div class="thumbs" id="thumbs">${shots.map(s => `<img src="data:${s.mime};base64,${s.data}">`).join('')}</div><div id="readOut" aria-live="polite">${readHtml()}</div></div>`;
+}
+function readHtml(){ const m = readMsg; return !m ? '' : m.busy ? `<div class="rdl">Reading ${m.busy > 1 ? m.busy + ' pictures' : 'the picture'}…</div>` : `<div class="rdl ${m.n ? 'ok' : 'no'}"><b>${esc(m.head)}</b>${(m.lines || []).map(l => `<span class="${l[1] || ''}">${esc(l[0])}</span>`).join('')}</div>`; }
+function readSay(m){ readMsg = m; const e = $('#readOut'); if (e) e.innerHTML = readHtml(); }
+async function readRun(){
+  try { await readLoad(); } catch (e) { return readSay({ n: 0, head: 'The reader needs signal the first time', lines: [['Type the numbers in, or try again when you have signal.']] }); }
+  const r = await READRUN.read(readFiles), o = r.run, lines = [], tm = o.surface === 'Treadmill', ml = route === 'mlog'; if (!['run', 'mlog'].includes(route) || !$('#f')) return;
+  if (o.date && (o.date > todayStr() || daysBetweenStr(o.date, todayStr()) > 60)) delete o.date;
+  if (!o.workout_time && !o.distance_km && !o.avg_hr && !o.z2) return readSay({ n: 0, head: 'No run numbers found', lines: [['Use the workout screens from the Fitness app: the summary, then scroll down for splits and heart rate.']] });
+  const iv = (r.raw.iv || []).filter(x => x.work); if (($('#f [name=notes]') || {}).value) delete o.notes;
+  if (ml) { delete o.notes; if (tm && o.distance_km) { delete o.distance_km; lines.push(['Distance is left to the treadmill chart. The watch only guesses it indoors.']); } const m = mlMission(mlId), sp = m && mlSpec(m); if (sp && sp.mode === 'reps' && iv.length && (!iv[0].d || Math.abs(iv[0].d - sp.w * 1000) < 30)) { const n = Math.min(sp.of, iv.length); ML.n = null; ML.tick = Array.from({ length: sp.of }, (_, i) => i < n); ML.even = iv[n - 1].s <= iv[0].s + 1; lines.push([n + ' of ' + sp.of + ' reps ticked from the watch.']); } }
+  else if (tm && o.distance_km) lines.push(['Treadmill run: the distance is the watch\'s guess. Change it if the treadmill said different.']);
+  const c = t => t.charAt(0).toUpperCase() + t.slice(1); if (r.good.length) lines.unshift([c(r.good.join(', ')) + '.']); r.warn.forEach(w => lines.unshift(['Check this: ' + w + '.', 'warn']));
+  const miss = [['avg heart rate', o.avg_hr], ['heart rate zones', o.z2], ['splits', o.splits || iv.length]].filter(x => !x[1]).map(x => x[0]); if (miss.length) lines.push(['Not in these pictures: ' + miss.join(', ') + '. Add that screen if you want ' + (miss.length > 1 ? 'them' : 'it') + '.']);
+  const f = runFill(o); readSay({ n: f.n, head: f.n + ' numbers filled in from ' + readFiles.length + (readFiles.length > 1 ? ' pictures' : ' picture'), lines });
+}
+// puts a run's numbers into the form that is open
+function runFill(o){
+  const alias = { type: 'run_type', time: 'workout_time', hr: 'avg_hr', km: 'distance_km', cadence: 'cadence_spm', zone2: 'z2', elev: 'elev_m', climb: 'elev_m', power: 'power_w', elapsed: 'elapsed_time' }, form = $('#f'), lost = []; let n = 0;
+  if (o.date && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) throw new Error('The date needs to be YYYY-MM-DD');
+  Object.entries(o).forEach(([k, v]) => { k = alias[k] || k; const f = form.querySelector(`[name="${k}"]`); if (v === null || v === undefined || v === '') return; if (!f) { if (!/^(run_type|surface|reps|mission|pace)$/.test(k)) lost.push(k); return; }
+    f.value = Array.isArray(v) ? v.join('\n') : String(v); n++;
+    if (k === 'date') { const dv = f.closest('.datef') && f.closest('.datef').querySelector('.dv'); if (dv) dv.textContent = fmtLong(v); } });
+  const more = form.querySelector('details'); if (more) more.open = true;
+  if (route === 'mlog') { mlForm(); if (o.surface) ML.sf = /tread/i.test(o.surface) ? 'Treadmill' : 'Road';
+    const km = num(ML.f.distance_km), sec = parseTime(ML.f.workout_time); if (ML.sf === 'Treadmill' && km && sec && ML.sp !== undefined) ML.sp = r1(km / sec * 3600);     // steady runs: the speed that was actually run
+    mlKeep(); render(); const d = $('#f details'); if (d) d.open = true; }
+  return { n, lost };
 }
 function compress(file){
   return new Promise(res => {
@@ -3112,6 +3184,7 @@ const opt = (list, sel) => list.map(o => `<option ${o === sel ? 'selected' : ''}
 
 function vRun(){
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>${pstrip('run', true)}<div class="page-h"><h1>Log run</h1></div>
+  ${readBox()}
   <details class="card" style="margin-top:14px"><summary><b style="font-family:var(--head)">Paste from Claude</b></summary>
     <div class="hint" style="margin-top:4px">Send Claude your Apple Watch screenshots and paste the block you get back. It fills in the form below so you can check it before saving.</div>
     <div class="form" style="margin-top:10px"><textarea id="runPaste" placeholder="Paste the block from Claude here" style="min-height:80px;font-family:monospace;font-size:13px"></textarea></div>
@@ -3137,7 +3210,6 @@ function vRun(){
         <div class="f"><label>HR −2 min</label><input name="hr_drop_2min" inputmode="numeric" placeholder="26"></div></div>
       <div class="f"><label>Splits</label><textarea name="splits" placeholder="One per line: time HR&#10;6:08 132&#10;6:44 138&#10;0.3 2:38 140 (partial km: distance first)"></textarea></div>
     </details>
-    ${shotsField()}
     <div class="f"><label>Notes</label><textarea name="notes"></textarea></div>
     <button class="btn block go fwd" type="button" data-a="save-run">Save run</button>
   </form>`;
@@ -4099,7 +4171,7 @@ document.addEventListener('click', e => {
     case 'zen-mute': { const m = !zenMuted(); store.set('cf_zen_mute', m); if (el.id === 'zMute') el.innerHTML = m ? ZICON.musicOff : ZICON.music; if (ZP && ZP.mg) ZP.mg.gain.setTargetAtTime(m ? 0 : 0.28, audio().currentTime, 0.3); if (route === 'settings') render(); break; }
     case 'ls-go': closeModal(); shots = []; go(v); break;
     case 'ls-cad': closeModal(); audio(); cadOpen(''); break;
-    case 'ls-paste': closeModal(); shots = []; go('run'); setTimeout(() => { const d = $('#runPaste'); if (d) { d.closest('details').open = true; d.focus(); } }, 60); break;
+    case 'ls-shots': { closeModal(); shots = []; readClear(); go('run'); const f = $('#shotIn'); if (f) f.click(); break; }
     case 'plan-item': {
       const f = itemInfo(v);
       if (f.kind === 'start') { if (S && S.template === v) go('session'); else if (S) confirmBox('Session in progress', 'Discard ' + S.template + ' and start ' + v + '?', 'Discard & start', () => { S = null; audio(); startSession(v); }); else { audio(); startSession(v); } }
@@ -4173,16 +4245,7 @@ document.addEventListener('click', e => {
         const t = $('#runPaste').value, a = t.indexOf('{'), b = t.lastIndexOf('}');
         if (a < 0 || b < a) throw new Error('No run data found in that text');
         let o; try { o = JSON.parse(t.slice(a, b + 1)); } catch (e) { throw new Error("That block didn't paste completely. Copy it again"); }
-        const alias = { type: 'run_type', time: 'workout_time', hr: 'avg_hr', km: 'distance_km', cadence: 'cadence_spm', zone2: 'z2', elev: 'elev_m', climb: 'elev_m', power: 'power_w', elapsed: 'elapsed_time' }, form = $('#f'), lost = []; let n = 0;
-        if (o.date && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) throw new Error('The date needs to be YYYY-MM-DD');
-        Object.entries(o).forEach(([k, v]) => { k = alias[k] || k; const f = form.querySelector(`[name="${k}"]`); if (v === null || v === undefined || v === '') return; if (!f) { if (!/^(run_type|surface|reps|mission|pace)$/.test(k)) lost.push(k); return; }
-          f.value = Array.isArray(v) ? v.join('\n') : String(v); n++;
-          if (k === 'date') { const dv = f.closest('.datef') && f.closest('.datef').querySelector('.dv'); if (dv) dv.textContent = fmtLong(v); } });
-        const more = form.querySelector('details'); if (more) more.open = true;
-        el.closest('details').open = false; form.scrollIntoView({ behavior: 'smooth' });
-        if (route === 'mlog') { mlForm(); if (o.surface) ML.sf = /tread/i.test(o.surface) ? 'Treadmill' : 'Road';
-          const km = num(ML.f.distance_km), sec = parseTime(ML.f.workout_time); if (ML.sf === 'Treadmill' && km && sec && ML.sp !== undefined) ML.sp = r1(km / sec * 3600);     // steady runs: the speed that was actually run
-          mlKeep(); render(); const d = $('#f details'); if (d) d.open = true; $('#f').scrollIntoView(); }
+        const { n, lost } = runFill(o); const box = el.closest('details'); if (box) box.open = false; $('#f').scrollIntoView({ behavior: 'smooth' });
         toast(lost.length ? n + ' filled, but nowhere to put: ' + lost.join(', ') : n + ' fields filled. Check them, then save', !!lost.length);
       } catch (err) { toast(err.message, true); }
       break; }
@@ -5141,7 +5204,7 @@ document.addEventListener('click', e => {
     case 'ao-node': aoNode(v); break;
     case 'ao-zoom': { const box = $('#aoMap'); if (!box) break; const k = Number(v), mx = box.clientWidth / 2, my = box.clientHeight / 2, ns = Math.min(1.6, aoView.s * k), kk = ns / aoView.s;
       aoView.x = mx - (mx - aoView.x) * kk; aoView.y = my - (my - aoView.y) * kk; aoView.s = ns; aoClamp(); aoApply(); break; }
-    case 'ao-centre': { const S = campaignState(); aoCentre(aoCurrent(S).at || AO.lz); break; }
+    case 'ao-centre': aoFrame(campaignState()); break;
     case 'ops-say': if (v === 'intro' || OPS_MIN.some(m => m.id === v)) cinePlay(v); else sayOps([v]); break;
     case 'ops-stop': stopOps(); break;
     case 'ops-line': sayOps([v]); break;
@@ -5193,7 +5256,7 @@ if (window.visualViewport) {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(e => console.log('sw', e));
   // once the app has settled, make sure the app itself and the voice cues are saved on the phone
-  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead(), aud('gym.mp3'), aud('gym.json'), CAMPAIGN.off ? [] : ['fob.js', 'fob.bin', 'fob.webp'].map(baseFile)).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead(), aud('gym.mp3'), aud('gym.json'), CAMPAIGN.off ? [] : ['fob.js', 'fob.bin', 'fob.webp'].map(baseFile), 'base/read.js?v=' + READ_V).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
 }
 window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
