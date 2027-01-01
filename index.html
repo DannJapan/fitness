@@ -747,6 +747,13 @@ body.typing #rest{display:none!important}
 .lvstats{display:flex;gap:8px;margin:14px 0 10px}.lvstats>div{flex:1;border:1px solid rgba(111,211,230,.35);padding:8px 10px}.lvstats span{display:block;font:700 11px Rajdhani,var(--head);letter-spacing:.14em;color:#8fdcea}.lvstats b{font:700 24px/1.15 Rajdhani,var(--head);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvstats input{width:100%;height:30px;padding:0;background:none;border:0;border-bottom:1px dashed var(--amber);border-radius:0;color:var(--amber);font:700 22px Rajdhani,var(--head)}
 .lvef span{font:600 15px Rajdhani,var(--head);color:#cfe3e8}.lvef>div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}.lvef button{height:44px;padding:0;background:rgba(111,211,230,.08);border:1px solid rgba(111,211,230,.35);color:#e8f6f9;font:700 17px Rajdhani,var(--head)}.lvef button.on{background:var(--amber);border-color:var(--amber);color:#141005}
+.lvpk{order:2;margin-left:auto;min-height:36px;padding:0 12px;background:none;border:1px solid rgba(111,211,230,.5);color:#e8f6f9;font:700 13px Rajdhani,var(--head);letter-spacing:.1em}
+#pocket{position:fixed;inset:0;z-index:95;background:#000;color:#8fb4bd;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#pocket .pkin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px;text-align:center;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+#pocket.up .pkin{opacity:1;visibility:visible;transition:opacity .15s}
+#pocket b{font:700 20px Rajdhani,var(--head);letter-spacing:.16em}#pocket .pkin>span{font:700 76px/1 Rajdhani,var(--head);font-variant-numeric:tabular-nums}#pocket p{font:600 16px/1.4 Rajdhani,var(--head);min-height:46px;max-width:290px;margin:6px 0 30px}
+.pkbar{position:relative;width:min(310px,84vw);height:64px;border:1px solid #33535c;border-radius:32px}.pkbar em{position:absolute;inset:0;padding-left:56px;display:flex;align-items:center;justify-content:center;font:600 17px Rajdhani,var(--head);font-style:normal;letter-spacing:.05em}
+.pkbar i{position:absolute;left:3px;top:3px;width:56px;height:56px;border-radius:50%;background:#5f8b96;color:#000;display:flex;align-items:center;justify-content:center;font:700 34px/1 var(--head);font-style:normal;padding-bottom:4px;transition:transform .25s}.pkbar.on i{background:#8fdcea;transition:none}
 /* the base and the weekly minimum */
 .fobsvg{display:block;width:100%;height:auto}.fobsvg .new{animation:fobin .7s cubic-bezier(.2,.9,.3,1.2) both}@keyframes fobin{from{opacity:0;transform:translateY(-26px)}}
 .fobsvg .blip{animation:lvup .9s ease-in-out infinite alternate}.fobsvg .smoke{animation:lvup 2.4s ease-in-out infinite alternate}
@@ -822,7 +829,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v64';
+const APP_VERSION = 'cf-v65';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1706,7 +1713,7 @@ function lvPlay(){
 function lvPause(){ if (lv.st !== 'run') return; lv.st = 'pause'; lv.gap = 0; lv.el.pause(); keepAwake(false); lvKeep(); lvDraw(1); lvWord('lv.pause'); }
 // a single line outside the track, if it has been recorded
 const lvWord = id => { if (packs.live && packs.live.got && packs.live.got.m[id]) sayOps([id]); };
-function lvLoop(){ if (lv.st !== 'run') return; lv.raf = requestAnimationFrame(lvLoop); const now = performance.now(); if (now - (lv.drawn || 0) < 90) return; lv.drawn = now; if (!lv.swap && lv.el && !lv.el.paused) lv.beat = Date.now(); lvDraw(); if (Date.now() - (lv.saved || 0) > 4000) { lv.saved = Date.now(); lvKeep(); } }
+function lvLoop(){ if (lv.st !== 'run') return; lv.raf = requestAnimationFrame(lvLoop); const now = performance.now(); if (now - (lv.drawn || 0) < 90) return; lv.drawn = now; if (!lv.swap && lv.el && !lv.el.paused) lv.beat = Date.now(); if (pk.el) pkDraw(); else lvDraw(); if (Date.now() - (lv.saved || 0) > 4000) { lv.saved = Date.now(); lvKeep(); } }
 const lvBig = (g, N) => ({ lead: 'STAND BY', warm: 'WARM-UP', quick: 'QUICK FEET', work: `BOUND ${g.i + 1} OF ${N}`, walk: 'IN COVER', easy: 'ZONE 2', pick: `PICK-UP ${g.i + 1} OF ${N}`, jog: 'EASE OFF', shut: `ROUND ${g.i + 1} OF ${N}`, rest: 'IN COVER', cool: 'COOL-DOWN' }[g.k]);
 const lvNext = g => lv.P.G.slice(lv.P.G.indexOf(g) + 1).find(x => x.b - x.a > .5);
 const lvHot = g => ['work', 'pick', 'shut', 'quick'].includes(g.k);
@@ -1722,7 +1729,7 @@ function lvOpen(id){
     .catch(() => { if (lv.st === 'ready') { lv.ready = null; lvDraw(1); } });
 }
 const lvFresh = h => h && h.at > 60 && Date.now() - h.ms < 6 * 36e5;
-function lvClose(){ cancelAnimationFrame(lv.raf); lv.st = ''; const el = lv.el; lv.el = null; dropEl(el); if (lv.url) URL.revokeObjectURL(lv.url); lv.url = null; lv.P = null; keepAwake(false); $('#live').classList.remove('show'); sess(); }
+function lvClose(){ cancelAnimationFrame(lv.raf); lv.st = ''; pkOff(); const el = lv.el; lv.el = null; dropEl(el); if (lv.url) URL.revokeObjectURL(lv.url); lv.url = null; lv.P = null; keepAwake(false); $('#live').classList.remove('show'); sess(); }
 // the run is over, or stopped early: work out what was done
 function lvDone(){
   if (lv.st === 'done' || !lv.P) return; const P = lv.P, t = Math.min(lvNow(), P.total); lv.st = 'done'; cancelAnimationFrame(lv.raf); lv.swap = true; if (lv.el) lv.el.pause(); keepAwake(false);
@@ -1779,7 +1786,7 @@ function lvGrade(){ const r = lv.res, o = lv.sp.of ? { of: lv.sp.of, n: r.n, eve
 function lvShell(x, html, h){
   const el = $('#live'), m = lv.m, key = lv.id + h + innerWidth;
   if (lv.mk !== key || !$('#lvMapBox')) { lv.mk = key; lv.mh = h; el.innerHTML = `<div class="lvh" id="lvTop"></div><div id="lvMapBox" style="height:${h}px">${lvMap()}</div><div id="lvMain"></div>`; }
-  $('#lvTop').innerHTML = `${x ? '<button class="lvx" data-lv="close" aria-label="Close">✕</button>' : ''}<span>${m.drill ? 'FOB // REHEARSAL' : `OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // MISSION ${m.n + 1}`}</span>`;
+  $('#lvTop').innerHTML = `${x ? '<button class="lvx" data-lv="close" aria-label="Close">✕</button>' : lv.st === 'run' && !lvLockFor(lvSf()) ? '<button class="lvpk" data-lv="pocket">POCKET</button>' : ''}<span>${m.drill ? 'FOB // REHEARSAL' : `OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // MISSION ${m.n + 1}`}</span>`;
   $('#lvMain').innerHTML = html; el.classList.add('show');
 }
 function lvCtl(g){
@@ -1790,6 +1797,7 @@ function lvCtl(g){
   clearInterval(lv.iv); if (paused && lv.gap) { const f = () => { const b = $('#lvCatch'); if (!b) return clearInterval(lv.iv); b.textContent = 'CATCH UP +' + fmtTime(Math.round((Date.now() - lv.gap) / 1000)); }; f(); lv.iv = setInterval(f, 1000); }
 }
 function lvDraw(all){
+  if (all && pk.el) pkDraw();
   const el = $('#live'), P = lv.P; if (!P || !el) return; const m = lv.m, sp = lv.sp, tm = P.tm;
   if (lv.st === 'ready' && all) {
     const km = tm ? P.G.reduce((a, g) => a + lvKm(g, g.b - g.a), 0) : 0, tick = (k, l) => `<button class="lvtk ${lv.o[k] ? 'on' : ''}" data-lv="${k}"><i>${lv.o[k] ? '✓' : ''}</i>${l}</button>`, lock = lvLockFor(lvSf());
@@ -1798,7 +1806,7 @@ function lvDraw(all){
       ${lvBar()}<div class="lvsum"><b>${lvRound(P.total - (P.G[0].k === 'lead' ? 14 : 0))}</b>${km ? `<b>${km.toFixed(1)} km</b>` : ''}${tm && sp.mode !== 'steady' && fast && fast.v ? `<b>${kmh((P.G.find(g => g.k === 'work' || g.k === 'pick') || fast).v)} km/h</b>` : tm && P.G[0].v ? `<b>${kmh(P.G[0].v)} km/h</b>` : sp.mode === 'reps' && fast ? (w => `<b>${fmtTime(Math.round(w.b - w.a))} per ${Math.round(w.km * 1000)} m</b>`)(P.G.find(g => g.k === 'work')) : ''}</div>
       ${!m.drill && (sp.mode === 'reps' || sp.mode === 'shuttle') ? `<div class="lvopt">${tick('warm', 'Warm-up, 10 min')}${tick('cool', 'Cool-down, 5 min')}</div>` : ''}
       <div class="lvsnd"><button class="${lock ? '' : 'on'}" data-lv="mix">♪ Mix with music</button><button class="${lock ? 'on' : ''}" data-lv="lock">🔒 Screen can lock</button></div>
-      <p class="lvhint">${lock ? 'Keeps talking with the phone in your pocket. Music from other apps stops.' : 'Plays over your music. Keep the screen on, and silent mode off.'}${!tm && sp.mode === 'reps' ? ' Bounds are timed, not measured: run each one at your target pace.' : ''}</p></div>
+      <p class="lvhint">${lock ? 'Keeps talking with the phone in your pocket. Music from other apps stops.' : 'Plays over your music, with the screen on and silent mode off.' + (tm && !m.drill ? '' : ' For your pocket, tap Pocket once it starts.')}${!tm && sp.mode === 'reps' ? ' Bounds are timed, not measured: run each one at your target pace.' : ''}</p></div>
       <div class="lvf">${lv.back ? `<button class="mlgo" data-lv="resume" ${lv.ready ? '' : 'disabled'}>RESUME AT ${fmtTime(Math.floor(lv.back))}</button><button class="lvb2" data-lv="fresh">Start again from the top</button>` : `<button class="mlgo" data-lv="go" ${lv.ready ? '' : 'disabled'}>${lv.ready ? 'START' : lv.ready === null ? 'NO SIGNAL' : 'LOADING…'}</button>`}
       ${lv.ready === null ? '<p class="lvhint">The sounds have not been saved on this phone yet. Open this once with signal.</p>' : ''}</div>`, Math.max(150, Math.min(330, innerHeight - 590))); return lvDots(0);
   }
@@ -1833,6 +1841,32 @@ function lvDraw(all){
   const us = el.querySelectorAll('.lvbar u'), k = P.G.indexOf(g); if (us[k]) { us[k].style.width = Math.min(100, (t - g.a) / (g.b - g.a) * 100).toFixed(1) + '%'; }
   lvDots(t / P.total);
 }
+/* ---------- Pocket screen ----------
+   Calls can only play over music while the screen is on. So this keeps it on, but black and deaf to touches, for a run with the phone in a pocket.
+   A touch shows where you are for a few seconds. Only dragging the knob right across gets you out, which cloth and sweat won't do. */
+const pk = { el: null, till: 0, drag: null, seen: 0 };
+function pkOn(){
+  if (pk.el || lv.st !== 'run') return; const d = pk.el = document.createElement('div'); d.id = 'pocket'; d.className = 'up';
+  d.innerHTML = '<div class="pkin"><b id="pkPh"></b><span id="pkT"></span><p id="pkMsg"></p><div class="pkbar" id="pkBar"><em>Slide to unlock</em><i id="pkKnob" role="button" aria-label="Slide right to unlock">›</i></div></div>';
+  document.body.appendChild(d); pk.drag = null; pk.intro = true; pkShow(7000);
+  const stop = e => e.preventDefault(); ['touchstart', 'touchmove', 'touchend', 'contextmenu', 'gesturestart', 'dblclick'].forEach(k => d.addEventListener(k, stop, { passive: false }));
+  d.addEventListener('pointerdown', e => {
+    const was = d.classList.contains('up') && performance.now() - pk.seen > 250; if (!d.classList.contains('up')) pk.intro = false; pkShow(5000); const K = $('#pkKnob').getBoundingClientRect();
+    if (was && !pk.drag && e.clientX > K.left - 14 && e.clientX < K.right + 14 && e.clientY > K.top - 14 && e.clientY < K.bottom + 14) { pk.drag = { id: e.pointerId, x: e.clientX, d: 0 }; $('#pkBar').classList.add('on'); try { d.setPointerCapture(e.pointerId); } catch (x) {} } });
+  d.addEventListener('pointermove', e => { const g = pk.drag; if (!g || g.id !== e.pointerId) return; pkShow(5000); g.d = Math.max(0, Math.min(pkRoom(), e.clientX - g.x)); $('#pkKnob').style.transform = `translateX(${g.d}px)`; $('#pkBar em').style.opacity = 1 - g.d / pkRoom(); });
+  const up = e => { const g = pk.drag; if (!g || g.id !== e.pointerId) return; pk.drag = null; if (e.type === 'pointerup' && g.d >= pkRoom() * 0.9) return pkOff(); $('#pkBar').classList.remove('on'); $('#pkKnob').style.transform = ''; $('#pkBar em').style.opacity = ''; };
+  d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+}
+const pkRoom = () => $('#pkBar').clientWidth - $('#pkKnob').offsetWidth - 8;
+function pkShow(ms){ if (!pk.el) return; if (!pk.el.classList.contains('up')) { pk.seen = performance.now(); pk.el.classList.add('up'); } pk.till = performance.now() + ms; pkDraw(); }
+function pkOff(){ if (!pk.el) return; pk.el.remove(); pk.el = null; pk.drag = null; if (lv.P) lvDraw(1); }
+function pkDraw(){
+  const d = pk.el; if (!d) return; const stay = lv.st !== 'run';                    // paused or finished: stays lit, so it is the first thing you see
+  if (!stay && !pk.drag && performance.now() > pk.till) { d.classList.remove('up'); pk.intro = false; return; } d.classList.add('up'); if (!lv.P) return;
+  const t = Math.min(lvNow(), lv.P.total), g = lvSeg(t), set = (id, v) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
+  set('#pkPh', lv.st === 'done' ? 'DONE' : lv.st === 'pause' ? 'PAUSED' : lvBig(g, lv.sp.of)); set('#pkT', lv.st === 'done' ? '' : fmtTime(Math.max(0, Math.ceil(g.b - t - .05))));
+  set('#pkMsg', lv.st === 'done' ? (lv.m.drill ? 'That works. Slide to finish.' : 'Slide, then log it.') : lv.st === 'pause' ? 'Something stopped the sound. Slide to carry on.' : pk.intro ? 'Going dark. Your music and the calls carry on. Leave the side button alone.' : '');
+}
 // you on the map, and him when the story has him on it
 function lvDots(f){
   const me = $('#lvMe'); if (!me || !lv.pt) return; if (lv.st === 'done') f = Math.min(1, lv.res.s / Math.max(1, lv.P.total - (lv.P.G[0].k === 'lead' ? 14 : 0)));
@@ -1850,6 +1884,7 @@ document.addEventListener('click', e => {
   else if (k === 'go') lvLoad(0, true);
   else if (k === 'resume') lvLoad(lv.back, true);
   else if (k === 'fresh' || k === 'back') { store.set('cf_live', null); ML = null; const id = lv.id; lvClose(); mlKeep(); lvOpen(id); }
+  else if (k === 'pocket') pkOn();
   else if (k === 'pause') lvPause(); else if (k === 'play') { if (lv.el.error || !lv.el.mix && !lv.el.currentSrc) lvLoad(lvNow(), true); else lvPlay(); lvWord('lv.back'); }
   else if (k === 'catch') { const t = lvNow() + (Date.now() - lv.gap) / 1000; if (t >= lv.P.total) { lv.off = lv.P.total; lv.swap = true; lvDone(); } else lvLoad(t, true); }
   else if (k === 'skip') lvSkip(); else if (k === 'sp') lvSpeed(Number(v));
