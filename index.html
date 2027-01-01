@@ -705,6 +705,62 @@ body.typing #rest{display:none!important}
 .rankc .rk svg{flex:none}
 .stat .v{line-height:1.1}
 .item b{font-weight:600}
+/* live mission */
+.ov.lv{background:#03090c;color:#e8f6f9;font-family:Rajdhani,var(--head);overflow:hidden auto;z-index:55}
+.lv>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto;flex:none}
+.lvh{display:flex;align-items:center;min-height:40px;padding:0 16px;font:700 11px Rajdhani,var(--head);letter-spacing:.16em;color:var(--amber)}
+.lvx{order:2;margin-left:auto;margin-right:-10px;width:44px;height:44px;background:none;border:0;color:#cfe3e8;font-size:18px}
+#lvMain{flex:1 0 auto;display:flex;flex-direction:column}
+.lvmap{position:relative;height:100%;overflow:hidden;border-top:1px solid #12313a;border-bottom:1px solid #12313a}
+.lvmap img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;filter:brightness(.72)}
+.lvmap svg{position:absolute;left:0;top:0;max-width:none}
+.lvmap path{fill:none;stroke-width:3;stroke-linecap:round}.lvmap .ah{stroke:rgba(240,248,250,.55);stroke-dasharray:2 7}.lvmap .dn{stroke:var(--amber)}
+.lvmap rect{fill:#f2f6f8}.lvmap rect.to{fill:rgba(4,14,18,.85);stroke:var(--amber);stroke-width:2.5}
+.lvmap .me{fill:var(--amber);stroke:#03090c;stroke-width:2}.lvmap .foe{fill:#ff3b4d;stroke:#03090c;stroke-width:2;opacity:0;transition:opacity 1.2s}.lvmap .foe.on{opacity:1}
+.lvb{flex:1 0 auto;padding:14px 16px 0}
+.lvb h1{font:700 32px/1.05 Rajdhani,var(--head);letter-spacing:.06em;margin:0 0 4px;color:#fff}
+.lvtask{font:600 15px/1.35 Rajdhani,var(--head);letter-spacing:.03em;color:#cfe3e8;margin-bottom:14px}
+.lvbar{display:flex;gap:2px}.lvbar i{display:block;height:10px;background:#12313a;min-width:2px;overflow:hidden}.lvbar u{display:block;height:100%;width:0;background:#6fd3e6}
+.lvbar .work,.lvbar .pick,.lvbar .shut,.lvbar .quick{background:#4a380f}.lvbar .work u,.lvbar .pick u,.lvbar .shut u,.lvbar .quick u{background:var(--amber)}
+.lvsum{display:flex;gap:18px;margin:8px 0 14px}.lvsum b{font:700 20px Rajdhani,var(--head);letter-spacing:.03em;color:#fff}
+.lvopt{display:flex;flex-wrap:wrap;gap:0 18px}
+.lvtk{display:flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;color:#cfe3e8;font:600 16px Rajdhani,var(--head);letter-spacing:.02em}
+.lvtk i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid rgba(220,240,246,.75);font:700 15px/1 var(--head);color:#03090c}.lvtk.on i{background:#6fd3e6;border-color:#6fd3e6}
+.lvsnd{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(111,211,230,.4);margin-top:12px}.lvsnd button{min-height:44px;background:none;border:0;color:#7fa9b3;font:700 15px Rajdhani,var(--head);letter-spacing:.03em}.lvsnd button.on{background:rgba(111,211,230,.16);color:#e8f6f9}
+.lvhint{font:600 14px/1.4 Rajdhani,var(--head);color:#8fb4bd;margin:8px 0 0}
+.lvf{padding:14px 16px 18px}.lvf .lvbar{margin-bottom:8px}.lv .mlgo:disabled{opacity:.45}
+.lvb2{display:block;width:100%;min-height:46px;margin-top:8px;background:none;border:1px solid rgba(111,211,230,.5);color:#e8f6f9;font:700 16px Rajdhani,var(--head);letter-spacing:.06em}.lvb2.dim{border-color:transparent;color:#8fb4bd;min-height:44px;margin-top:2px}
+.lvb.run{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lvph{font:700 22px/1.1 Rajdhani,var(--head);letter-spacing:.16em;color:#8fdcea}.hot .lvph{color:var(--amber)}
+.lvt{font:700 min(150px,37vw)/.92 Rajdhani,var(--head);font-variant-numeric:tabular-nums;color:#8fdcea;letter-spacing:-.01em}.hot .lvt{color:#fff}.off .lvt,.off .lvph{color:#7fa9b3}
+.lvv{font:700 42px/1.1 Rajdhani,var(--head);font-variant-numeric:tabular-nums;color:#cfe3e8;min-height:46px}.lvv small{font-size:20px;color:#9cc3dd}.hot .lvv{color:var(--amber)}
+.lvv.up{color:var(--amber);animation:lvup .5s ease-in-out 4 alternate}@keyframes lvup{to{opacity:.45}}
+.lvnx{font:600 16px Rajdhani,var(--head);letter-spacing:.03em;color:#9cc3dd;margin-top:2px}
+.lvsay{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;width:100%;min-height:78px;padding-top:12px;border-top:1px solid #12313a;opacity:1;transition:opacity 1s}.lvsay b{font:700 12px/1 Rajdhani,var(--head);letter-spacing:.14em;color:#03090c;background:#8fdcea;padding:4px 6px 3px;margin-top:2px}
+.lvsay p{margin:0;font:600 17px/1.35 Rajdhani,var(--head);color:#e8f6f9}.lvsay.old{opacity:.45}.lvsay:not(.in){visibility:hidden}
+.lvsay.in p{animation:lvin .35s ease-out}@keyframes lvin{from{opacity:0;transform:translateY(5px)}}
+.lvtot{display:flex;justify-content:space-between;font:600 14px Rajdhani,var(--head);letter-spacing:.03em;color:#9cc3dd;font-variant-numeric:tabular-nums}
+.lvadj{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:10px}.lvadj span{font:700 11px Rajdhani,var(--head);letter-spacing:.18em;color:#8fb4bd}
+.lvadj button,.lvctl button{min-height:48px;background:rgba(111,211,230,.08);border:1px solid rgba(111,211,230,.4);color:#e8f6f9;font:700 17px Rajdhani,var(--head);letter-spacing:.06em}
+.lvctl{display:flex;gap:8px;margin-top:8px}.lvctl button{flex:1}.lvctl .go{background:#f2f6f8;color:#05090c;border-color:#f2f6f8}.lvctl .st{border-color:rgba(224,83,61,.7);color:#f1a99c}
+.lv .verdict{margin:2px 0}
+.lvstats{display:flex;gap:8px;margin:14px 0 10px}.lvstats>div{flex:1;border:1px solid rgba(111,211,230,.35);padding:8px 10px}.lvstats span{display:block;font:700 11px Rajdhani,var(--head);letter-spacing:.14em;color:#8fdcea}.lvstats b{font:700 24px/1.15 Rajdhani,var(--head);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lvstats input{width:100%;height:30px;padding:0;background:none;border:0;border-bottom:1px dashed var(--amber);border-radius:0;color:var(--amber);font:700 22px Rajdhani,var(--head)}
+.lvef span{font:600 15px Rajdhani,var(--head);color:#cfe3e8}.lvef>div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}.lvef button{height:44px;padding:0;background:rgba(111,211,230,.08);border:1px solid rgba(111,211,230,.35);color:#e8f6f9;font:700 17px Rajdhani,var(--head)}.lvef button.on{background:var(--amber);border-color:var(--amber);color:#141005}
+/* the base and the weekly minimum */
+.fobsvg{display:block;width:100%;height:auto}.fobsvg .new{animation:fobin .7s cubic-bezier(.2,.9,.3,1.2) both}@keyframes fobin{from{opacity:0;transform:translateY(-26px)}}
+.fobsvg .blip{animation:lvup .9s ease-in-out infinite alternate}.fobsvg .smoke{animation:lvup 2.4s ease-in-out infinite alternate}
+.hchip{font:700 12px var(--hud);font-style:normal;letter-spacing:.08em;border:1px solid var(--line2);color:var(--muted);padding:4px 9px 3px}.hchip.on{border-color:#6fd3e6;background:#6fd3e6;color:#04141a}
+.chold{width:100%;display:flex;align-items:center;gap:6px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:600 13px var(--hud);letter-spacing:.06em;padding:0 0 9px;margin-bottom:9px;min-height:36px;text-align:left}.chold>span{margin-right:auto}.chold .arr{color:#8fdcea;margin-left:4px}
+.basebox{background:#03090c;border:1px solid #12313a;margin-top:12px;padding:10px 12px 12px;font-family:Rajdhani,var(--head)}.basebox .top{display:flex;justify-content:space-between;gap:10px;font:700 13px Rajdhani,var(--head);letter-spacing:.14em;color:#8fdcea}
+.basebox .say{font:600 16px/1.4 Rajdhani,var(--head);color:#e8f6f9;margin:10px 0 0}.basebox .hchips{display:flex;gap:6px;margin-top:10px}
+.bparts{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:10px}.bparts span{display:flex;gap:8px;padding:5px 0;border-top:1px solid #12313a;font:600 15px Rajdhani,var(--head);color:#6f8f96}.bparts span.on{color:#e8f6f9}.bparts span.nx{color:var(--amber)}.bparts i{font-style:normal;width:16px;text-align:center}
+.dstory{border-top:1px solid var(--line);padding:10px 0 4px}.dstory b{font:700 16px var(--hud);letter-spacing:.05em}.dstory i{font-style:normal}.dstory i.gold{color:#f5c542}.dstory i.bronze{color:#cd8b4f}.brief .dstory p{margin:6px 0 4px;color:#cfe3e8;font-size:15px}
+.dbase{border-top:1px solid var(--line);padding-top:8px}.dbase b{display:block;font:700 18px var(--hud);letter-spacing:.05em;margin-top:4px}.brief .dbase p{margin:2px 0 0;color:#cfe3e8}
+.dbq{display:block;width:100%;text-align:left;background:rgba(111,211,230,.07);border:1px solid rgba(111,211,230,.35);color:#e8f6f9;padding:10px 12px;margin:8px 0;font:500 14px/1.5 var(--body)}.dbq span{display:block;font:700 12px var(--hud);letter-spacing:.14em;color:#8fdcea;margin-bottom:3px}
+.mllive{display:block;width:100%;margin-top:14px;background:rgba(242,182,50,.10);border:1px solid var(--amber);color:#fff;text-align:left;padding:12px 14px;font-family:Rajdhani,var(--head)}.mllive b{display:block;font:700 20px/1.1 Rajdhani,var(--head);letter-spacing:.08em;color:var(--amber)}.mllive span{font:600 14px/1.35 Rajdhani,var(--head);color:#cfe3e8}
+@media (prefers-reduced-motion:reduce){.fobsvg .new,.fobsvg .blip,.fobsvg .smoke,.lvv.up,.lvsay.in p{animation:none}}
+.mlpaste{scroll-margin-top:76px}.mlpaste textarea{width:100%;background:rgba(4,14,18,.9);border:1px solid rgba(111,211,230,.35);color:#e8f6f9;padding:10px}
 </style>
 </head>
 <body>
@@ -733,6 +789,7 @@ body.typing #rest{display:none!important}
   <button class="btn sm" data-a="rest-stop">Done</button>
 </div></div>
 
+<div class="ov lv" id="live"></div>
 <div class="ov" id="cad">
   <div class="wrap ov-h">
     <button class="back" data-a="cad-close">✕ Close</button>
@@ -765,14 +822,14 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v62';
+const APP_VERSION = 'cf-v63';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const pad = n => String(n).padStart(2, '0');
 // Audio is kept on the phone across app updates. Bump a file's number here when its recording changes.
-const AUDIO_V = {};
+const AUDIO_V = { ops_frostline: 2 };
 const aud = f => 'audio/' + f + '?v=' + (AUDIO_V[f.replace(/\.\w+$/, '')] || 1);
 function todayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
 function nowTime(){ const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -1065,8 +1122,8 @@ function vStatus(){
   const warns = (P.warnings || []).map(w => `<div class="warn">⚠ ${esc(w.text)}</div>`).join('');
   return `<div class="status"><button class="rankc" data-a="go" data-v="rank"><div class="rk">${insignia(P.rank_index)}<div><h2>${esc(P.rank)}</h2><div class="sub">+${P.xp_today} XP today · ${P.xp_28} in 28 days</div></div></div>${bar}${line}</button>${st}</div>${warns}`;
 }
-/* ---------- Ops: campaigns, weekly run ring, Commando tests, medical chits ---------- */
-const CAMPAIGN = {"id": "frostline", "name": "Operation Frostline", "short": "FROSTLINE", "start": "2026-11-30", "weeks": 7, "ribbon": ["#e9f1f6", "#1d3b5c", "#9cc3dd", "#1d3b5c", "#e9f1f6"], "intro": "This is Operation Frostline. Six weeks deployed in a cold northern country, with one job: recce. Watch, map, report, and never be seen. The enemy isn't the problem. The distance is. Each week you'll get three missions. Two runs minimum, every week, no excuses. All three earns the clasp. At the end of week six there's a final objective, and it's the bleep test. Recce troops move further, faster and quieter than anyone else. Time to become one. Good luck.", "phases": ["Insertion", "Route recce", "Kit trial", "Lie-up", "Deep recce", "Close target recce", "Extraction"], "missions": [["w1m1", "easy", 30, "BIRCH LINE", "30 min easy, zone 2", "Operation Frostline, week one. Insertion. Mission one, codename Birch Line. Situation: you're in country. Snow on the ground, forest to the east, and nobody knows we're here. Mission: a thirty-minute route recce along the treeline. Execution: zone two the whole way. If you can't hold a conversation, you're too fast, and too loud. Move out."], ["w1m2", "intervals", 30, "GREY HARE", "8 × 400 m hard, walk 200 m between", "Mission two, codename Grey Hare. Situation: the route north crosses open farmland with no cover. Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover. Execution: hard but controlled, seven out of ten. Every bound at the same pace. Don't empty the tank on the first one."], ["w1m3", "long", 40, "LONG NIGHT", "40 min easy, continuous", "Mission three, codename Long Night. Situation: we need eyes on the river crossing before first light. Mission: forty minutes of continuous movement to the observation post. Execution: slow and steady, zone two. Walk the hills if you have to. Arriving fresh matters more than arriving fast."], ["w2m1", "easy", 35, "AMBER POST", "35 min easy, zone 2", "Week two. Route recce. Mission one, codename Amber Post. Situation: the observation post is in, and command wants the road network mapped. Mission: thirty-five minutes along the eastern roads. Execution: zone two, eyes open, breathing quiet. This is the work nobody sees. It's also the work that wins."], ["w2m2", "intervals", 35, "IRON FERRY", "5 × 800 m, walk 400 m between", "Mission two, codename Iron Ferry. Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast. Mission: five bounds of eight hundred metres, walking four hundred between each. Execution: steady and strong. Hold your pace on the last one. That's the one that counts."], ["w2m3", "long", 45, "NORTH WIND", "45 min easy (an airsoft day counts)", "Mission three, codename North Wind. Situation: the weather's turning and the patrol window is closing. Mission: forty-five minutes, long and slow, to the far side of the valley. Execution: zone two, and fuel before you go. If you're deployed on a live exercise this weekend, the field day counts. Make it a good one."], ["kt1", "easy", 25, "COLD START", "25 min easy: first run in the new shoes", "Kit trial. Mission one, codename Cold Start. Situation: an airdrop landed overnight at the FOB, with new boots and new insoles. Command wants them proven before we go back out. Mission: twenty-five minutes, easy, on a loop from the FOB. Execution: zone two. Short and smooth, and pay attention to your feet. Any hot spots, any pain, report it."], ["kt2", "intervals", 30, "FIRST TRACKS", "6 × 400 m steady, walk 200 m between (new shoes: ease in)", "Mission two, codename First Tracks. Situation: the new boots need to prove themselves at pace. Mission: six bounds of four hundred metres at a steady pace, walking two hundred between each. Execution: half a step slower than last time. Smooth and relaxed. If your feet complain, finish on the cross trainer."], ["kt3", "easy", 30, "FRESH POWDER", "30 min easy in the new shoes, back to the FOB", "Mission three, codename Fresh Powder. Situation: the last test before we rejoin the route. Mission: thirty minutes, easy, back to the FOB. Execution: zone two, nothing harder. If the kit holds up, we move out next week, back on the original route."], ["w3m1", "easy", 30, "STILL WATER", "30 min properly easy", "Week three. Lie-up. Mission one, codename Still Water. Situation: we've been out for two weeks and the troop is tired. Command has ordered a lie-up. Mission: thirty minutes, easy. Execution: properly easy. Lie-up weeks are how you're still standing in week six. Don't waste it trying to be a hero."], ["w3m2", "strides", 25, "SNOW FOX", "20 min easy + 6 × 20 s quick pick-ups", "Mission two, codename Snow Fox. Situation: we keep the legs sharp without draining them. Mission: twenty minutes easy, then six pick-ups of twenty seconds, quick and relaxed, with full recovery between. Execution: fast feet, loose shoulders. Finish feeling like you could do it all again."], ["w3m3", "long", 40, "LONG SHADOW", "40 min easy", "Mission three, codename Long Shadow. Situation: the lie-up ends tonight. Mission: forty minutes to reposition the patrol. Execution: zone two, nothing harder. Next week, we go deeper."], ["w4m1", "easy", 35, "RED KESTREL", "35 min easy, zone 2", "Week four. Deep recce. Mission one, codename Red Kestrel. Situation: the holidays won't stop the enemy, and they won't stop us. Mission: thirty-five minutes, easy. Execution: zone two. Get it done early, before the festivities get you."], ["w4m2", "intervals", 40, "COLD IRON", "6 × 800 m, walk 400 m between", "Mission two, codename Cold Iron. Situation: the target area is further out than we first thought. Mission: six bounds of eight hundred metres, walking four hundred between each. Execution: one more rep than last time, at the same pace. That's what progress looks like."], ["w4m3", "long", 50, "DEEP SNOW", "50 min easy, continuous", "Mission three, codename Deep Snow. Situation: this is the longest move of the operation. Mission: fifty minutes, continuous. Execution: start slower than you think you need to. Eat something before you go, and drink. Bring the patrol home."], ["w5m1", "easy", 35, "GLASS EYE", "35 min easy, zone 2", "Week five. Close target recce. Mission one, codename Glass Eye. Situation: we're close now. Mission: thirty-five minutes, easy, to keep the engine ticking over. Execution: zone two. Save your legs for mission two."], ["w5m2", "intervals", 30, "KNIFE EDGE", "20 m shuttles: 8 × 1 min at bleep level 9–10 pace, 1 min rest", "Mission two, codename Knife Edge. Situation: final approach to the target, in short rushes under observation. Mission: on a twenty-metre line, eight rounds of one minute shuttling at bleep level nine to ten pace, with one minute of rest between. Execution: touch every line, turn hard, keep the rhythm. This is exactly what the bleep test feels like. Get used to it."], ["w5m3", "long", 50, "NEW DAWN", "50 min easy", "Mission three, codename New Dawn. Situation: new year, same mission. Mission: fifty minutes, easy. Execution: zone two all the way. Whatever you did last night, sweat it out steady."], ["w6m1", "easy", 30, "LAST LIGHT", "30 min easy, zone 2", "Week six. Extraction. Mission one, codename Last Light. Situation: the job's done, and the extraction window opens this week. Mission: thirty minutes, easy. Execution: zone two. Stay sharp. Don't get sloppy on the way out."], ["w6m2", "intervals", 25, "SHARP STEEL", "4 × 400 m quick, walk 200 m between", "Mission two, codename Sharp Steel. Situation: one last check of the legs before the final objective. Mission: four bounds of four hundred metres, walking two hundred between each. Execution: quick, but comfortable. Leave feeling sharp, not tired."], ["w6m3", "test", 0, "FINAL OBJECTIVE", "Full benchmark: bleep test, press-ups, sit-ups, pull-ups", "Final objective. Situation: six weeks ago you ran level eight point five. Since then, you've run in the cold, the dark and the holidays. Mission: the full benchmark. Bleep test, press-ups, sit-ups, pull-ups. Execution: eat ninety minutes before, warm up properly, and on the bleep test, go until you genuinely can't make the line. This is what all of it was for. Go and get it."]], "lines": {"deb1": "Mission complete. Good drills. Get some scoff in, and get your head down.", "deb2": "Mission complete. Intelligence logged. That's another one in the bank.", "deb3": "Mission complete. Nobody saw you, nobody heard you. Exactly right.", "deb4": "Mission complete. Steady work. The patrol's in good shape.", "ring_closed": "Two runs in. Weekly ring closed. The streak holds.", "week_clear": "All three missions complete this week. That's how it's done.", "ring_missed": "Weekly ring missed. The streak's gone. Regroup, and go again on Monday.", "final_gold": "Operation Frostline complete. Every mission done, and the final objective taken. Campaign medal, with clasp. Outstanding work.", "final_medal": "Operation Frostline complete. The job got done. Campaign medal awarded. Next time, every mission.", "final_none": "Operation Frostline is over. Too many missions were missed. No medal this time. Regroup, and go again.", "ct_endurance": "Commando test complete: the Endurance Course. Six kilometres in one go. One down, three to go.", "ct_tarzan": "Commando test complete: the Tarzan Assault Course. Every rep done, nothing left out there.", "ct_speedmarch": "Commando test complete: the nine-mile speed march. Fourteen and a half kilometres in a single week.", "ct_30miler": "Commando test complete: the thirty-miler. Forty-eight kilometres in four weeks. That's the big one.", "green_beret": "All four Commando tests complete. You've earned the green beret. Wear it well.", "chit_on": "Medical chit logged. Ring and streak are paused. Get yourself fixed, then get back out there."}, "order": ["intro", "w1m1", "w1m2", "w1m3", "w2m1", "w2m2", "w2m3", "w3m1", "w3m2", "w3m3", "w4m1", "w4m2", "w4m3", "w5m1", "w5m2", "w5m3", "w6m1", "w6m2", "w6m3", "deb1", "deb2", "deb3", "deb4", "ring_closed", "week_clear", "ring_missed", "final_gold", "final_medal", "final_none", "ct_endurance", "ct_tarzan", "ct_speedmarch", "ct_30miler", "green_beret", "chit_on"], "fob": {"at": 2, "weeks": 3, "name": "ESTABLISH FOB", "detail": "Rest, refit and recover. New kit inbound", "brief": "Change of plan. The weather has closed in, and the troop needs to regroup. We're establishing a forward operating base. Mission: one week to rest, refit and recover. Execution: sleep, eat well, and sort your kit. An airdrop is inbound with new kit. We test it next week."}};
+/* ---------- Ops: campaigns, the weekly minimum, Commando tests, medical chits ---------- */
+const CAMPAIGN = {"id": "frostline", "name": "Operation Frostline", "short": "FROSTLINE", "start": "2026-11-30", "weeks": 7, "ribbon": ["#e9f1f6", "#1d3b5c", "#9cc3dd", "#1d3b5c", "#e9f1f6"], "intro": "This is Operation Frostline. Six weeks deployed in a cold northern country, with one job: recce. Watch, map, report, and never be seen. The enemy isn't the problem. The distance is. Each week you'll get three missions. Two runs minimum, every week, no excuses. All three earns the clasp. At the end of week six there's a final objective, and it's the bleep test. Recce troops move further, faster and quieter than anyone else. Time to become one. Good luck.", "phases": ["Insertion", "Route recce", "Kit trial", "Lie-up", "Deep recce", "Close target recce", "Extraction"], "missions": [["w1m1", "easy", 30, "BIRCH LINE", "30 min easy, zone 2", "Operation Frostline, week one. Insertion. Mission one, codename Birch Line. Situation: you're in country. Snow on the ground, forest to the east, and nobody knows we're here. Mission: a thirty-minute route recce along the treeline. Execution: zone two the whole way. If you can't hold a conversation, you're too fast, and too loud. Move out."], ["w1m2", "intervals", 30, "GREY HARE", "8 × 400 m hard, walk 200 m between", "Mission two, codename Grey Hare. Situation: the route north crosses open farmland with no cover. Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover. Execution: hard but controlled, seven out of ten. Every bound at the same pace. Don't empty the tank on the first one."], ["w1m3", "long", 40, "LONG NIGHT", "40 min easy, continuous", "Mission three, codename Long Night. Situation: we need eyes on the river crossing before first light. Mission: forty minutes of continuous movement to the observation post. Execution: slow and steady, zone two. Walk the hills if you have to. Arriving fresh matters more than arriving fast."], ["w2m1", "easy", 35, "AMBER POST", "35 min easy, zone 2", "Week two. Route recce. Mission one, codename Amber Post. Situation: the observation post is in, and command wants the road network mapped. Mission: thirty-five minutes along the eastern roads. Execution: zone two, eyes open, breathing quiet. This is the work nobody sees. It's also the work that wins."], ["w2m2", "intervals", 35, "IRON FERRY", "5 × 800 m, walk 400 m between", "Mission two, codename Iron Ferry. Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast. Mission: five bounds of eight hundred metres, walking four hundred between each. Execution: steady and strong. Hold your pace on the last one. That's the one that counts."], ["w2m3", "long", 45, "NORTH WIND", "45 min easy (an airsoft day counts)", "Mission three, codename North Wind. Situation: the weather's turning and the patrol window is closing. Mission: forty-five minutes, long and slow, to the far side of the valley. Execution: zone two, and fuel before you go. If you're deployed on a live exercise this weekend, the field day counts. Make it a good one."], ["kt1", "easy", 25, "COLD START", "25 min easy: first run in the new shoes", "Kit trial. Mission one, codename Cold Start. Situation: an airdrop landed overnight at the FOB, with new boots and new insoles. Command wants them proven before we go back out. Mission: twenty-five minutes, easy, on a loop from the FOB. Execution: zone two. Short and smooth, and pay attention to your feet. Any hot spots, any pain, report it."], ["kt2", "intervals", 30, "FIRST TRACKS", "6 × 400 m steady, walk 200 m between (new shoes: ease in)", "Mission two, codename First Tracks. Situation: the new boots need to prove themselves at pace. Mission: six bounds of four hundred metres at a steady pace, walking two hundred between each. Execution: half a step slower than last time. Smooth and relaxed. If your feet complain, finish on the cross trainer."], ["kt3", "easy", 30, "FRESH POWDER", "30 min easy in the new shoes, back to the FOB", "Mission three, codename Fresh Powder. Situation: the last test before we rejoin the route. Mission: thirty minutes, easy, back to the FOB. Execution: zone two, nothing harder. If the kit holds up, we move out next week, back on the original route."], ["w3m1", "easy", 30, "STILL WATER", "30 min properly easy", "Sector four. Lie-up. Mission one, codename Still Water. Situation: one man has followed us since the treeline, and we never saw him. So we stop moving, and make him come to us. Mission: thirty minutes, easy, along the frozen lake, laying a false trail. Execution: properly easy. He's reading your tracks, so give him somebody tired and careless. Zone two, and not a step faster."], ["w3m2", "strides", 25, "SNOW FOX", "20 min easy + 6 × 20 s quick pick-ups", "Mission two, codename Snow Fox. Situation: Red Kestrel has taken the bait. He's on the false trail, and he's close. Mission: twenty minutes easy to draw him in, then six quick pick-ups of twenty seconds to break away. Execution: fast feet, loose shoulders, and full recovery after every one. You're not sprinting. You're disappearing."], ["w3m3", "long", 40, "LONG SHADOW", "40 min easy", "Mission three, codename Long Shadow. Situation: Kestrel is one man short, and we don't know where the twelfth is. The lie-up ends tonight. Mission: forty minutes to reposition the patrol before he reports in. Execution: zone two, nothing harder. Stay in the shadows, and look twice at everything."], ["w4m1", "easy", 35, "RED KESTREL", "35 min easy, zone 2", "Sector five. Deep recce. Mission one, codename Red Kestrel. Situation: there's a road out here that doesn't exist, and Kestrel is guarding it himself. Mission: thirty-five minutes, easy, following it from inside the trees. Execution: zone two. Stay off the road, stay quiet, and don't race him. He'd like that."], ["w4m2", "intervals", 40, "COLD IRON", "6 × 800 m, walk 400 m between", "Mission two, codename Cold Iron. Situation: the road runs out onto open ice, with no cover for a long way. Mission: six bounds of eight hundred metres, walking four hundred between each. Execution: the same pace, every time. Sprint the first one, and you'll be caught in the open on the last."], ["w4m3", "long", 50, "DEEP SNOW", "50 min easy, continuous", "Mission three, codename Deep Snow. Situation: the railway runs north, into the deepest snow in the country. Mission: fifty minutes, continuous, to the end of the line. This is the longest move of the operation. Execution: start slower than you think you need to. Eat something before you go, drink, and follow the rails."], ["w5m1", "easy", 35, "GLASS EYE", "35 min easy, zone 2", "Sector six. Close target recce. Mission one, codename Glass Eye. Situation: there's something alive inside that mountain, and command wants eyes on it. Mission: thirty-five minutes, easy, in a wide loop around the tunnel, looking for a way to see in. Execution: zone two. Save your legs for mission two."], ["w5m2", "intervals", 30, "KNIFE EDGE", "20 m shuttles: 8 × 1 min at bleep level 9–10 pace, 1 min rest", "Mission two, codename Knife Edge. Situation: the last approach to that door is a ledge, twenty metres long, with cover at each end. The station sends out a pulse, and it hears anything caught in the open. We've marked out a copy of it back here, so you can learn it. Mission: eight rounds of one minute, shuttling at bleep level nine to ten pace, with one minute of rest between. Execution: touch every line, turn hard, and be in cover before it sounds. Learn the rhythm. You're going to need it."], ["w5m3", "long", 50, "NEW DAWN", "50 min easy", "Mission three, codename New Dawn. Situation: they can hear every radio we've got, so the final plan can't go by radio. It goes by runner. That's you. Mission: fifty minutes, easy, to carry it to the rest of the troop. Execution: zone two all the way. Don't write it down, don't say it out loud, and don't be late."], ["w6m1", "easy", 30, "LAST LIGHT", "30 min easy, zone 2", "Sector seven. Extraction. Mission one, codename Last Light. Situation: we've changed the radios, so I can talk to you again, for now. The plan's set, and the window opens at the end of this week. Mission: thirty minutes, easy, to learn the way out before we need it. Execution: zone two. Stay sharp. Most people get caught on the way home."], ["w6m2", "intervals", 25, "SHARP STEEL", "4 × 400 m quick, walk 200 m between", "Mission two, codename Sharp Steel. Situation: one last check of the legs before the final objective. Mission: four bounds of four hundred metres, walking two hundred between each. Execution: quick, but comfortable. Leave it feeling sharp, not tired. After this one, the radio goes off."], ["w6m3", "test", 0, "FINAL OBJECTIVE", "Full benchmark: bleep test, press-ups, sit-ups, pull-ups", "Final objective. No radio for this one, so listen now. Situation: one ledge, one door, and a pulse that gets faster the longer you're out there. You know the number you started on. Mission: the full benchmark. Bleep test, press-ups, sit-ups, pull-ups. Execution: eat ninety minutes before, and warm up properly. On the bleep test, be over the line before every sound, and keep going until you genuinely can't. This is what all of it was for. Go and beat that number."]], "lines": {"deb1": "Mission complete. Good drills. Get some scoff in, and get your head down.", "deb2": "Mission complete. Intelligence logged. That's another one in the bank.", "deb3": "Mission complete. Nobody saw you, nobody heard you. Exactly right.", "deb4": "Mission complete. Steady work. The patrol's in good shape.", "week_clear": "All three missions complete this week. That's how it's done.", "final_gold": "The station's dark. Not a sound out of it. Every mission done, and the final objective taken. Campaign medal, with clasp. One more thing. There was a ration pack on the wire this morning, folded up neat. I think that's his way of saying, well played. Outstanding work.", "final_medal": "The station's dark, and you're out in one piece. The job got done. Campaign medal awarded. Kestrel walked away, though, and he knows your pace now. Next time, every mission.", "final_none": "We had to pull out. The station's still listening, and Kestrel's still out there. No medal this time. Regroup, and go again.", "ct_endurance": "Commando test complete: the Endurance Course. Six kilometres in one go. One down, three to go.", "ct_tarzan": "Commando test complete: the Tarzan Assault Course. Every rep done, nothing left out there.", "ct_speedmarch": "Commando test complete: the nine-mile speed march. Fourteen and a half kilometres in a single week.", "ct_30miler": "Commando test complete: the thirty-miler. Forty-eight kilometres in four weeks. That's the big one.", "green_beret": "All four Commando tests complete. You've earned the green beret. Wear it well.", "chit_on": "Medical chit logged. Ring and streak are paused. Get yourself fixed, then get back out there.", "wk.held": "Two runs and a gym session. The sector's held.", "wk.lost": "We lost some ground last week. It happens. New week. Go again.", "bs1": "Stores are in. We won't starve.", "bs2": "Comms mast is up. Careful what you say on it.", "bs3": "The generator's running. We've got lights.", "bs4": "Watchtower's built. Nobody gets that close again.", "bs5": "The cookhouse is open. Hot food tonight.", "bs6": "Landing site's marked. The next airdrop won't miss.", "bs7": "Medical tent's up. Try not to need it.", "bs8": "The armoury's stocked, and locked.", "bs9": "Second tent's up. You can stop sleeping next to the generator.", "bs10": "The snow truck's here. No, you can't drive it. You're running.", "bs11": "Perimeter lights are on. He'll have to find another way in.", "bs12": "The flag's up. That's not a camp any more. That's a base."}, "fob": {"at": 2, "weeks": 3, "name": "ESTABLISH FOB", "detail": "Rest, refit and recover. New kit inbound", "brief": "Change of plan. The weather has closed in, and the troop needs to regroup. We're establishing a forward operating base. Mission: one week to rest, refit and recover. Execution: sleep, eat well, and sort your kit. An airdrop is inbound with new kit. We test it next week."}, "recap": "Right, listen in. Here's where we are. We came in through the birches, mapped the river and the roads, and fought our way past a patrol that shouldn't have been there. Then the weather closed in, and we dug in here. From today, the rules are simple. Two runs and one gym session, every week, holds the sector. Runs push the route north. The gym builds this base. Anything more is a bonus. Boots on. We've got work to do.", "hold": 2, "story": {"kt1": {"c1": "Sentry on the north side says something moved in the trees last night. Probably a fox. Carry on.", "c2": "We've sent a man out to look at the tree line. Keep your loop tight to the wire.", "c3": "He's found a print. One boot, deep in the snow. It isn't one of ours. Finish your loop.", "db": "The boots are good. Now the bad news. Somebody stood at the edge of those trees last night and watched us sleep. One man, for a long time. Then he walked away."}, "kt2": {"c1": "We're following those prints while you work. One man, and light on his feet.", "c2": "They go all the way round the FOB, and then north. That's our route.", "c3": "He's quick. Quicker than you, at the moment. One more bound. Change my mind.", "db": "So, the first tracks weren't yours. He's been right round the wire, and he left heading north, on a route we haven't told anyone about."}, "kt3": {"c1": "New snow overnight. If he came back, we'll know.", "c2": "The sentry's got something on the wire. Stay on your loop. We'll look.", "c3": "Come straight in when your time's up. You'll want to see this.", "db": "He came back. And he left something on the wire, folded up neat. One of our own ration packs, from Birch Line. He hasn't just found us. He's been behind us since the first day."}, "w3m1": {"c1": "Drag your heels a little. Let him see where you've been.", "c2": "We're picking something up across the lake. It isn't our channel. Keep going.", "c3": "Call sign. Say again, we have a call sign. Bring it home.", "db": "The false trail worked. He stopped to report in, and we were listening. His call sign is Red Kestrel. Now he's got a name."}, "w3m2": {"c1": "He's behind you, about a kilometre back. Stay easy. You haven't seen him.", "c2": "He's closing. Hold your nerve. Not yet.", "c3": "Now. Quick feet, and vanish.", "db": "He's lost you. He stood where your tracks ran out, and he laughed. We counted his patrol while he did it. Eleven men. There should be twelve."}, "w3m3": {"c1": "Moving out. Nothing on the radio. That worries me more than something would.", "c2": "Halfway. There's a light up ahead that isn't on the map. Go wide of it.", "c3": "That's a man at a barrier. Which means that's a road. There's no road on any map we've got.", "db": "We've found the twelfth man. He isn't hunting us. He's guarding a road that isn't on any map, and he's been there for weeks. Next, we find out where it goes."}, "w3m3c": {"db": "We held them off, and one of them dropped a map case on his way out. There's a road marked on it that isn't on any map of ours, with a guard post halfway along. Next, we find out where it goes."}, "w4m1": {"c1": "There he is. First proper look at him. Tall, no helmet, no hurry.", "c2": "This road's been cleared. Nobody clears a road for nothing.", "c3": "Something heavy's been along here. Mark it, and keep moving.", "db": "That road is cleared of snow every single night, and something heavy is moving along it in the dark. Kestrel walks it himself, alone. He doesn't trust anyone else with it."}, "w4m2": {"c1": "Good. Stay low while you walk. The ice is thick enough. Probably.", "c2": "There's something under the snow here. Straight lines. Two of them.", "c3": "It's metal. One more bound, and then we dig.", "db": "Rails. There are rails under that snow. Cold iron, running dead straight to the north. It was never a road. It's a railway."}, "w4m3": {"c1": "Nothing out here but you and the rails. Settle in.", "c2": "Halfway. The snow's thinner here. Something's warming the ground.", "c3": "Stop. No, don't stop. Look left. That's a tunnel.", "db": "End of the line. There's a tunnel, with a steel door, two guards, and warm air coming out of it. Nobody told us about a tunnel. I've asked. They've gone very quiet."}, "w4m3c": {"db": "Well, now we know. They fought for that tunnel like it was their own front door. Nobody fights like that for an empty hole in the ground."}, "w5m1": {"c1": "Nice wide loop. Keep the ridge between you and the door.", "c2": "There's a vent up there, and no guard on it. Careless.", "c3": "I can see in. Screens. Headphones. Rows of people, all listening. Listening to what?", "db": "It's a listening station. They've had our radio since the first day. Every mission, every route, every word I've said to you. That's how Kestrel always knew where we'd be. He must have been laughing at us for weeks."}, "w5m2": {"c1": "That's the rhythm. Get to the line before the sound does.", "c2": "Halfway. From here, it gets faster.", "c3": "Last round. Beat it to the line.", "db": "We've timed it. The closer you get to that door, the faster the pulse comes. There's no way round it. You'll just have to be quicker than it is."}, "w5m3": {"c1": "I can't say much on here. You know why. Keep moving.", "c2": "Lovely weather. Nothing to report. Nothing at all.", "c3": "If anyone's listening, we all go home on Tuesday. Carry on, runner.", "db": "Message delivered. Every man in the troop knows the plan, and Kestrel knows nothing. That's the first time in this whole operation that we've been ahead of him. One sector left."}, "w5m3c": {"db": "Loud enough. Kestrel threw everything he had at you, and the runner walked straight past him. The troop has the plan. One sector left."}, "w6m1": {"c1": "Learn the ground. Next time, you'll be doing this tired.", "c2": "Hold on. There's a second set of tracks next to yours.", "c3": "They're fresh. He's out there with you. Don't look round. Just finish the run.", "db": "The way out is clear. You had company, though. One set of tracks, right beside yours, the whole way back. He could have stopped you. He didn't."}, "w6m2": {"c1": "That's it. Smooth.", "c2": "I've got used to this radio, you know. Don't tell anyone.", "c3": "Last one. The next thing you hear on this channel won't be me.", "db": "You're ready. The radio's going off now, and it stays off. One more briefing, and then you'll hear nothing but the pulse."}}};
 // the FOB: a rest hold between sectors. fob.weeks sets how long; everything after it moves with it
 const fobN = () => CAMPAIGN.fob ? (CAMPAIGN.fob.weeks || 1) : 0;
 const fobMon = () => opsCal().fob.start, fobEnd = () => opsCal().fob.end;    // fobEnd: the Monday missions resume
@@ -1132,19 +1189,24 @@ function opsInfo(){
   if (CAMPAIGN.off) return null; const K = opsCal();
   return { start: CAMPAIGN.start, hold: K.secs[K.secs.length - 1].end, paused: K.fob ? [[K.fob.start, addDaysStr(K.fob.end, -1)]] : [] };
 }
+const LIVE_SAY = {"lv.warm": "Warm-up. Ten minutes, nice and easy.", "lv.quick": "Quick feet. Twenty seconds.", "lv.ease": "Ease off.", "lv.ready": "Warm-up done. First bound coming up.", "lv.stand": "Stand by.", "lv.go": "Three. Two. One. Go.", "lv.start": "Mission start. Settle in.", "lv.cool": "That's the hard part done. Five minutes, walk it off.", "lv.end": "That's time. Good drills. Bring it in.", "up1": "Go, go, go.", "up2": "Up. Move.", "up3": "Next bound. Go.", "up4": "On your feet. Go.", "dn1": "In cover. Walk.", "dn2": "Down. Get your breath back.", "dn3": "Good bound. Walk it off.", "dn4": "Hold there. Shoulders down, and breathe.", "bd.ten": "Ten seconds.", "bd.half": "Halfway through.", "bd.two": "Two to go.", "bd.last": "Last one. Make it match the first.", "bd.done": "That's the last bound. Well done.", "bd.even": "Same pace. Don't race it.", "bd.hold": "Strong. Hold that.", "sp100": "Bring it up to ten.", "sp105": "Bring it up to ten point five.", "sp110": "Bring it up to eleven.", "sp115": "Bring it up to eleven point five.", "sp120": "Bring it up to twelve.", "sp125": "Bring it up to twelve point five.", "sp130": "Bring it up to thirteen.", "sp135": "Bring it up to thirteen point five.", "sp140": "Bring it up to fourteen.", "sp145": "Bring it up to fourteen point five.", "sp150": "Bring it up to fifteen.", "ez.five": "Five minutes in. Settle down, and let the pace come to you.", "ez.talk": "Can you talk in full sentences? If not, ease off.", "ez.watch": "Check your watch. You want zone two, and no higher.", "ez.feet": "Feet check. Any pain, slow to a walk. There are no medals for limping.", "ez.light": "Light steps. Quick feet, loose shoulders.", "ez.easy": "If this feels too easy, you're doing it right.", "ez.chase": "Nice and steady. Nobody's chasing you. Probably.", "ez.half": "Halfway. Same again.", "ez.ten": "Ten minutes left.", "ez.last5": "Five minutes left. Don't speed up.", "ez.one": "Last minute.", "lv.pause": "Paused. In your own time.", "lv.back": "Back on it.", "lv.stop": "We'll stop there. What you've done still counts.", "gr.above": "Above the standard. Outstanding.", "gr.met": "Standard met. Good work.", "gr.below": "Short of the standard, but it's done, and it counts."};
 const RUN_MIN_S = 1200;
 const isRun = r => r && r.type !== 'Yomp' && num(r.s) >= RUN_MIN_S;
+// a mission's own interval or pick-up session counts with every rep done, even when it comes in under 20 minutes
+const runCounts = r => { if (isRun(r)) return true; const o = r && r.mission ? mlReps(r) : null; return !!(o && o.of && o.n >= o.of); };
 const OPS_MIN = CAMPAIGN.missions.map((m, i) => ({ id: m[0], kind: m[1], min: m[2], name: m[3], detail: m[4], brief: m[5], week: Math.floor(i / 3), n: i % 3 }));
-function opsText(id){ if (id === 'intro') return CAMPAIGN.intro; if (id === 'fob' && CAMPAIGN.fob) return CAMPAIGN.fob.brief; if (/c$/.test(id) && COMBAT[id.slice(0, -1)]) return COMBAT[id.slice(0, -1)][1]; const m = OPS_MIN.find(x => x.id === id); return m ? m.brief : (CAMPAIGN.lines[id] || ''); }
+// kt1.c2 = the second radio call of that mission, kt1.db = its debrief
+const storyLine = id => { const g = /^(\w+)\.(c[123]|db)$/.exec(id); return g && CAMPAIGN.story && (CAMPAIGN.story[g[1]] || {})[g[2]] || ''; };
+function opsText(id){ if (storyLine(id)) return storyLine(id); if (id === 'recap') return CAMPAIGN.recap; if (LIVE_SAY[id]) return LIVE_SAY[id]; if (id === 'intro') return CAMPAIGN.intro; if (id === 'fob' && CAMPAIGN.fob) return CAMPAIGN.fob.brief; if (/c$/.test(id) && COMBAT[id.slice(0, -1)]) return COMBAT[id.slice(0, -1)][1]; const m = OPS_MIN.find(x => x.id === id); return m ? m.brief : (CAMPAIGN.lines[id] || ''); }
 function medicalDays(){ const o = {}; (B.phases || []).filter(p => p.phase === 'Medical').forEach(p => { for (let x = p.start; x && x <= p.end; x = addDaysStr(x, 1)) o[x] = p.notes || 'Medical'; }); return o; }
 function activeChit(){ const t = todayStr(); return (B.phases || []).find(p => p.phase === 'Medical' && p.start <= t && p.end >= t) || null; }
 
 /* ---------- Combat days: an airsoft game in a long-run week replaces that week's long run ---------- */
 const COMBAT = {
   w2m3: ['WHITE WOLF', "Mission three, codename White Wolf. Situation: the road network is mapped, and an enemy patrol has walked straight into it. Command is sending us in. Mission: a full day of live contact. Execution: short rushes, cover to cover, and stay low. Drink between every engagement, eat at lunch, and keep moving all day. Five hours in the field earns the star."],
-  w3m3: ['QUIET STORM', "Mission three, codename Quiet Storm. Situation: the lie-up has been compromised, and we fight our way out. Mission: a day of live contact. Execution: this is still a lie-up week, so pick your moments. Sprint when it matters, walk when it doesn't, and drink at every opportunity. Five hours in the field earns the star."],
-  w4m3: ['DEEP STRIKE', "Mission three, codename Deep Strike. Situation: we've found them, and command wants it finished before the new year. Mission: the biggest day of the operation, in live contact. Execution: eat well the night before, have breakfast early, and pace yourself across the whole day. The last fight counts as much as the first. Five hours in the field earns the star."],
-  w5m3: ['IRON DAWN', "Mission three, codename Iron Dawn. Situation: new year, and the target is in sight. Mission: a full day of live contact on the objective. Execution: move with purpose, stay low, and keep your head up. Look after your legs, because the final objective is one week out. Five hours in the field earns the star."]
+  w3m3: ['QUIET STORM', "Mission three, codename Quiet Storm. Situation: the twelfth man has walked straight into our lie-up, and the rest of Kestrel's patrol is right behind him. Mission: a day of live contact. Execution: this is still a lie-up week, so pick your moments. Sprint when it matters, walk when it doesn't, and drink at every opportunity. Five hours in the field earns the star."],
+  w4m3: ['DEEP STRIKE', "Mission three, codename Deep Strike. Situation: the railway ends at a tunnel, and Kestrel's whole company is camped on top of it. Command wants to know how hard they'll fight for it. Mission: the biggest day of the operation, in live contact. Execution: eat well the night before, have breakfast early, and pace yourself across the whole day. The last fight counts as much as the first. Five hours in the field earns the star."],
+  w5m3: ['IRON DAWN', "Mission three, codename Iron Dawn. Situation: they can hear our radios, so the final plan is going by runner, and somebody has to keep Kestrel busy while it does. Mission: a full day of live contact, as loud as you like. Execution: move with purpose, stay low, and keep your head up. Look after your legs, because the final objective is close. Five hours in the field earns the star."]
 };
 const combatEvt = (mon, sun) => { const all = (HX().events || []).concat(B.upcoming || []);
   return all.filter(e => e.type === 'Airsoft' && e.date >= mon && e.date <= sun).sort((a, b) => (b.status === 'done') - (a.status === 'done') || (num(b.duration_h) || 0) - (num(a.duration_h) || 0) || (a.date < b.date ? -1 : 1))[0] || null; };
@@ -1222,7 +1284,7 @@ function campaignState(){
     const mon = sec.start, sun = sec.end, light = isLightWeek(sec.last);
     if (w === fobAt) prevMissed = [];                                       // clean slate out of the FOB
     ms.filter(m => m.week === w).forEach(m => { combatMark(m, mon, sun); m.optional = light && (m.kind === 'intervals' || m.kind === 'strides'); });
-    let pool = h.runs.filter(r => r.date >= mon && r.date <= sun && isRun(r)).sort(byDate);
+    let pool = h.runs.filter(r => r.date >= mon && r.date <= sun && runCounts(r)).sort(byDate);
     const take = (pred, pick, id) => { const cand = pool.filter(r => (!r.mission || r.mission === id) && pred(r)); if (!cand.length) return null; const r = pick ? pick(cand) : cand[0]; pool = pool.filter(x => x !== r); return r; };
     const assign = (m, from) => {
       const own = take(r => r.mission === m.id && r.date >= from, null, m.id);
@@ -1337,7 +1399,7 @@ function mlOpen(id){ mlId = id; shots = []; go('mlog'); }
 function mlInit(m, sp, R){
   if (ML && ML.id === m.id) return ML;
   const n = sp.of || 0;
-  ML = { id: m.id, sf: m.kind === 'long' || sp.mode === 'shuttle' || /lunch/i.test(planFor(todayStr())) ? 'Road' : 'Treadmill', prep: {}, tick: [], f: {},
+  ML = { id: m.id, sf: m.kind === 'long' || sp.mode === 'shuttle' || /run[^+]*lunch/i.test(planFor(todayStr())) ? 'Road' : 'Treadmill', prep: {}, tick: [], f: {},
     W: R.ws || '', Rr: R.rs || '', ws: Array(n).fill(R.ws || ''), rs: Array(n).fill(R.rs || ''), n: null, even: false, sp: R.sp || '', wu: '' };
   mlKeep(); return ML;
 }
@@ -1443,6 +1505,7 @@ function vMlog(){
   return `<div class="line-title"><button class="back" data-a="back">← Back</button></div>
   <div class="mlog"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // MISSION ${m.n + 1}</div>
     <div class="mlrhead">OBJECTIVE ${NATO[mi]}</div><h1 class="mlname">${esc(m.name)}</h1><div class="mltask">// <b>TASK</b>: ${esc(m.detail)}</div>${status}${seg}
+    ${m.done || m.status !== 'open' ? '' : `<button class="mllive" data-a="lv-open" data-v="${m.id}"><b>▶ RUN IT LIVE</b><span>${tm ? 'Counts you in, calls every change, then fills in the log.' : 'Radio calls in your ears. Keeps the time, then fills in the log.'}</span></button>`}
     ${sec('01', 'PREP', prep)}
     ${sec('02', sp.mode === 'steady' ? 'PACE' : 'SPEEDS', speeds)}
     ${chart ? sec('03', sp.mode === 'reps' ? (tm ? 'SWITCH CHART' : 'BOUNDS') : sp.mode === 'shuttle' ? 'ROUNDS' : 'PICK-UPS', chart) : ''}
@@ -1509,23 +1572,316 @@ function mlSave(m, sp){
   f.surface = sp.mode === 'shuttle' ? 'Track' : st.sf;
   const p = runPayload(f); p.mission = m.id; p.reps = reps;
   submit('saveRun', p, 'Run');
+  if (B.history && B.history.runs) { B.history.runs.push({ id: p.id, date: p.date, phase: B.phase, type: p.run_type, surface: p.surface, km: num(p.distance_km) || null, s: num(p.workout_s) || null, pace: num(p.pace_s_km) || null, hr: num(p.avg_hr) || null, z2: num(p.z2_s) || null, z2p: p.z2_pct === '' ? null : p.z2_pct, notes: p.notes || '', effort: num(p.effort) || null, z2r: p.z2_range || '', mission: p.mission, reps: p.reps }); store.set('barker_boot', B); }
   ML = null; store.set('cf_mlog', null); mlId = null; shots = [];
-  toast(m.name + ' logged'); go('home');
+  toast(m.name + ' logged'); go('home'); setTimeout(() => { if (route === 'home' && !$('#modal.show')) opsCheck(); }, 700);
 }
-function ringState(){
-  const h = HX(), today = todayStr(), med = medicalDays();
-  const count = (mon) => h.runs.filter(r => r.date >= mon && r.date <= addDaysStr(mon, 6) && isRun(r)).length;
+/* ---------- Live missions ----------
+   The whole session is worked out first: every stretch, beep and radio call. Then it is glued into one mp3 from ready-made frames,
+   so it keeps perfect time, and keeps talking with the screen locked, exactly like the bleep test. */
+const lv = { P: null, el: null, url: null, st: '', run: false, base: 0, t0: 0, raf: 0 };
+const lvLockFor = sf => { const L = settings.lvLock || {}; return L[sf] === undefined ? sf !== 'Treadmill' : !!L[sf]; };      // on the treadmill your music plays on; outside the screen can lock
+// a short rehearsal, to hear it work before it counts. Nothing is logged
+const LV_DRILL = { id: 'drill', drill: 1, kind: 'intervals', min: 0, name: 'SOUND CHECK', detail: 'Three short bounds. Lock the screen or put music on, and listen.', week: 2, n: 0, status: 'open' };
+const lvGet = id => { if (id === 'drill') return { m: LV_DRILL, sp: { kind: 'intervals', mode: 'reps', of: 3, w: 0.0667, r: 0.0245 }, R: { ws: 12, rs: 5.5, easy: 8.5, why: '', top: '' } }; const m = mlMission(id), sp = m && mlSpec(m); return { m, sp, R: m && mlRec(m, sp, m.run) }; };
+const lvSf = () => lv.id === 'drill' ? 'Drill' : ML.sf;
+// seconds and km inside one stretch. parts: [[km, km/h], ...] already run at other speeds in this stretch
+const lvDur = (km, v, parts) => { let s = 0; (parts || []).forEach(([k, x]) => { s += k / x * 3600; km -= k; }); return s + Math.max(0, km) / v * 3600; };
+function lvKm(g, d){
+  if (!g.v || d <= 0) return 0; let km = 0;
+  for (const [k, x] of g.parts || []) { const s = k / x * 3600; if (d <= s) return km + d * x / 3600; km += k; d -= s; }
+  return km + d * g.v / 3600;
+}
+function lvPlan(m, sp, st, R, o){
+  const tm = st.sf === 'Treadmill', G = [], E = []; let t = 0;
+  const seg = (k, dur, x) => { const c = (o.cut || {})[G.length], g = Object.assign({ k, a: t }, x); t += c === undefined ? dur : c; g.b = t; G.push(g); return g; };
+  const say = (at, id, pri, slack) => E.push({ t: at, id, pri: pri || 1, slack: slack === undefined ? 5 : slack });      // pri 2 is dropped if something else is talking
+  const snd = (at, id) => E.push({ t: at, snd: id });
+  const key = m.id, C = [1, 2, 3].map(n => storyLine(key + '.c' + n) ? key + '.c' + n : ''), said = re => C.some(id => id && re.test(opsText(id)));
+  const easy = tm ? num(st.sp) || R.sp || R.easy || 8 : 0, ease = tm ? r1(Math.max(5, (R.easy || easy) - 0.3)) : 0;
+  const spId = v => { const id = 'sp' + Math.round(v * 10); return LIVE_SAY[id] ? id : ''; };
+  // ten seconds out: bring the belt up. Then three, two, one
+  const countIn = (T, v, first) => {
+    if (!first) say(T - 10, 'bd.ten', 1, 1);
+    if (tm && v && spId(v)) say(T - (first ? 9 : 8.2), spId(v), 1, 2);
+    E.push({ t: T, count: 1, first }); snd(T, 't.go');
+  };
+  const warm = v => { if (!o.warm) { const g = seg('lead', 14); say(.4, 'lv.stand'); return g; }
+    say(.4, 'lv.warm'); seg('warm', 400, { v: ease });
+    [0, 1].forEach(i => { const g = seg('quick', 20, { v: tm ? Math.max(10, v - 1) : 0 }); say(g.a - 3, 'lv.quick', 1, 1); snd(g.a, 't.quick'); snd(g.b, 't.walk'); say(g.b + .7, 'lv.ease'); seg('warm', 80, { v: ease }); });
+    say(t - 17, 'lv.ready', 1, 2); return G[G.length - 1]; };
+  // the mission's own radio calls come in the walks: early, at halfway, and before the last one
+  const between = (i, N, g) => { const spot = [Math.max(1, Math.round(N / 4)), Math.floor(N / 2), N - 1], k = spot.lastIndexOf(i);
+    say(g.a + .7, 'dn' + (1 + (i - 1) % 4), 1, 2);
+    if (i === N / 2 && !/^halfway/i.test(opsText(C[1]))) say(g.a + 4, 'bd.half', 2, 4);
+    if (i === N - 2 && N > 4) say(g.a + 4, 'bd.two', 2, 4);
+    if (k >= 0 && C[k]) say(g.a + 9, C[k], 1, Math.max(4, g.b - g.a - 30));
+    if (i === N - 1 && g.b - g.a > 30 && !said(/\b(last|one more)\b/i)) say(g.b - 17, 'bd.last', 2, 3); };
+  const finish = (g, v) => { snd(g.b, 't.end'); say(g.b + 1.2, 'bd.done', 1, 2);
+    if (o.cool) { const c = seg('cool', 300, { v }); say(c.a + 5, 'lv.cool', 1, 5); snd(c.b, 't.end'); say(c.b + 1.2, 'lv.end'); } };
+
+  if (sp.mode === 'reps') {
+    const N = sp.of, ws = i => num(st.ws[i]) || num(st.W) || R.ws, rs = i => num(st.rs[i]) || num(st.Rr) || R.rs;
+    warm(ws(0));
+    for (let i = 0; i < N; i++) {
+      const parts = (o.parts || {})[i], g = seg('work', lvDur(sp.w, ws(i), parts), { i, v: ws(i), km: sp.w, parts });
+      countIn(g.a, ws(i), !i); if (i) say(g.a + .5, 'up' + (1 + (i - 1) % 4), 1, 1);
+      if (g.b - g.a >= 80 && (i === 1 || i === N - 2)) say((g.a + g.b) / 2, i === 1 ? 'bd.even' : 'bd.hold', 2, 8);
+      if (i < N - 1) { snd(g.b, 't.walk'); between(i + 1, N, seg('walk', sp.r / rs(i) * 3600, { i, v: rs(i), km: sp.r })); } else finish(g, rs(N - 1));
+    }
+  } else if (sp.mode === 'shuttle') {
+    warm(0); const N = sp.of;
+    for (let i = 0; i < N; i++) {
+      const L = i < N / 2 ? 9 : 10, line = 20 / ((9 + (L - 2) * .5) / 3.6), n = Math.round(sp.secs / line), g = seg('shut', n * line, { i, L, line, n });
+      countIn(g.a, 0, !i); for (let j = 1; j < n; j++) snd(g.a + j * line, 't.pulse'); if (i < N - 1) snd(g.b, 't.pulse2');
+      if (i < N - 1) between(i + 1, N, seg('rest', 60, { i })); else finish(g, 0);
+    }
+  } else if (sp.mode === 'strides') {
+    const g = seg('easy', sp.easy * 60, { v: easy }), D = g.b; say(.4, 'lv.start'); say(300, 'ez.five', 2, 20); if (C[0]) say(D * .35, C[0], 1, 60); say(D * .55, 'ez.talk', 2, 30); if (C[1]) say(D * .85, C[1], 1, 40);
+    for (let i = 0; i < sp.of; i++) { const T = t; if (i || !C[2]) say(T - 6.5, 'lv.quick', 1, 1); else say(T - 8, C[2], 1, 1);
+      E.push({ t: T, count: 1 }); snd(T, 't.go'); const p = seg('pick', sp.secs, { i, v: tm ? R.pick : 0 }); snd(p.b, 't.walk'); say(p.b + .7, 'lv.ease'); seg('jog', i < sp.of - 1 ? 70 : 100, { i, v: easy }); }
+    snd(t, 't.end'); say(t + 1.2, 'lv.end');
+  } else {
+    const D = m.min * 60, k = (m.n || 0) * 2, pool = ['ez.feet', 'ez.chase', 'ez.talk', 'ez.light', 'ez.watch', 'ez.easy']; seg('easy', D, { v: easy });
+    say(.4, 'lv.start'); say(300, 'ez.five', 2, 20); say(D * .38, pool[k], 2, 40); say(D * .61, pool[k + 1], 2, 40);
+    [.27, .5, .72].forEach((f, i) => { if (C[i]) say(D * f, C[i], 1, 60); }); if (!/^halfway/i.test(opsText(C[1]))) say(D * .5 - 5, 'ez.half', 1, 3);
+    if (D >= 2400) say(D - 600, 'ez.ten', 2, 20); say(D - 300, 'ez.last5', 2, 20); say(D - 60, 'ez.one', 2, 10); snd(D, 't.end'); say(D + 1.2, 'lv.end');
+  }
+  const g = sp.mode === 'reps' ? (tm ? ((num(st.ws[sp.of - 1]) || 0) >= (num(st.ws[0]) || 0) ? 'above' : 'met') : '') : sp.mode === 'steady' ? 'met' : 'above', says = !!(g && !m.drill && packs.live && packs.live.got && packs.live.got.m['gr.' + g]);
+  if (says) say(t + 4.4, 'gr.' + g, 1, 4);
+  return { G, E, total: t, tm, C, say: [], tail: says ? 9 : 5 };
+}
+/* what is actually played, and when, so nothing talks over anything else. A line with no recording yet is a radio click, and the words on screen */
+function lvLay(P){
+  const got = [packs.live, packs[packOf((P.C.find(Boolean) || 'x.'))]].map(p => p && p.got).filter(Boolean), busy = [], out = [];
+  const clip = id => { for (const p of got) if (p.m[id]) return { p, c: p.m[id] }; return null; };
+  const put = (t, x) => { out.push({ t: t - x.c[3], p: x.p, c: x.c }); busy.push([t, t + x.c[2]]); };
+  P.E.forEach(e => { if (e.snd) { const x = clip(e.snd); if (x) put(e.t, x); } });
+  P.E.filter(e => e.count).forEach(e => { const v = e.first && clip('lv.go');
+    if (v && v.c[4]) { out.splice(out.findIndex(x => Math.abs(x.t + x.c[3] - e.t) < .01), 1); busy.splice(busy.findIndex(b => Math.abs(b[0] - e.t) < .01), 1); put(e.t - v.c[4], v); return; }      // he counts it in himself: "three, two, one, go"
+    [3, 2, 1].forEach(k => { const x = e.first && clip('r.' + k) || clip('t.tick'); if (x) put(e.t - k, x); }); });
+  P.E.filter(e => e.id).sort((a, b) => a.pri - b.pri || a.t - b.t).forEach(e => {
+    const v = clip(e.id) || (e.id === 'lv.stand' ? clip('r.stand') : e.id === 'bd.ten' || /^sp/.test(e.id) && e.t < 10 ? clip('t.quick') : null), x = v || (/^(up|dn|sp|bd\.ten|lv\.(quick|ease|stand))/.test(e.id) ? null : clip('t.call')), d = x ? x.c[2] : .1; let t = Math.max(.1, e.t), hit;
+    for (let g = 0; g < 60 && (hit = busy.find(b => t < b[1] + .2 && t + d > b[0] - .2)); g++) t = hit[1] + .25;
+    if (t > e.t + e.slack + .01 && !(t < 1 && e.t < 1)) { e.off = 1; return; }
+    e.at = t; e.d = v ? d : 0; if (x) put(t, x);
+  });
+  P.say = P.E.filter(e => e.id && !e.off).sort((a, b) => a.at - b.at); return out;
+}
+// one long mp3: silence, with the clips copied in where they belong
+function lvTrack(P, from){
+  const L = packs.live.got, sil = L.b.subarray(0, MF.b), lay = lvLay(P), n = Math.ceil((P.total + P.tail + 2 - from) / MF.s), H = mp3Head(n), b = new Uint8Array(H.length + n * MF.b);
+  b.set(H); b.set(sil, H.length); for (let f = H.length + MF.b; f < b.length; f += f - H.length) b.copyWithin(f, H.length, Math.min(f, H.length + b.length - f));
+  lay.forEach(({ t, p, c }) => { const at = Math.round((t - from) / MF.s), k = Math.min(c[1], n - at); if (at >= 0 && k > 0) b.set(p.b.subarray(c[0] * MF.b, (c[0] + k) * MF.b), H.length + at * MF.b); });
+  return new Blob([b], { type: 'audio/mpeg' });
+}
+const lvNow = () => !lv.P || lv.st === 'ready' ? 0 : lv.off + (lv.swap || !lv.el ? 0 : lv.el.currentTime);        // off: where in the session the current track starts
+const lvSeg = t => lv.P.G.find(g => t < g.b - .001) || lv.P.G[lv.P.G.length - 1];
+const lvKeep = () => { if (!lv.m.drill && (lv.st === 'run' || lv.st === 'pause')) store.set('cf_live', { id: lv.id, day: lv.day, at: lvNow(), o: lv.o, ws: ML.ws, rs: ML.rs, W: ML.W, Rr: ML.Rr, sp: ML.sp, sf: ML.sf, ms: Date.now() }); };
+function lvMake(){ Object.assign(lv, lvGet(lv.id)); lv.P = lvPlan(lv.m, lv.sp, ML, lv.R, lv.o); }
+// puts a fresh track in the player, starting t seconds into the session. Must be called straight from a tap, as iPhone requires
+function lvLoad(t, play){
+  const old = lv.url; lv.off = t; lv.swap = true; lv.url = URL.createObjectURL(lvTrack(lv.P, t));
+  if (!lv.el) { const el = lv.el = new Audio(); el.setAttribute('playsinline', ''); el.preload = 'auto';
+    el.addEventListener('playing', () => { lv.swap = false; }); el.addEventListener('ended', () => { if (!lv.swap) lvDone(); });
+    el.addEventListener('timeupdate', () => { if (document.hidden) lvLockScreen(); if (lv.st === 'run' && !lv.swap && lvNow() >= lv.P.total + lv.P.tail) lvDone(); });
+    el.addEventListener('error', () => { if (lv.st === 'run') { lv.swap = true; lv.off = lv.off || 0; lv.st = 'pause'; lvKeep(); lvDraw(1); toast('The sound stopped. Tap Resume.', true); } });
+    el.addEventListener('pause', () => { if (lv.st !== 'run' || lv.swap || el.ended) return; lv.st = 'pause'; lv.gap = Date.now(); keepAwake(false); lvKeep(); lvDraw(1); }); }      // a call, or the screen locked
+  lv.el.src = lv.url; if (old) setTimeout(() => URL.revokeObjectURL(old), 4000);
+  if (play) lvPlay();
+}
+function lvPlay(){
+  resetAudio(); try { if (navigator.audioSession) navigator.audioSession.type = lvLockFor(lvSf()) ? 'playback' : 'ambient'; } catch (e) {}
+  const p = lv.el.play(); lv.st = 'run'; lv.gap = 0; if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; lv.st = 'pause'; lvDraw(1); toast('iPhone blocked the sound. Tap Resume.', true); });
+  if (!lvLockFor(lvSf())) keepAwake(true);              // in lock mode the phone may go dark in your pocket
+  try { if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('pause', () => lvPause()); navigator.mediaSession.setActionHandler('play', () => { if (lv.st === 'pause') lvPlay(); }); } } catch (e) {}
+  cancelAnimationFrame(lv.raf); lvDraw(1); lvLoop();
+}
+function lvPause(){ if (lv.st !== 'run') return; lv.st = 'pause'; lv.gap = 0; lv.el.pause(); keepAwake(false); lvKeep(); lvDraw(1); lvWord('lv.pause'); }
+// a single line outside the track, if it has been recorded
+const lvWord = id => { if (packs.live && packs.live.got && packs.live.got.m[id]) sayOps([id]); };
+function lvLoop(){ if (lv.st !== 'run') return; lv.raf = requestAnimationFrame(lvLoop); const now = performance.now(); if (now - (lv.drawn || 0) < 90) return; lv.drawn = now; lvDraw(); if (Date.now() - (lv.saved || 0) > 4000) { lv.saved = Date.now(); lvKeep(); } }
+const lvBig = (g, N) => ({ lead: 'STAND BY', warm: 'WARM-UP', quick: 'QUICK FEET', work: `BOUND ${g.i + 1} OF ${N}`, walk: 'IN COVER', easy: 'ZONE 2', pick: `PICK-UP ${g.i + 1} OF ${N}`, jog: 'EASE OFF', shut: `ROUND ${g.i + 1} OF ${N}`, rest: 'IN COVER', cool: 'COOL-DOWN' }[g.k]);
+const lvNext = g => lv.P.G.slice(lv.P.G.indexOf(g) + 1).find(x => x.b - x.a > .5);
+const lvHot = g => ['work', 'pick', 'shut', 'quick'].includes(g.k);
+function lvLockScreen(){ try { const g = lvSeg(lvNow()), k = lv.P.G.indexOf(g); if (k === lv.ms || !('mediaSession' in navigator)) return; lv.ms = k;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: lvBig(g, lv.sp.of) + (lv.P.tm && g.v ? ' · ' + kmh(g.v) + ' km/h' : ''), artist: lv.m.name, artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {} }
+function lvOpen(id){
+  const { m, sp, R } = lvGet(id); if (!m || m.kind === 'test') return; stopRest(); stopOps();
+  const had = store.get('cf_live', null); mlInit(m, sp, R); if (m.drill) ML.sf = 'Treadmill';
+  lv.id = id; lv.day = todayStr(); lv.st = 'ready'; lv.res = null; lv.effort = ''; lv.stop = 0; lv.ms = -1; lv.o = { warm: !m.drill && (sp.mode === 'reps' || sp.mode === 'shuttle'), cool: !m.drill && (sp.mode === 'reps' || sp.mode === 'shuttle') };
+  if (had && had.id === id && lvFresh(had)) { Object.assign(ML, { ws: had.ws, rs: had.rs, W: had.W, Rr: had.Rr, sp: had.sp, sf: had.sf }); lv.o = had.o; lv.day = had.day; lv.back = had.at; } else lv.back = 0;
+  lvMake(); lv.ready = false; if (lv.back && had.res) { lv.st = 'done'; lv.res = had.res; return lvDraw(1); } lvDraw(1);
+  const fl = packOf(lv.P.C.find(Boolean) || 'x.'); Promise.all([packLoad('live'), VOICED.includes(fl) ? packLoad(fl).catch(() => {}) : 0]).then(() => { lv.ready = true; if (lv.st === 'ready' && lv.id === id) { lvMake(); lvDraw(1); } })
+    .catch(() => { if (lv.st === 'ready') { lv.ready = null; lvDraw(1); } });
+}
+const lvFresh = h => h && h.at > 60 && Date.now() - h.ms < 6 * 36e5;
+function lvClose(){ cancelAnimationFrame(lv.raf); lv.st = ''; if (lv.el) { lv.swap = true; lv.el.pause(); lv.el.removeAttribute('src'); } if (lv.url) URL.revokeObjectURL(lv.url); lv.url = null; lv.P = null; keepAwake(false); $('#live').classList.remove('show');
+  try { if (navigator.audioSession) navigator.audioSession.type = AUDIO_MODES[settings.audioMode] || 'ambient'; } catch (e) {} }
+// the run is over, or stopped early: work out what was done
+function lvDone(){
+  if (lv.st === 'done' || !lv.P) return; const P = lv.P, t = Math.min(lvNow(), P.total); lv.st = 'done'; cancelAnimationFrame(lv.raf); lv.swap = true; if (lv.el) lv.el.pause(); keepAwake(false);
+  let s = 0, km = 0, n = 0; P.G.forEach(g => { const d = Math.max(0, Math.min(t, g.b) - g.a); if (!d || g.k === 'lead') return; s += d; km += g.k === 'easy' && lv.o.sp ? lvEasyKm(d) : lvKm(g, d); if (['work', 'pick', 'shut'].includes(g.k) && t >= g.b - 2) n++; });
+  if (lv.m.drill) { lv.res = { s: Math.round(s), km: 0, n }; return lvDraw(1); }
+  lv.res = { s: Math.round(s), km: P.tm ? Math.round(km * 100) / 100 : 0, n, even: lv.sp.mode === 'shuttle' && n >= lv.sp.of }; store.set('cf_live', Object.assign({ id: lv.id, day: lv.day, at: t, o: lv.o, ws: ML.ws, rs: ML.rs, W: ML.W, Rr: ML.Rr, sp: ML.sp, sf: ML.sf, ms: Date.now() }, { res: lv.res })); lvDraw(1);
+}
+// an easy run with the speed changed on the way: [[second, km/h], ...]
+function lvEasyKm(d){ const L = lv.o.sp; let km = 0; L.forEach(([a, v], i) => { const b = Math.min(d, i + 1 < L.length ? L[i + 1][0] : d); if (b > a) km += (b - a) * v / 3600; }); return km; }
+function lvSpeed(dir){
+  const t = lvNow(), g = lvSeg(t), st = ML;
+  if (lv.sp.mode === 'reps') {
+    const i = g.k === 'work' ? g.i : (lv.P.G.find(x => x.k === 'work' && x.a >= t) || {}).i; if (i === undefined) return;
+    const v0 = num(st.ws[i]) || num(st.W), v1 = Math.max(6, Math.min(20, v0 + dir * .5)); if (v1 === v0) return;
+    if (g.k === 'work') { const P0 = lv.o.parts = lv.o.parts || {}, had = P0[i] || [], km = lvKm(g, t - g.a) - had.reduce((a, x) => a + x[0], 0); if (km > .001) P0[i] = had.concat([[km, v0]]); }
+    for (let j = i; j < lv.sp.of; j++) st.ws[j] = v1; st.W = v1; mlKeep(); lvMake(); lvLoad(t, lv.st === 'run');
+  } else { const v0 = num(st.sp) || lv.R.sp, v1 = r1(Math.max(4, Math.min(18, v0 + dir * .1))); lv.o.sp = (lv.o.sp || [[0, v0]]).concat([[t, v1]]); st.sp = v1; lv.P.G.forEach(x => { if (x.k === 'easy' || x.k === 'jog') x.v = v1; }); mlKeep(); }
+  lvKeep(); lvDraw(1);
+}
+function lvSkip(){
+  const t = lvNow(), G = lv.P.G, g = lvSeg(t), k = G.indexOf(g); if (g.k === 'cool') return lvDone();
+  const lead = g.k === 'warm' || g.k === 'quick' ? 12 : 4; if (!['warm', 'quick', 'walk', 'rest'].includes(g.k) || g.b - t < lead + 1) return;
+  const cut = lv.o.cut = lv.o.cut || {}; cut[k] = t - g.a + lead; if (lead === 12) for (let j = k + 1; G[j].k === 'warm' || G[j].k === 'quick'; j++) cut[j] = 0;
+  lvMake(); lvLoad(t, lv.st === 'run'); lvKeep(); lvDraw(1);
+}
+// fills in the mission log. now: save it straight away
+function lvLog(now){
+  const r = lv.res, sp = lv.sp, m = lv.m, km = r.km || num(($('#lvKmIn') || {}).value) || 0, st = ML;
+  if (now && !km) return toast('Add the distance from your watch', true);
+  if (sp.of) { st.n = r.n; st.tick = [...Array(sp.of)].map((_, i) => i < r.n); st.even = r.even; }
+  if (lv.P.tm && !sp.of && r.km) st.sp = r1(r.km / r.s * 3600);
+  store.set('cf_live', null);
+  st.f = Object.assign({}, st.f, { date: lv.day, workout_time: fmtTime(r.s), distance_km: km ? String(km) : '', effort: lv.effort ? String(lv.effort) : (st.f.effort || '') }); mlKeep(); lvClose();
+  if (route !== 'mlog') mlOpen(m.id); else render();
+  if (now) mlSave(m, sp); else { const p = $('.mlpaste'); const z = $('.mlsum'); if (z) z.parentNode.open = true; if (p) { p.open = true; p.scrollIntoView({ block: 'start' }); } }
+}
+
+/* ---------- the live screen ---------- */
+const LV_TRAIL = { w3m2: [-.34, -.12, null], w4m1: [.24, .24, .32], w6m1: [null, -.06, -.06] };      // where Red Kestrel is, ahead of or behind you, after each call
+const lvRound = s => { const m = Math.round(s / 60); return m + ' min'; };
+function lvLeg(id){ if (id === 'drill') return [AO.nodes.fob || AO.lz, AO.nodes.kt1 || AO.nodes.w1m1]; const S = campaignState(), i = S.ms.findIndex(x => x.id === id), fob = AO.nodes.fob && (id === 'kt1' || id === 'w3m1'); return [fob ? AO.nodes.fob : i > 0 ? AO.nodes[S.ms[i - 1].id] : AO.lz, AO.nodes[id]]; }
+function lvMap(){
+  const [a, b] = lvLeg(lv.id), w = Math.min(innerWidth, 560), h = lv.mh, k = Math.max(.34, Math.min(1.05, w * .56 / Math.max(60, Math.abs(b[0] - a[0])), h * .44 / Math.max(40, Math.abs(b[1] - a[1])))), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
+  lv.pt = f => [w / 2 + (a[0] + (b[0] - a[0]) * f - cx) * k, h / 2 + (a[1] + (b[1] - a[1]) * f - cy) * k]; const A = lv.pt(0), C = lv.pt(1);
+  return `<div class="lvmap"><img src="${AO.img}" alt="" style="width:${AO.w}px;height:${AO.h}px;transform:translate(${(w / 2 - cx * k).toFixed(1)}px,${(h / 2 - cy * k).toFixed(1)}px) scale(${k.toFixed(3)})">
+    <svg width="${w}" height="${h}"><path class="ah" d="M${A} L${C}"/><path class="dn" id="lvRt" d=""/><rect x="${A[0] - 5}" y="${A[1] - 5}" width="10" height="10"/><rect class="to" x="${C[0] - 8}" y="${C[1] - 8}" width="16" height="16"/><circle class="foe" id="lvFoe" r="5"/><circle class="me" id="lvMe" r="6"/></svg></div>`;
+}
+const lvBar = () => `<div class="lvbar">${lv.P.G.map(g => `<i class="${g.k}" style="flex:${Math.max(4, g.b - g.a).toFixed(0)}${g.b - g.a > .5 ? '' : ';display:none'}"><u></u></i>`).join('')}</div>`;
+const lvAhead = g => { const n = lvNext(g); if (!n) return 'Then that\'s it'; const v = lv.P.tm && n.v ? ' at ' + kmh(n.v) : '';
+  return 'Next: ' + ({ walk: 'walk' + (n.km ? ' ' + Math.round(n.km * 1000) + ' m' : ''), rest: 'one minute of rest', work: `bound ${n.i + 1}`, shut: `round ${n.i + 1}`, pick: `pick-up ${n.i + 1}`, jog: 'ease off', cool: 'cool-down', warm: 'easy again', quick: 'quick feet, 20 seconds' }[n.k] || '') + v; };
+function lvGrade(){ const r = lv.res, o = lv.sp.of ? { of: lv.sp.of, n: r.n, even: lv.P.tm && lv.sp.mode === 'reps' ? r.n > 0 && num(ML.ws[r.n - 1]) >= num(ML.ws[0]) : r.even } : null;
+  return gradeOf(Object.assign({}, lv.m, { done: true, live: null, run: { s: r.s, z2p: '', notes: '', reps: o ? JSON.stringify(o) : '' } })); }
+// the frame: a heading, the map and everything under it. The map is only redrawn when its size changes
+function lvShell(x, html, h){
+  const el = $('#live'), m = lv.m, key = lv.id + h + innerWidth;
+  if (lv.mk !== key || !$('#lvMapBox')) { lv.mk = key; lv.mh = h; el.innerHTML = `<div class="lvh" id="lvTop"></div><div id="lvMapBox" style="height:${h}px">${lvMap()}</div><div id="lvMain"></div>`; }
+  $('#lvTop').innerHTML = `${x ? '<button class="lvx" data-lv="close" aria-label="Close">✕</button>' : ''}<span>${m.drill ? 'FOB // REHEARSAL' : `OP ${esc(CAMPAIGN.short)} // SECTOR ${m.week + 1} // MISSION ${m.n + 1}`}</span>`;
+  $('#lvMain').innerHTML = html; el.classList.add('show');
+}
+function lvCtl(g){
+  const box = $('#lvCtl'); if (!box) return; const paused = lv.st === 'pause', step = lv.sp.mode === 'reps' ? '0.5' : '0.1', stop = `<button class="st" data-lv="stop">${lv.stop ? 'TAP AGAIN' : 'STOP'}</button>`;
+  const skip = { warm: 'SKIP', quick: 'SKIP', walk: 'GO EARLY', rest: 'GO EARLY', cool: 'FINISH' }[g.k];
+  box.innerHTML = paused ? `<div class="lvctl"><button class="go" data-lv="play">RESUME</button></div><div class="lvctl">${lv.gap ? '<button data-lv="catch" id="lvCatch"></button>' : ''}${stop}</div>`
+    : `${lv.P.tm && lv.sp.mode !== 'shuttle' ? `<div class="lvadj"><button data-lv="sp" data-v="-1">− ${step}</button><span>SPEED</span><button data-lv="sp" data-v="1">+ ${step}</button></div>` : ''}<div class="lvctl"><button data-lv="pause">PAUSE</button>${skip ? `<button data-lv="skip">${skip}</button>` : ''}${stop}</div>`;
+  clearInterval(lv.iv); if (paused && lv.gap) { const f = () => { const b = $('#lvCatch'); if (!b) return clearInterval(lv.iv); b.textContent = 'CATCH UP +' + fmtTime(Math.round((Date.now() - lv.gap) / 1000)); }; f(); lv.iv = setInterval(f, 1000); }
+}
+function lvDraw(all){
+  const el = $('#live'), P = lv.P; if (!P || !el) return; const m = lv.m, sp = lv.sp, tm = P.tm;
+  if (lv.st === 'ready' && all) {
+    const km = tm ? P.G.reduce((a, g) => a + lvKm(g, g.b - g.a), 0) : 0, tick = (k, l) => `<button class="lvtk ${lv.o[k] ? 'on' : ''}" data-lv="${k}"><i>${lv.o[k] ? '✓' : ''}</i>${l}</button>`, lock = lvLockFor(lvSf());
+    const fast = P.G.find(lvHot), slow = P.G.find(g => g.k === 'walk'), short = !sp.of && P.total < RUN_MIN_S;
+    lvShell(1, `<div class="lvb"><h1>${esc(m.name)}</h1><div class="lvtask">${esc(m.detail)}</div>
+      ${lvBar()}<div class="lvsum"><b>${lvRound(P.total - (P.G[0].k === 'lead' ? 14 : 0))}</b>${km ? `<b>${km.toFixed(1)} km</b>` : ''}${tm && sp.mode !== 'steady' && fast && fast.v ? `<b>${kmh((P.G.find(g => g.k === 'work' || g.k === 'pick') || fast).v)} km/h</b>` : tm && P.G[0].v ? `<b>${kmh(P.G[0].v)} km/h</b>` : sp.mode === 'reps' && fast ? (w => `<b>${fmtTime(Math.round(w.b - w.a))} per ${Math.round(w.km * 1000)} m</b>`)(P.G.find(g => g.k === 'work')) : ''}</div>
+      ${!m.drill && (sp.mode === 'reps' || sp.mode === 'shuttle') ? `<div class="lvopt">${tick('warm', 'Warm-up, 10 min')}${tick('cool', 'Cool-down, 5 min')}</div>` : ''}
+      <div class="lvsnd"><button class="${lock ? '' : 'on'}" data-lv="mix">♪ Mix with music</button><button class="${lock ? 'on' : ''}" data-lv="lock">🔒 Screen can lock</button></div>
+      <p class="lvhint">${lock ? 'Keeps talking with the phone in your pocket. Music from other apps stops.' : 'Plays over your music. Keep the screen on, and silent mode off.'}${!tm && sp.mode === 'reps' ? ' Bounds are timed, not measured: run each one at your target pace.' : ''}</p></div>
+      <div class="lvf">${lv.back ? `<button class="mlgo" data-lv="resume" ${lv.ready ? '' : 'disabled'}>RESUME AT ${fmtTime(Math.floor(lv.back))}</button><button class="lvb2" data-lv="fresh">Start again from the top</button>` : `<button class="mlgo" data-lv="go" ${lv.ready ? '' : 'disabled'}>${lv.ready ? 'START' : lv.ready === null ? 'NO SIGNAL' : 'LOADING…'}</button>`}
+      ${lv.ready === null ? '<p class="lvhint">The sounds have not been saved on this phone yet. Open this once with signal.</p>' : ''}</div>`, Math.max(150, Math.min(330, innerHeight - 590))); return lvDots(0);
+  }
+  if (lv.st === 'done') { if (!all) return;
+    const r = lv.res, g = lvGrade(), easy = sp.mode === 'steady', G = GRADE[g] || GRADE.met, full = easy ? r.s >= m.min * 57 : r.n >= sp.of, counts = r.s >= RUN_MIN_S || (sp.of && r.n >= sp.of);
+    const note = !counts ? 'Under 20 minutes, so it goes in the log but the mission stays open.' : easy ? (full ? 'For the star, add your zone 2 time from the watch. It needs 80% or more.' : `Short of ${m.min} minutes, but it counts.`) : g === 'above' ? (sp.mode === 'shuttle' ? 'Every round, on the pulse. The distance is the shuttles alone.' : sp.mode === 'strides' ? 'Every pick-up, and the full time.' : 'Every bound, and the last as fast as the first.') : r.n < sp.of ? `${r.n} of ${sp.of} done. All ${sp.of} earns the star.` : tm ? 'Every bound done. The last was slower than the first, so no star.' : 'Was the last one as fast as the first?';
+    if (m.drill) { lvShell(0, `<div class="lvb"><h1>${esc(m.name)}</h1><p class="lvhint">That's how a mission sounds. If the beeps kept coming with the screen locked, you're ready. Nothing was logged.</p></div><div class="lvf"><button class="mlgo" data-lv="shut">DONE</button><button class="lvb2 dim" data-lv="back">Run it again</button></div>`, 124); return lvDots(1); }
+    if (r.s < 120) { lvShell(0, `<div class="lvb"><h1>${esc(m.name)}</h1><p class="lvhint">Stopped after ${fmtTime(r.s)}. Too short to log.</p></div><div class="lvf"><button class="mlgo" data-lv="back">BACK TO THE START</button><button class="lvb2 dim" data-lv="bin">${lv.sure ? 'Tap again to close' : 'Close'}</button></div>`, 124); return lvDots(1); }
+    const btn = (k, l, main) => `<button class="${main ? 'mlgo' : 'lvb2'}" data-lv="${k}">${l}</button>`, watch = easy && counts;
+    lvShell(0, `<div class="lvb"><h1>${esc(m.name)}</h1>${counts ? `<div class="verdict ${G[2]}">${G[0]} ${G[1]}</div>` : ''}<p class="lvhint">${esc(note)}</p>
+      <div class="lvstats">${sp.of ? `<div><span>${sp.mode === 'strides' ? 'Pick-ups' : sp.mode === 'shuttle' ? 'Rounds' : 'Bounds'}</span><b>${r.n}/${sp.of}</b></div>` : ''}<div><span>Time</span><b>${fmtTime(r.s)}</b></div><div><span>Distance</span>${r.km ? `<b>${r.km.toFixed(2)} km</b>` : `<input id="lvKmIn" inputmode="decimal" placeholder="km" aria-label="Distance in km" value="${sp.mode === 'shuttle' ? (P.G.filter(x => x.k === 'shut').slice(0, r.n).reduce((a, x) => a + x.n * .02, 0)).toFixed(1) : ''}">`}</div></div>
+      ${!tm && sp.mode === 'reps' && r.n >= sp.of ? `<button class="lvtk ${r.even ? 'on' : ''}" data-lv="even"><i>${r.even ? '✓' : ''}</i>Last bound as fast as the first</button>` : ''}
+      <div class="lvef"><span>How hard was it?</span><div>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button class="${lv.effort === n ? 'on' : ''}" data-lv="ef" data-v="${n}">${n}</button>`).join('')}</div></div></div>
+      <div class="lvf">${watch ? btn('edit', 'ADD WATCH DATA', 1) + btn('log', 'Log it without') : btn('log', 'LOG MISSION', 1) + btn('edit', 'Add watch data first')}<button class="lvb2 dim" data-lv="bin">${lv.sure ? 'Tap again to throw it away' : 'Don\'t log it'}</button></div>`, 124);
+    return lvDots(1);
+  }
+  const t = Math.min(lvNow(), P.total), g = lvSeg(t), left = Math.max(0, Math.ceil(g.b - t - .05)), paused = lv.st === 'pause';
+  if (all) { lvShell(0, `<div class="lvb run"><div class="lvph" id="lvPh"></div><div class="lvt" id="lvT"></div><div class="lvv" id="lvV"></div><div class="lvnx" id="lvNx"></div></div>
+      <div class="lvf"><div class="lvsay" id="lvSay"><b>ZERO</b><p></p></div>${lvBar()}<div class="lvtot" id="lvTot"></div><div id="lvCtl"></div></div>`, 124); lv.sg = null; lv.sy = null; }
+  if (lv.sg !== g) { lv.sg = g; lvCtl(g); el.querySelectorAll('.lvbar u').forEach((u, i) => { u.style.width = i < P.G.indexOf(g) ? '100%' : '0'; });
+    $('#lvPh').textContent = paused ? 'PAUSED' : lvBig(g, sp.of); $('.lvb.run').className = 'lvb run ' + (paused ? 'off' : lvHot(g) ? 'hot' : 'cold');
+    $('#lvNx').textContent = paused && lv.gap ? 'Kept running? Catch up skips what you missed.' : lvAhead(g); lvLockScreen(); }
+  const cue = !lvHot(g) && left <= 10 ? lvNext(g) : null, show = cue && lvHot(cue) ? cue : g;      // ten seconds out the next speed comes up early
+  const V = show.k === 'shut' && g.k === 'shut' ? `Line ${Math.min(g.n, Math.floor((t - g.a) / g.line) + 1)} of ${g.n} <small>level ${g.L}</small>` : tm && show.v ? `${kmh(show.v)} <small>km/h</small>` : show.k === 'work' ? `${Math.round(show.km * 1000)} m <small>in ${fmtTime(Math.round(show.b - show.a))}</small>` : { easy: 'Easy pace', jog: 'Easy pace', warm: 'Easy pace', walk: 'Walk', cool: 'Walk', rest: 'Rest', pick: 'Quick', quick: 'Quick', shut: 'Level ' + show.L, lead: '' }[show.k] + (lv.R.top && ['easy', 'jog'].includes(show.k) ? ` <small>under ${esc(lv.R.top)} bpm</small>` : '');
+  const set = (id, v) => { const e = $(id); if (e && e._v !== v) { e._v = v; e.innerHTML = v; } };
+  set('#lvT', fmtTime(left)); set('#lvV', V); $('#lvV').classList.toggle('up', show !== g);
+  const km = !tm ? 0 : P.G.reduce((a, x) => a + (t > x.a && x.k !== 'lead' ? x.k === 'easy' && lv.o.sp ? lvEasyKm(Math.min(t, x.b) - x.a) : lvKm(x, Math.min(t, x.b) - x.a) : 0), 0);
+  set('#lvTot', `<span>${fmtTime(Math.floor(t))} done</span>${km ? `<span>${km.toFixed(2)} km</span>` : ''}<span>${fmtTime(Math.max(0, Math.ceil(P.total - t)))} to go</span>`);
+  let c = null; for (const x of P.say) { if (x.at <= t + .05) c = x; else break; }
+  if (c !== lv.sy) { lv.sy = c; const e = $('#lvSay'); e.querySelector('p').textContent = c ? opsText(c.id) : ''; e.classList.remove('in'); void e.offsetWidth; if (c) e.classList.add('in'); }
+  if (c) { const txt = opsText(c.id); $('#lvSay').classList.toggle('old', t - c.at > Math.max(c.d + 2, txt.length / 13 + 3)); }
+  const us = el.querySelectorAll('.lvbar u'), k = P.G.indexOf(g); if (us[k]) { us[k].style.width = Math.min(100, (t - g.a) / (g.b - g.a) * 100).toFixed(1) + '%'; }
+  lvDots(t / P.total);
+}
+// you on the map, and him when the story has him on it
+function lvDots(f){
+  const me = $('#lvMe'); if (!me || !lv.pt) return; if (lv.st === 'done') f = Math.min(1, lv.res.s / Math.max(1, lv.P.total - (lv.P.G[0].k === 'lead' ? 14 : 0)));
+  const [x, y] = lv.pt(f), a = lv.pt(0); me.setAttribute('cx', x.toFixed(1)); me.setAttribute('cy', y.toFixed(1)); $('#lvRt').setAttribute('d', `M${a[0]} ${a[1]} L${x.toFixed(1)} ${y.toFixed(1)}`);
+  const T = LV_TRAIL[lv.id], foe = $('#lvFoe'); if (!T || lv.st === 'done') return; let o = null; const t = lvNow();
+  lv.P.say.forEach(s => { const g = /\.c([123])$/.exec(s.id); if (g && s.at <= t) o = T[g[1] - 1]; }); foe.classList.toggle('on', o !== null);
+  if (o !== null) { const q = lv.pt(Math.max(-.04, Math.min(1.12, f + o))); foe.setAttribute('cx', q[0].toFixed(1)); foe.setAttribute('cy', (q[1] + (lv.id === 'w6m1' ? 9 : 0)).toFixed(1)); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lv]'); if (!b || !lv.P) return; const k = b.dataset.lv, v = b.dataset.v;
+  if (k !== 'stop') lv.stop = 0; if (k !== 'bin') lv.sure = 0;
+  if (k === 'close' || k === 'shut') { const d = lv.m.drill; lvClose(); if (d) { ML = null; mlKeep(); } }
+  else if (k === 'warm' || k === 'cool') { lv.o[k] = !lv.o[k]; lvMake(); lvDraw(1); }
+  else if (k === 'mix' || k === 'lock') { settings.lvLock = Object.assign({}, settings.lvLock, { [lvSf()]: k === 'lock' }); saveSettings(); lvDraw(1); }
+  else if (k === 'go') lvLoad(0, true);
+  else if (k === 'resume') lvLoad(lv.back, true);
+  else if (k === 'fresh' || k === 'back') { store.set('cf_live', null); ML = null; const id = lv.id; lvClose(); mlKeep(); lvOpen(id); }
+  else if (k === 'pause') lvPause(); else if (k === 'play') { if (lv.el.error || !lv.el.currentSrc) lvLoad(lvNow(), true); else lvPlay(); lvWord('lv.back'); }
+  else if (k === 'catch') { const t = lvNow() + (Date.now() - lv.gap) / 1000; if (t >= lv.P.total) { lv.off = lv.P.total; lv.swap = true; lvDone(); } else lvLoad(t, true); }
+  else if (k === 'skip') lvSkip(); else if (k === 'sp') lvSpeed(Number(v));
+  else if (k === 'stop') { if (lv.stop) { lv.stop = 0; lvDone(); if (lv.res.s >= 120) lvWord(lv.res.s >= RUN_MIN_S && lvGrade() === 'below' ? 'gr.below' : 'lv.stop'); } else { lv.stop = 1; lvCtl(lvSeg(lvNow())); setTimeout(() => { if (lv.stop && lv.P && lv.st !== 'done') { lv.stop = 0; lvCtl(lvSeg(lvNow())); } }, 4000); } }
+  else if (k === 'ef') { lv.effort = lv.effort === Number(v) ? '' : Number(v); const i = $('#lvKmIn'), x = i && i.value; lvDraw(1); if (x) $('#lvKmIn').value = x; }
+  else if (k === 'even') { lv.res.even = !lv.res.even; const i = $('#lvKmIn'), x = i && i.value; lvDraw(1); if (x) $('#lvKmIn').value = x; }
+  else if (k === 'log') lvLog(true); else if (k === 'edit') lvLog(false);
+  else if (k === 'bin') { if (!lv.sure) { lv.sure = 1; lvDraw(1); } else { lv.sure = 0; store.set('cf_live', null); ML = null; mlKeep(); lvClose(); render(); } }
+});
+// a mission that was cut off (the phone closed the app, or it ran out of battery) can be picked up again for a few hours
+function vLiveBack(){ const h = store.get('cf_live', null); if (!lvFresh(h)) return ''; const m = mlMission(h.id); if (!m || m.done) return '';
+  return `<button class="btn block gold" data-a="lv-open" data-v="${m.id}">${h.res ? 'Log' : 'Resume'} ${esc(m.name)} · ${fmtTime(Math.floor(h.at))}${h.res ? '' : ' in'}</button>`; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && lv.st === 'run') { if (!lvLockFor(lvSf())) keepAwake(true); lvDraw(1); } });
+
+/* ---------- Holding ground: the weekly minimum ----------
+   Two runs hold a week. From the FOB on it takes a gym session as well, and a proper airsoft day counts as a run. */
+const holdFrom = () => CAMPAIGN.off || CAMPAIGN.hold === undefined ? '9999' : opsCal().secs[CAMPAIGN.hold].start;
+const isLift = s => { const T = B.templates && B.templates[s.template]; return T ? T.kind !== 'drill' : !/drill|stretch|mobility/i.test(s.template || s.type || ''); };
+function holdWeek(mon){
+  const h = HX(), sun = addDaysStr(mon, 6), inW = x => x.date >= mon && x.date <= sun, base = mon >= holdFrom();
+  const runs = h.runs.filter(r => inW(r) && runCounts(r)).length + (base ? h.events.filter(e => inW(e) && e.type === 'Airsoft' && e.status === 'done' && (num(e.duration_h) || 0) >= 3).length : 0);
+  const lifts = base ? h.sessions.filter(x => inW(x) && isLift(x)).length : 0, needL = base ? 1 : 0;
+  return { runs, lifts, needL, met: runs >= 2 && lifts >= needL };
+}
+function holdState(){
+  const today = todayStr(), med = medicalDays(), thisMon = mondayOf(today);
   let mon = CAMPAIGN.start, streak = 0, best = 0; const weeks = [];
   while (mon <= today) {
-    const sun = addDaysStr(mon, 6), n = count(mon), rest = isFobWeek(mon) || isStandDown(mon), excused = rest || [...Array(7)].some((_, i) => med[addDaysStr(mon, i)]);
-    const st = n >= 2 ? 'closed' : sun >= today ? 'open' : excused ? 'excused' : 'missed';
+    const sun = addDaysStr(mon, 6), w = holdWeek(mon), rest = isFobWeek(mon) || isStandDown(mon), excused = rest || [...Array(7)].some((_, i) => med[addDaysStr(mon, i)]);
+    const st = w.met ? 'closed' : sun >= today ? 'open' : excused ? 'excused' : 'missed';
     if (st === 'closed') { streak++; best = Math.max(best, streak); } else if (st === 'missed') streak = 0;
-    weeks.push({ mon, n, st, rest }); mon = addDaysStr(mon, 7);
+    weeks.push(Object.assign(w, { mon, st, rest })); mon = addDaysStr(mon, 7);
   }
-  const thisMon = mondayOf(today);
-  const cur = weeks.find(w => w.mon === thisMon) || { mon: thisMon, n: count(thisMon), st: count(thisMon) >= 2 ? 'closed' : 'open', preview: true };
-  return { streak, best, weeks, cur };
+  return { streak, best, weeks, cur: weeks.find(w => w.mon === thisMon) || Object.assign(holdWeek(thisMon), { mon: thisMon, st: 'open' }) };
 }
+const holdNeeds = w => [w.runs < 2 ? (2 - w.runs) + ' more run' + (w.runs ? '' : 's') : '', w.lifts < w.needL ? 'a gym session' : ''].filter(Boolean).join(' and ');
+const holdChips = w => [w.runs > 0, w.runs > 1].map(v => ['RUN', v]).concat(w.needL ? [['LIFT', w.lifts > 0]] : []).map(([t, v]) => `<i class="hchip ${v ? 'on' : ''}">${v ? '✓ ' : ''}${t}</i>`).join('');
 
 function commandoTests(){
   const runs = HX().runs.filter(r => num(r.km) > 0).sort(byDate), today = todayStr();
@@ -1546,17 +1902,34 @@ function commandoTests(){
   return { tests: T, all: T.every(t => t.done) };
 }
 
-/* voice: campaign clips if recorded (audio/ops_<id>.mp3 + .json), otherwise the phone's own voice */
-let ops = { buf: null, map: null, ctx: null, srcs: [], none: false };
-function loadOps(){
-  const a = audio();
-  if ((ops.buf && ops.ctx === a) || ops.none) return Promise.resolve();
-  if (ops.loading) return ops.loading;
-  ops.loading = fetch(aud('ops_' + CAMPAIGN.id + '.json')).then(r => { if (!r.ok) throw new Error('none'); return r.json(); })
-    .then(m => fetch(aud('ops_' + CAMPAIGN.id + '.mp3')).then(r => r.arrayBuffer()).then(ab => new Promise((res, rej) => a.decodeAudioData(ab, res, rej)))
-      .then(buf => { ops.buf = buf; ops.map = m; ops.ctx = a; }))
-    .catch(() => { ops.none = true; }).finally(() => { ops.loading = null; });
-  return ops.loading;
+/* ---------- Voice packs ----------
+   A pack is one file of plain mp3 frames: 24 ms and 144 bytes each, and every clip starts on a frame. So one clip can be cut out
+   without decoding the rest, and a live mission can be glued together from clips and silence just by copying bytes. */
+const MF = { s: 0.024, b: 144 }, VOICED = ['ops_frostline', 'live', 'fl3', 'fl4', 'fl5', 'fl6', 'fl7'];      // VOICED: the packs recorded so far
+const packs = {};
+// this sector's sounds and the next one's, saved ahead of time so a mission starts without signal
+const packsAhead = () => { if (CAMPAIGN.off || !B) return []; const w = campaignState().wi; return ['live', 'fl' + (w + 1), 'fl' + (w + 2)].concat(w < 3 ? ['ops_frostline'] : []).filter(n => VOICED.includes(n)).flatMap(n => [aud(n + '.mp3'), aud(n + '.json')]); };
+function packLoad(n){
+  if (packs[n]) return packs[n];
+  const get = x => fetch(aud(n + x)).then(r => { if (!r.ok) throw new Error(n + x); return r; });
+  const p = packs[n] = Promise.all([get('.json').then(r => r.json()), get('.mp3').then(r => r.arrayBuffer())])
+    .then(([m, ab]) => { const c = Object.values(m)[0]; if (!c || c.length < 4) throw new Error('old pack'); return (p.got = { m, b: new Uint8Array(ab) }); }).catch(e => { delete packs[n]; throw e; });
+  return p;
+}
+const packOf = id => /^(wk|gr|lv|bd|ez)\.|^(up|dn|sp|bs)\d/.test(id) ? 'live' : /^(w[3-6]|final)/.test(id) || /\./.test(id) || id === 'recap' ? 'fl' + { kt: 3, re: 3, w3: 4, w4: 5, w5: 6, w6: 7, fi: 7 }[id.slice(0, 2)] : 'ops_frostline';
+// the start of an mp3 file: a name tag, then a silent frame that says how many frames follow
+function mp3Head(n){
+  const h = new Uint8Array(45 + MF.b), d = new DataView(h.buffer);
+  h.set([73, 68, 51, 4, 0, 0, 0, 0, 0, 35, 84, 83, 83, 69, 0, 0, 0, 15, 0, 0, 3], 0); [...'Commando Fit'].forEach((c, i) => { h[21 + i] = c.charCodeAt(0); });
+  h.set([0xFF, 0xF3, 0x64, 0xC4], 45); h.set([73, 110, 102, 111, 0, 0, 0, 3], 58); d.setUint32(66, n); d.setUint32(70, (n + 1) * MF.b); return h;
+}
+function mp3Cut(p, c){ const h = mp3Head(c[1]), o = new Uint8Array(h.length + c[1] * MF.b); o.set(h); o.set(p.b.subarray(c[0] * MF.b, (c[0] + c[1]) * MF.b), h.length); return o.buffer; }
+let ops = { srcs: [], run: null };
+// the recorded clip for a line, or null if there isn't one yet
+async function opsClip(id){
+  const n = packOf(id); if (!VOICED.includes(n)) return null;
+  try { const p = await packLoad(n), c = p.m[id]; if (!c) return null; const a = audio();
+    return { buf: await new Promise((res, rej) => a.decodeAudioData(mp3Cut(p, c), res, rej)), d: c[2], off: c[3] }; } catch (e) { return null; }
 }
 // Briefing sound: subtle UI sprite + a quiet music bed per mission type, ducked under the voice
 const SFXB = { buf: null, map: null, ctx: null }, BEDS = {};
@@ -1570,25 +1943,80 @@ function sfxB(name, gain, rate){
     const s = a.createBufferSource(), g = a.createGain(); s.buffer = SFXB.buf; s.playbackRate.value = rate || 1; g.gain.value = gain; s.connect(g).connect(out()); s.start(a.currentTime, o, d); } catch (e) {}
 }
 const bedFor = (id, m) => id === 'intro' ? 'intro' : m.kind === 'test' ? 'final' : m.combat ? 'drive' : m.kind === 'easy' || m.kind === 'long' ? 'chill' : 'drive';
-function stopOps(){ (ops.srcs || []).forEach(s => { try { s.stop(); } catch (e) {} }); ops.srcs = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+function stopOps(){ ops.run = null; (ops.srcs || []).forEach(s => { try { s.stop(); } catch (e) {} }); ops.srcs = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+// reads lines in order: the recording if there is one, otherwise the phone's own voice
 async function sayOps(ids){
-  stopOps(); await loadOps();
-  const a = audio();
-  if (ops.buf && ids.every(id => ops.map[id])) {
-    let t = a.currentTime + 0.1;
-    ids.forEach(id => { const [off, dur] = ops.map[id]; const s = a.createBufferSource(); s.buffer = ops.buf; s.connect(out()); s.start(t, off, dur); ops.srcs.push(s); t += dur + 0.7; });
-    return;
+  stopOps(); const my = ops.run = {}, clips = []; for (const id of ids) clips.push(await opsClip(id));
+  for (let i = 0; i < ids.length && ops.run === my; i++) {
+    const c = clips[i];
+    if (c) { const a = audio(), s = a.createBufferSource(); s.buffer = c.buf; s.connect(out()); s.start(a.currentTime + 0.08, c.off, c.d); ops.srcs.push(s); await new Promise(r => setTimeout(r, (c.d + 0.7) * 1000)); continue; }
+    const txt = opsText(ids[i]); if (!txt) continue; if (!window.speechSynthesis) return toast('No voice available on this phone', true);
+    await new Promise(r => { const u = new SpeechSynthesisUtterance(txt), v = (speechSynthesis.getVoices() || []).find(x => /en[-_]GB/i.test(x.lang)); if (v) u.voice = v;
+      u.lang = 'en-GB'; u.rate = 0.97; u.onend = u.onerror = r; setTimeout(r, txt.length * 110 + 3000); speechSynthesis.speak(u); });
   }
-  if (!window.speechSynthesis) return toast('No voice available on this phone', true);
-  const v = (speechSynthesis.getVoices() || []).find(x => /en[-_]GB/i.test(x.lang));
-  ids.forEach(id => { const u = new SpeechSynthesisUtterance(opsText(id)); if (v) u.voice = v; u.lang = 'en-GB'; u.rate = 0.97; speechSynthesis.speak(u); });
 }
 
-function ringSvg(n, size){
-  const r = size / 2 - 4, c = 2 * Math.PI * r, p = Math.min(1, n / 2);
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="ring"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line2)" stroke-width="5"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${p >= 1 ? 'var(--green-hi)' : 'var(--amber)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
-    <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk" font-weight="700" font-size="${size * 0.3}" fill="var(--text)">${n}/2</text></svg>`;
+/* ---------- The base: from the FOB on, every gym session adds the next part ---------- */
+// name, [footprint x, y, width, depth], and how it is drawn. x runs down to the right, y down to the left, z up
+const FI = { w: 360, h: 226, cx: 172, cy: 54, a: 12, b: 6, c: 12 };
+const fP = (x, y, z) => [(FI.cx + (x - y) * FI.a).toFixed(1), (FI.cy + (x + y) * FI.b - (z || 0) * FI.c).toFixed(1)].join(',');
+const fPoly = (pts, fill, st, sw) => `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${st || '#5fc4d8'}" stroke-width="${sw || .7}"/>`;
+const fLine = (pts, st, w, dash) => `<polyline points="${pts.join(' ')}" fill="none" stroke="${st}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+const fDot = (p, r, fill, cls) => { const [x, y] = p.split(','); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"${cls ? ` class="${cls}"` : ''}/>`; };
+function fBox(x, y, w, d, h, z, c){ z = z || 0; c = c || ['#1b4b57', '#0f323b', '#0a242b'];      // top, left face, right face
+  return fPoly([fP(x, y + d, z), fP(x + w, y + d, z), fP(x + w, y + d, z + h), fP(x, y + d, z + h)], c[1]) + fPoly([fP(x + w, y, z), fP(x + w, y + d, z), fP(x + w, y + d, z + h), fP(x + w, y, z + h)], c[2])
+    + fPoly([fP(x, y, z + h), fP(x + w, y, z + h), fP(x + w, y + d, z + h), fP(x, y + d, z + h)], c[0]); }
+// a ridge tent, door at the right-hand end
+function fTent(x, y, w, d, h, mark){ const m = y + d / 2, e = .22;
+  return fPoly([fP(x, y + d), fP(x + w, y + d), fP(x + w, y + d, h * .35), fP(x, y + d, h * .35)], '#0f323b') + fPoly([fP(x, y + d, h * .35), fP(x + w, y + d, h * .35), fP(x + w, m, h), fP(x, m, h)], '#1a4a56')
+    + fPoly([fP(x + w, y), fP(x + w, y + d), fP(x + w, y + d, h * .35), fP(x + w, m, h), fP(x + w, y, h * .35)], '#0a242b') + fPoly([fP(x + w, m - e * d), fP(x + w, m + e * d), fP(x + w, m, h * .72)], '#03090c')
+    + (mark ? mark(x, y, w, d, h, m) : ''); }
+const fPine = (x, y, s) => fPoly([fP(x, y, 2.5 * s), fP(x - .5 * s, y + .5 * s, .9 * s), fP(x + .5 * s, y - .5 * s, .9 * s)], '#10333b', '#2f6f7d', .6) + fPoly([fP(x, y, 1.7 * s), fP(x - .75 * s, y + .75 * s, .1), fP(x + .75 * s, y - .75 * s, .1)], '#0c2930', '#2f6f7d', .6);
+const AMB = '#f2b632', ICE = '#6fd3e6';
+const FOB_PARTS = [
+  ['Stores', [8.7, 1, 2.5, 2.3], () => fBox(8.7, 1, 1.1, 1.1, .9) + fBox(10, 1.2, 1.1, 1.1, .7) + fBox(8.9, 2.3, 1, 1, .7) + fBox(8.9, 1.2, .8, .8, .7, .9) + fBox(10.2, 2.5, .9, .8, .6)],
+  ['Comms mast', [.8, .8, 1.7, 1.7], () => { let s = ''; for (let k = 0; k < 9; k++) s += fLine([fP(1.45, 1.85, k * .55), fP(1.85, 1.45, k * .55 + .55)], '#3f93a4', .6) + fLine([fP(1.85, 1.45, k * .55), fP(1.45, 1.85, k * .55 + .55)], '#3f93a4', .6);
+    return fLine([fP(.6, 2.6), fP(1.65, 1.65, 4.2)], '#2f6f7d', .6) + fLine([fP(3, 1.2), fP(1.65, 1.65, 4.2)], '#2f6f7d', .6) + fLine([fP(1.45, 1.85), fP(1.5, 1.8, 5)], ICE, 1) + fLine([fP(1.85, 1.45), fP(1.8, 1.5, 5)], ICE, 1) + s + fLine([fP(1.65, 1.65, 5), fP(1.65, 1.65, 6)], ICE, 1) + fDot(fP(1.65, 1.65, 6), 2, AMB, 'blip'); }],
+  ['Generator', [1, 6.6, 1.9, 1.2], () => fBox(1, 6.6, 1.9, 1.2, .9, 0, ['#6b5118', '#4a380f', '#33270b']) + fLine([fP(1.5, 7.8, .65), fP(2.5, 7.8, .65)], AMB, 1) + fLine([fP(1.5, 7.8, .4), fP(2.5, 7.8, .4)], AMB, 1) + fLine([fP(2.9, 7.1, .1), fP(3.9, 7.1, .05), fP(4.6, 6.2, .05)], AMB, .9, '3 2')],
+  ['Watchtower', [.9, 9.6, 1.7, 1.7], () => { const L = [[1, 9.7], [2.5, 9.7], [1, 11.2], [2.5, 11.2]].map(p => fLine([fP(p[0], p[1]), fP(p[0], p[1], 2.5)], ICE, 1.1)).join('');
+    return L + fLine([fP(1, 11.2), fP(2.5, 11.2, 2.4)], '#3f93a4', .6) + fLine([fP(2.5, 11.2), fP(1, 11.2, 2.4)], '#3f93a4', .6) + fLine([fP(2.5, 9.7), fP(2.5, 11.2, 2.4)], '#3f93a4', .6) + fBox(.9, 9.6, 1.7, 1.7, .9, 2.4) + fPoly([fP(.7, 9.4, 4), fP(2.8, 9.4, 4), fP(2.8, 11.5, 3.8), fP(.7, 11.5, 3.8)], '#1f5765') + fDot(fP(2.6, 10.5, 2.95), 1.7, AMB); }],
+  ['Cookhouse', [4.6, .9, 2.8, 2], () => fTent(4.6, .9, 2.8, 2, 1.5) + fLine([fP(5.2, 1.5, 1.2), fP(5.2, 1.5, 2.2)], ICE, 1.6) + `<path class="smoke" d="M${fP(5.2, 1.5, 2.3).replace(',', ' ')} q-4 -5 0 -9 t1 -9" fill="none" stroke="rgba(200,235,242,.55)" stroke-width="1.6" stroke-linecap="round"/>`],
+  ['Landing site', [3.7, 8.7, 2.9, 2.9], () => { const c = (r, n) => [...Array(n)].map((_, k) => fP(5.15 + r * Math.cos(k / n * 2 * Math.PI), 10.15 + r * Math.sin(k / n * 2 * Math.PI)));
+    return fPoly(c(1.5, 28), 'rgba(242,182,50,.10)', AMB, 1.1) + fLine([fP(4.6, 9.5), fP(4.6, 10.8)], AMB, 1.5) + fLine([fP(5.7, 9.5), fP(5.7, 10.8)], AMB, 1.5) + fLine([fP(4.6, 10.15), fP(5.7, 10.15)], AMB, 1.5) + c(1.5, 4).map(p => fDot(p, 1.4, AMB)).join(''); }],
+  ['Medical tent', [8.4, 8.9, 2.8, 2.1], () => fTent(8.4, 8.9, 2.8, 2.1, 1.5, (x, y, w, d, h, m) => { const q = (a, b) => fP(x + w * .42 + a, y + d * (1 - .5 * b), h * (.35 + .65 * b)); return fPoly([q(0, .2), q(.62, .2), q(.62, .85), q(0, .85)], '#e8f6f9', '#e8f6f9') + fLine([q(.31, .3), q(.31, .75)], '#d8432f', 1.6) + fLine([q(.08, .52), q(.54, .52)], '#d8432f', 1.6); })],
+  ['Armoury', [9.3, 4, 2.2, 1.1], () => fBox(9.3, 4, 2.2, 1.1, 1.1) + [9.8, 10.3, 10.8].map(x => fLine([fP(x, 5.1, .1), fP(x, 5.1, 1)], '#3f93a4', .6)).join('') + fLine([fP(11.5, 4.55, .1), fP(11.5, 4.55, 1)], ICE, .6) + fDot(fP(11.5, 4.45, .5), 1.3, AMB)],
+  ['Second tent', [1, 3.5, 2.6, 1.9], () => fTent(1, 3.5, 2.6, 1.9, 1.4)],
+  ['Snow truck', [8.2, 6.7, 2.7, 1.2], () => fBox(8.2, 6.7, 1.2, 1.2, .9, .3) + fBox(9.7, 6.7, 1.2, 1.2, 1, .3) + fPoly([fP(10.9, 6.85, .8), fP(10.9, 7.75, .8), fP(10.9, 7.75, 1.2), fP(10.9, 6.85, 1.2)], '#8fdcea', ICE) + [8.2, 9.7].map(x => fPoly([fP(x - .05, 7.95, .02), fP(x + 1.25, 7.95, .02), fP(x + 1.15, 7.95, .36), fP(x + .05, 7.95, .36)], '#03090c')).join('') + fDot(fP(10.95, 6.95, .6), 1.2, AMB) + fDot(fP(10.95, 7.65, .6), 1.2, AMB)],
+  ['Perimeter lights', null, () => [[.3, 6], [11.7, .3], [.3, 11.7], [11.7, 11.7]].map(([x, y]) => { const cx = x < 6 ? 1.5 : 10.5, cy = y < 1 ? 1.5 : y > 11 ? 10.5 : 6, c = r => [...Array(20)].map((_, k) => fP(cx + r * Math.cos(k / 10 * Math.PI), cy + r * Math.sin(k / 10 * Math.PI)));
+    return fPoly(c(1.9), 'rgba(242,182,50,.07)', 'none') + fPoly(c(1.2), 'rgba(242,182,50,.10)', 'none') + fLine([fP(x, y), fP(x, y, 2.3)], ICE, 1.1) + fDot(fP(x, y, 2.35), 1.9, AMB); }).join('')],
+  ['Flag', [7.2, 3.6, .8, .8], () => { const t = fP(7.5, 3.9, 4.6).split(',').map(Number); return fLine([fP(7.5, 3.9), fP(7.5, 3.9, 4.6)], '#e8f6f9', 1.1) + `<g class="wave"><path d="M${t[0]} ${t[1]}h19v11h-19z" fill="#1d3b5c" stroke="#e8f6f9" stroke-width=".6"/><path d="M${t[0]} ${t[1]}l19 11M${t[0] + 19} ${t[1]}l-19 11" stroke="#e8f6f9" stroke-width="2"/><path d="M${t[0] + 9.5} ${t[1]}v11M${t[0]} ${t[1] + 5.5}h19" stroke="#e8f6f9" stroke-width="3.4"/><path d="M${t[0] + 9.5} ${t[1]}v11M${t[0]} ${t[1] + 5.5}h19" stroke="#c8402f" stroke-width="1.8"/></g>`; }]
+];
+const fobLifts = () => HX().sessions.filter(s => s.date >= holdFrom() && s.date <= todayStr() && isLift(s)).length;
+const fobParts = () => FOB_PARTS.slice(0, fobLifts()).map(p => ({ name: p[0] }));
+// n parts built, the newest few dropping in; w: this week's runs, as markers up the route; sign: what the visitor left behind (1 to 3)
+function fobSvg(n, fresh, w, sign){
+  const N = 12, gate = k => k === 5 || k === 6, berm = k => fBox(k + .06, -.35, .88, .5, .45) , s = [];
+  s.push(`<g class="pines">${[[-1.6, 1.4, .9], [-1.4, 4, 1.1], [-2.6, 2.8, .8], [-1.5, 6.6, .9], [-2.5, 5.4, 1], [-1.3, 9.4, 1], [-2.4, 8.2, .8], [1.6, -1.6, 1], [3.6, -1.5, .8], [4.4, -2.5, 1], [6.4, -1.4, .9], [8.8, -1.6, 1.1], [7.6, -2.6, .8], [10.8, -1.4, .9]].sort((a, b) => a[0] + a[1] - b[0] - b[1]).map(p => fPine(...p)).join('')}</g>`);
+  s.push(fPoly([fP(0, 0), fP(N, 0), fP(N, N), fP(0, N)], '#081519', '#2b5660', 1)); for (let k = 1; k < N; k++) s.push(fLine([fP(k, 0), fP(k, N)], '#10282f', .6) + fLine([fP(0, k), fP(N, k)], '#10282f', .6));
+  for (let k = 0; k < N; k++) s.push(berm(k) + fBox(-.35, k + .06, .5, .88, .45));
+  const things = [[6.3 + 5.5, fTent(4.4, 4.2, 3.6, 2.7, 1.9), '']].concat(FOB_PARTS.map((p, i) => [p[1] ? p[1][0] + p[1][1] + (p[1][2] + p[1][3]) / 2 : 99, i < n ? p[2]() : p[1] ? fPoly([fP(p[1][0], p[1][1]), fP(p[1][0] + p[1][2], p[1][1]), fP(p[1][0] + p[1][2], p[1][1] + p[1][3]), fP(p[1][0], p[1][1] + p[1][3])], i === n ? 'rgba(242,182,50,.07)' : 'none', i === n ? AMB : '#234b54', i === n ? .9 : .7).replace('/>', ' stroke-dasharray="3 3"/>') : '', i < n && i >= n - (fresh || 0) ? 'new' : '']));
+  things.sort((a, b) => a[0] - b[0]).forEach(t => { if (t[1]) s.push(`<g${t[2] ? ` class="${t[2]}"` : ''}>${t[1]}</g>`); });
+  for (let k = 0; k < N; k++) { s.push(fBox(k + .06, N - .15, .88, .5, .45)); if (!gate(k)) s.push(fBox(N - .15, k + .06, .5, .88, .45)); }
+  if (sign) s.push(fLine((sign > 1 ? [[-1, 7.6], [-.9, 12.9], [6, 13.1], [13.1, 13.1], [13.2, 8.2], [14.6, 6.6]] : [[-3.2, 9.6], [-1, 7.6]]).map(p => fP(...p)), '#d9543f', 2, '.1 5'));
+  if (sign > 2) s.push(fBox(5.6, 11.95, .8, .35, .3, .45, ['#7d6a2c', '#5b4c1d', '#443813']));
+  if (w) { const R = [[12.2, 6], [14, 5.6], [15.4, 4.2], [17, 3.6]], m = [1, 3], on = Math.min(2, w.runs); s.push(fLine(R.map(p => fP(...p)), '#2f6f7d', 1.4, '2 4')); if (on) s.push(fLine(R.slice(0, m[on - 1] + 1).map(p => fP(...p)), AMB, 1.8, '5 3'));
+    m.forEach((i, k) => { const p = R[i], c = k < on ? AMB : '#3c7683'; s.push(fLine([fP(...p), fP(p[0], p[1], 1.9)], c, 1.2) + fPoly([fP(p[0], p[1], 1.9), fP(p[0] + .9, p[1] - .5, 1.55), fP(p[0], p[1], 1.2)], k < on ? AMB : '#0c272e', c) + fDot(fP(...p), 2, c)); }); }
+  return `<svg class="fobsvg" viewBox="0 0 ${FI.w} ${FI.h}" role="img" aria-label="The base with ${n} of ${FOB_PARTS.length} parts built"><g stroke-linejoin="round" stroke-linecap="round">${s.join('')}</g></svg>`;
+}
+// the Base tab: what the gym has built so far, and what this week still needs
+const fobSign = S => { const d = id => (S.ms.find(m => m.id === id) || {}).done; return S.wi > 3 ? 0 : d('kt3') ? 3 : d('kt2') ? 2 : d('kt1') ? 1 : 0; };
+function vBase(S, R){
+  const n = Math.min(FOB_PARTS.length, fobLifts()), on = todayStr() >= holdFrom(), w = on ? R.cur : { runs: 0, lifts: 0, needL: 1 }, rest = isStandDown(mondayOf(todayStr()));
+  const say = !on ? `Building starts on ${fmtDay(holdFrom())}. Runs push the route north. Every gym session adds the next part of the base.` : S.ended ? 'The operation is over. The base stands.' : rest ? 'Stood down this week. Nothing to hold.' : w.met ? 'Ground held this week. Anything more is a bonus.' : 'To hold the ground this week: ' + holdNeeds(w) + '.';
+  return `<div class="basebox"><div class="top"><span>FOB // ${n} OF ${FOB_PARTS.length} BUILT</span><span>${on && !S.ended ? 'SECTOR ' + (S.wi + 1) : ''}</span></div>${fobSvg(n, 0, w, fobSign(S))}
+    ${on && !rest && !S.ended ? `<div class="hchips">${holdChips(w)}</div>` : ''}<p class="say">${esc(say)}</p>
+    <div class="bparts">${FOB_PARTS.map((p, i) => `<span class="${i < n ? 'on' : i === n ? 'nx' : ''}"><i>${i < n ? '✓' : i === n ? '▸' : '·'}</i>${p[0]}${i === n ? ', next' : ''}</span>`).join('')}</div></div>
+    ${S.ended ? '' : '<button class="btn block" style="margin-top:12px" data-a="lv-open" data-v="drill">▶ Sound check, 2 minutes</button><div class="hint">Hear how a live mission sounds before one counts. Nothing is logged.</div>'}`;
 }
 function ribbon(c, clasp, w){
   const cols = c.ribbon, sw = (w || 54) / cols.length;
@@ -1596,21 +2024,6 @@ function ribbon(c, clasp, w){
     ${clasp ? `<g transform="translate(${(w || 54) / 2 - 7} 3)"><path d="M7 0 L9 4 L14 5 L10 8 L11 13 L7 10.5 L3 13 L4 8 L0 5 L5 4 Z" fill="#c9a24a" stroke="#6b5420" stroke-width=".6"/></g>` : ''}</svg>`;
 }
 const mIcon = (st, m) => st === 'done' ? `<span class="gm ${m && m.grade ? GRADE[m.grade][2] : 'ok'}">${m && m.grade ? GRADE[m.grade][0] : '✓'}</span>` : st === 'missed' ? '<span class="no">✗</span>' : st === 'waived' ? '<span class="muted">–</span>' : st === 'blocked' ? '<span class="muted">🔒</span>' : m && m.priority ? '<span class="no">◎</span>' : '<span class="muted">○</span>';
-
-function vOpsCard(){
-  const S = campaignState(), R = ringState(), chit = activeChit(), c = CAMPAIGN;
-  const ringRow = `<div class="opsring">${ringSvg(R.cur.n, 54)}<div><b>Weekly run ring</b><br><span class="muted small">${R.cur.n >= 2 ? 'Closed. ' : (2 - R.cur.n) + ' more run' + (R.cur.n === 1 ? '' : 's') + ' of 20+ min by Sunday. '}${chit ? 'Paused: medical chit.' : R.streak ? R.streak + '-week streak' : 'No streak yet'}</span></div></div>`;
-  if (!S.started) return `<section><div class="ops card"><div class="eyebrow">${esc(c.name)} · starts ${fmtDay(c.start)}</div>
-    <h2>Recce ops, ${c.weeks} weeks</h2><p class="muted small">Three missions a week, a strict 2-run ring, and the bleep test as the final objective.</p>
-    <div class="row"><button class="btn sm" data-a="ops-say" data-v="intro">▶ Intro briefing</button><button class="btn sm" data-a="go" data-v="ops">Campaign ›</button></div>${ringRow}</div></section>`;
-  if (S.ended || S.result === 'gold') return `<section><div class="ops card"><div class="eyebrow">${esc(c.name)} · complete</div>
-    <h2>${S.result === 'gold' ? 'Campaign medal with clasp' : S.result === 'medal' ? 'Campaign medal' : 'No medal this time'}</h2><div class="row">${S.result !== 'none' ? ribbon(c, S.result === 'gold', 64) : ''}<span class="muted small">${S.done}/${S.total} missions</span>
-    <span class="spacer"></span><button class="btn sm" data-a="go" data-v="ops">Debrief ›</button></div>${ringRow}</div></section>`;
-  const wm = S.ms.filter(m => m.week === S.wi);
-  return `<section><div class="ops card"><div class="eyebrow">OP ${esc(c.short)} · Week ${S.wi + 1}/${c.weeks} · ${esc(c.phases[S.wi])}</div>
-    ${wm.map(m => `<button class="item mrow" data-a="ops-brief" data-v="${m.id}"><span>${mIcon(m.status, m)} <b>${esc(m.name)}</b>${m.priority && !m.done ? ' <span class="pri">PRIORITY</span>' : ''}<br><span class="muted small">${m.status === 'blocked' ? 'Locked until the priority target is done' : esc(m.detail)}${m.live ? ' · live exercise' : ''}</span></span><span class="muted small">Brief ›</span></button>`).join('')}
-    ${ringRow}<div class="row" style="margin-top:8px"><span class="muted small">${S.done}/${S.total} missions${S.missed ? ' · ' + S.missed + ' missed' : ''}</span><span class="spacer"></span><button class="btn sm" data-a="go" data-v="ops">Campaign ›</button></div></div></section>`;
-}
 
 /* ---------- AO map: the campaign as a route across a satellite map ---------- */
 const AO = { w: 2576, h: 1338, img: 'photos/ao_frostline.webp', credit: 'AO imagery: generated for Commando Fit',
@@ -1644,9 +2057,9 @@ function aoSvg(S, focus){
   const grid = [...Array(Math.ceil(AO.w / 160))].map((_, i) => `<path d="M${i * 160} 0V${AO.h}" />`).join('') + [...Array(Math.ceil(AO.h / 160))].map((_, i) => `<path d="M0 ${i * 160}H${AO.w}" />`).join('');
   const glabels = [...Array(Math.ceil(AO.w / 160))].map((_, i) => `<text x="${i * 160 + 6}" y="20">${String(40 + i).padStart(2, '0')}</text>`).join('') +
     [...Array(Math.ceil(AO.h / 160))].map((_, i) => `<text x="6" y="${i * 160 + 36}">${String(71 + i).padStart(2, '0')}</text>`).join('');
-  const sectors = S.weeks.map((mon, w) => { const ns = S.ms.filter(m => m.week === w).map(m => AO.nodes[m.id]);
+  const held = holdState().weeks, sectors = S.weeks.map((mon, w) => { const ns = S.ms.filter(m => m.week === w).map(m => AO.nodes[m.id]);
     const at = AO.sec[w] || [ns.reduce((a, p) => a + p[0], 0) / 3, Math.min(...ns.map(p => p[1])) - 70], open = aoSectorUnlocked(S, w);
-    return `<text class="sec ${open ? '' : 'lock'}" x="${at[0]}" y="${at[1]}" text-anchor="middle">SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}</text>`; }).join('');
+    return `<text class="sec ${open ? '' : 'lock'}" x="${at[0]}" y="${at[1]}" text-anchor="middle">SECTOR ${w + 1} // ${open ? esc(CAMPAIGN.phases[w]).toUpperCase() : REDACT}${(x => x.length && x.every(k => k.st === 'closed') ? ' ✓' : '')(held.filter(k => k.mon >= mon && k.mon <= S.ends[w] && !k.rest))}</text>`; }).join('');
   const rings = ringAt ? `<g class="rings" transform="translate(${ringAt[0]} ${ringAt[1]})"><g class="spin"><circle r="150"/><circle r="165"/><circle r="260" class="r2"/></g></g>` : '';
   const LOCK = '<path class="lk" d="M-9 -1h18v13h-18z M-5.5 -1v-5a5.5 5.5 0 0 1 11 0v5"/>';
   const nodes = S.ms.map((m, i) => { const [x, y] = AO.nodes[m.id], open = aoSectorUnlocked(S, m.week), isCur = cur.node && cur.node.id === m.id;
@@ -1719,7 +2132,8 @@ function aoNode(id){
     : m.kind === 'intervals' ? (o => (o && o.of ? `${o.n} of ${o.of} reps${o.ws && o.ws.length ? ' at ' + [...new Set(o.ws)].map(kmh).join('/') + ' km/h' : ''}, ${o.even ? 'even pace' : 'last rep slower than the first'}. ` : '') + 'Above standard: every rep done and the last rep as fast as the first.')(mlReps(r)) : '';
   const stats = r ? `<div class="aostats">${[['Date', fmtDay(r.date)], ['Distance', r.km ? r.km + ' km' : '—'], ['Time', r.s ? fmtTime(r.s) : '—'], ['Pace', r.pace ? fmtTime(r.pace) + '/km' : '—'], ['Avg HR', r.hr || '—'], ['Zone 2', num(r.z2p) !== '' ? r.z2p + '%' : '—']]
     .map(([k, v]) => `<div><span>${k}</span><b>${esc(String(v))}</b></div>`).join('')}</div>` : '';
-  const state = m.done ? `<div class="verdict ${g[2]}">${g[0]} ${g[1]}</div><div class="muted small">${why}</div>${stats}`
+  const deb = m.done ? storyLine(storyKey(m) + '.db') : '';
+  const state = m.done ? `<div class="verdict ${g[2]}">${g[0]} ${g[1]}</div>${deb ? `<button class="dbq" data-a="ops-line" data-v="${storyKey(m)}.db"><span>▶ DEBRIEF</span>${esc(deb)}</button>` : ''}<div class="muted small">${why}</div>${stats}`
     : m.status === 'missed' ? `<div class="verdict missed">✗ Missed</div><div class="muted small">${m.kind === 'test' ? '' : 'The same slot is next week\'s priority target.'}</div>`
     : m.status === 'waived' ? '<div class="verdict">– Waived</div><div class="muted small">Light week: this one was optional, so it doesn\'t count against the medal.</div>'
     : m.status === 'blocked' ? `<div class="verdict missed">🔒 Locked</div><div class="muted small">Complete this week's priority target first: ${esc(S.ms.filter(x => x.week === m.week && x.priority && !x.done).map(x => x.name).join(', '))}.</div>`
@@ -1729,17 +2143,18 @@ function aoNode(id){
     <div class="rhead">${m.kind === 'test' ? 'FINAL OBJECTIVE' : 'OBJECTIVE ' + NATO[mi]}</div><h2 class="rname">${esc(m.name)}</h2>
     <div class="rrow">// <b>TASK</b>: ${esc(m.detail)}</div><div class="rrow" style="margin-bottom:8px">// <b>GRID</b>: ${cineGrid(AO.nodes[id])}</div>${state}
     ${m.kind !== 'test' && (m.status === 'open' || m.status === 'done') ? `<button class="mlgo" style="margin-top:14px" data-a="ml-open" data-v="${m.id}">${m.status === 'done' ? 'MISSION LOG' : 'PREP + LOG MISSION'}</button>` : ''}
+    ${m.kind === 'test' && m.status === 'open' ? '<button class="mlgo" style="margin-top:14px" data-a="final-go">START THE BLEEP TEST</button>' : ''}
     <div class="two" style="margin-top:10px"><button class="btn block go" data-a="ops-brief" data-v="${m.id}">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`);
 }
 
 /* ---------- Briefing cinematic (portrait, RAID style): 3D map world, projected text, Ace Combat outer grid ---------- */
-const OPS_SUBS = {"intro": [[0.05, 2.34, "This is Operation Frostline."], [2.86, 6.77, "Six weeks deployed in a cold northern country, with one job: recce."], [7.27, 10.19, "Watch, map, report, and never be seen."], [10.47, 13.26, "The enemy isn't the problem."], [13.62, 14.8, "The distance is."], [15.49, 17.29, "Each week you'll get three missions."], [17.7, 20.62, "Two runs minimum, every week, no excuses."], [21.18, 22.89, "All three earns the clasp."], [23.55, 27.71, "At the end of week six there's a final objective, and it's the bleep test."], [28.48, 32.47, "Recce troops move further, faster and quieter than anyone else."], [33.06, 33.78, "Time to become one."], [34.42, 34.79, "Good luck."]], "w1m1": [[0.12, 2.16, "Operation Frostline, week one."], [2.59, 3.22, "Insertion."], [4.19, 6.43, "Mission one, codename Birch Line."], [7.36, 9.05, "Situation: you're in country."], [9.54, 13.31, "Snow on the ground, forest to the east, and nobody knows we're here."], [14.3, 18.48, "Mission: a thirty-minute route recce along the treeline."], [19.01, 20.37, "Execution: zone two the whole way."], [21.02, 24.4, "If you can't hold a conversation, you're too fast, and too loud."], [25.05, 25.49, "Move out."]], "w1m2": [[0.3, 2.61, "Mission two, codename Grey Hare."], [3.24, 6.85, "Situation: the route north crosses open farmland with no cover."], [7.74, 14.94, "Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover."], [15.71, 19.17, "Execution: hard but controlled, seven out of ten."], [19.82, 21.73, "Every bound at the same pace."], [22.23, 23.59, "Don't empty the tank on the first one."]], "w1m3": [[0.05, 2.55, "Mission three, codename Long Night."], [3.24, 6.92, "Situation: we need eyes on the river crossing before first light."], [7.66, 11.58, "Mission: forty minutes of continuous movement to the observation post."], [12.31, 15.0, "Execution: slow and steady, zone two."], [15.53, 16.67, "Walk the hills if you have to."], [17.17, 19.81, "Arriving fresh matters more than arriving fast."]], "w2m1": [[0.06, 0.61, "Week two."], [1.31, 1.83, "Route recce."], [2.63, 4.78, "Mission one, codename Amber Post."], [5.56, 10.65, "Situation: the observation post is in, and command wants the road network mapped."], [11.16, 13.48, "Mission: thirty-five minutes along the eastern roads."], [14.1, 17.73, "Execution: zone two, eyes open, breathing quiet."], [18.35, 19.84, "This is the work nobody sees."], [20.36, 21.68, "It's also the work that wins."]], "w2m2": [[0.05, 2.38, "Mission two, codename Iron Ferry."], [3.15, 9.55, "Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast."], [10.1, 15.14, "Mission: five bounds of eight hundred metres, walking four hundred between each."], [15.55, 16.77, "Execution: steady and strong."], [17.46, 18.93, "Hold your pace on the last one."], [19.35, 20.44, "That's the one that counts."]], "w3m1": [[0.05, 0.65, "Week three."], [1.06, 1.55, "Lie-up."], [2.1, 4.47, "Mission one, codename Still Water."], [5.17, 8.97, "Situation: we've been out for two weeks and the troop is tired."], [9.72, 11.07, "Command has ordered a lie-up."], [11.86, 13.94, "Mission: thirty minutes, easy."], [14.64, 16.72, "Execution: properly easy."], [17.44, 20.26, "Lie-up weeks are how you're still standing in week six."], [20.7, 22.17, "Don't waste it trying to be a hero."]], "w3m2": [[0.06, 2.37, "Mission two, codename Snow Fox."], [2.98, 6.2, "Situation: we keep the legs sharp without draining them."], [6.86, 14.37, "Mission: twenty minutes easy, then six pick-ups of twenty seconds, quick and relaxed, with full recovery between."], [14.99, 17.77, "Execution: fast feet, loose shoulders."], [18.31, 20.28, "Finish feeling like you could do it all again."]], "w3m3": [[0.11, 2.57, "Mission three, codename Long Shadow."], [3.26, 5.6, "Situation: the lie-up ends tonight."], [6.18, 8.72, "Mission: forty minutes to reposition the patrol."], [9.44, 12.1, "Execution: zone two, nothing harder."], [12.77, 14.07, "Next week, we go deeper."]], "w4m1": [[0.06, 0.65, "Week four."], [1.18, 1.8, "Deep recce."], [2.63, 4.82, "Mission one, codename Red Kestrel."], [5.57, 9.34, "Situation: the holidays won't stop the enemy, and they won't stop us."], [9.98, 12.25, "Mission: thirty-five minutes, easy."], [12.88, 14.38, "Execution: zone two."], [14.94, 17.45, "Get it done early, before the festivities get you."]], "w4m2": [[0.06, 2.63, "Mission two, codename Cold Iron."], [3.22, 6.81, "Situation: the target area is further out than we first thought."], [7.48, 11.98, "Mission: six bounds of eight hundred metres, walking four hundred between each."], [12.58, 16.24, "Execution: one more rep than last time, at the same pace."], [16.8, 18.07, "That's what progress looks like."]], "w4m3": [[0.06, 2.34, "Mission three, codename Deep Snow."], [2.92, 5.85, "Situation: this is the longest move of the operation."], [6.49, 8.84, "Mission: fifty minutes, continuous."], [9.41, 12.24, "Execution: start slower than you think you need to."], [12.93, 15.02, "Eat something before you go, and drink."], [15.73, 16.73, "Bring the patrol home."]], "w5m1": [[0.06, 0.7, "Week five."], [1.17, 2.27, "Close target recce."], [3.09, 5.13, "Mission one, codename Glass Eye."], [5.84, 7.59, "Situation: we're close now."], [8.28, 13.48, "Mission: thirty-five minutes, easy, to keep the engine ticking over."], [13.79, 14.4, "Execution: zone two."], [15.09, 16.69, "Save your legs for mission two."]], "w5m2": [[0.05, 2.05, "Mission two, codename Knife Edge."], [2.71, 7.08, "Situation: final approach to the target, in short rushes under observation."], [7.67, 15.74, "Mission: on a twenty-metre line, eight rounds of one minute shuttling at bleep level nine to ten pace, with one minute of rest between."], [16.7, 20.66, "Execution: touch every line, turn hard, keep the rhythm."], [21.41, 23.76, "This is exactly what the bleep test feels like."], [24.21, 24.84, "Get used to it."]], "w5m3": [[0.06, 2.51, "Mission three, codename New Dawn."], [3.26, 5.65, "Situation: new year, same mission."], [6.42, 8.54, "Mission: fifty minutes, easy."], [9.29, 11.61, "Execution: zone two all the way."], [12.25, 14.74, "Whatever you did last night, sweat it out steady."]], "w6m1": [[0.07, 0.7, "Week six."], [1.16, 1.71, "Extraction."], [2.6, 4.88, "Mission one, codename Last Light."], [5.6, 9.49, "Situation: the job's done, and the extraction window opens this week."], [10.2, 12.4, "Mission: thirty minutes, easy."], [13.38, 14.93, "Execution: zone two."], [15.72, 16.28, "Stay sharp."], [16.92, 18.23, "Don't get sloppy on the way out."]], "w6m2": [[0.06, 2.33, "Mission two, codename Sharp Steel."], [3.07, 6.62, "Situation: one last check of the legs before the final objective."], [7.36, 11.88, "Mission: four bounds of four hundred metres, walking two hundred between each."], [12.65, 14.63, "Execution: quick, but comfortable."], [15.08, 17.03, "Leave feeling sharp, not tired."]], "w6m3": [[0.1, 1.0, "Final objective."], [1.71, 5.45, "Situation: six weeks ago you ran level eight point five."], [6.01, 9.7, "Since then, you've run in the cold, the dark and the holidays."], [10.61, 12.45, "Mission: the full benchmark."], [12.98, 15.99, "Bleep test, press-ups, sit-ups, pull-ups."], [16.9, 24.25, "Execution: eat ninety minutes before, warm up properly, and on the bleep test, go until you genuinely can't make the line."], [25.16, 26.38, "This is what all of it was for."], [27.09, 27.68, "Go and get it."]], "w2m3": [[0.05, 2.9, "Mission three, codename North Wind."], [3.58, 8.68, "Situation: the weather's turning and the patrol window is closing."], [9.26, 14.25, "Mission: forty-five minutes, long and slow, to the far side of the valley."], [14.54, 16.7, "Execution: zone two, and fuel before you go."], [17.55, 21.59, "If you're deployed on a live exercise this weekend, the field day counts."], [21.94, 22.7, "Make it a good one."]], "w2m3c": [[0.06, 2.45, "Mission three, codename White Wolf."], [2.9, 8.05, "Situation: the road network is mapped, and an enemy patrol has walked straight into it."], [8.5, 9.59, "Command is sending us in."], [10.34, 13.23, "Mission: a full day of live contact."], [13.93, 17.79, "Execution: short rushes, cover to cover, and stay low."], [18.38, 22.7, "Drink between every engagement, eat at lunch, and keep moving all day."], [23.29, 25.54, "Five hours in the field earns the star."]], "w3m3c": [[0.06, 2.49, "Mission three, codename Quiet Storm."], [3.12, 6.99, "Situation: the lie-up has been compromised, and we fight our way out."], [7.78, 10.11, "Mission: a day of live contact."], [10.92, 14.44, "Execution: this is still a lie-up week, so pick your moments."], [14.91, 19.05, "Sprint when it matters, walk when it doesn't, and drink at every opportunity."], [19.66, 21.83, "Five hours in the field earns the star."]], "w4m3c": [[0.06, 2.37, "Mission three, codename Deep Strike."], [3.06, 7.31, "Situation: we've found them, and command wants it finished before the new year."], [7.9, 11.54, "Mission: the biggest day of the operation, in live contact."], [12.17, 18.38, "Execution: eat well the night before, have breakfast early, and pace yourself across the whole day."], [19.08, 21.5, "The last fight counts as much as the first."], [22.12, 24.29, "Five hours in the field earns the star."]], "w5m3c": [[0.06, 2.41, "Mission three, codename Iron Dawn."], [3.07, 6.41, "Situation: new year, and the target is in sight."], [7.02, 10.48, "Mission: a full day of live contact on the objective."], [11.2, 15.47, "Execution: move with purpose, stay low, and keep your head up."], [16.02, 19.01, "Look after your legs, because the final objective is one week out."], [19.71, 21.88, "Five hours in the field earns the star."]], "fob": [[0.06, 0.66, "Change of plan."], [1.25, 4.02, "The weather has closed in, and the troop needs to regroup."], [4.54, 6.73, "We're establishing a forward operating base."], [7.25, 10.09, "Mission: one week to rest, refit and recover."], [10.71, 13.98, "Execution: sleep, eat well, and sort your kit."], [14.59, 17.56, "An airdrop is inbound with new kit. We test it next week."]], "kt1": [[0.06, 0.56, "Kit trial."], [1.17, 3.46, "Mission one, codename Cold Start."], [4.05, 8.99, "Situation: an airdrop landed overnight at the FOB, with new boots and new insoles."], [9.46, 11.66, "Command wants them proven before we go back out."], [12.32, 15.71, "Mission: twenty-five minutes, easy, on a loop from the FOB."], [16.32, 17.87, "Execution: zone two."], [18.35, 20.7, "Short and smooth, and pay attention to your feet."], [21.13, 23.38, "Any hot spots, any pain, report it."]], "kt2": [[0.06, 2.44, "Mission two, codename First Tracks."], [3.0, 6.0, "Situation: the new boots need to prove themselves at pace."], [6.58, 11.63, "Mission: six bounds of four hundred metres at a steady pace, walking two hundred between each."], [12.29, 14.76, "Execution: half a step slower than last time."], [15.19, 19.24, "Smooth and relaxed. If your feet complain, finish on the cross trainer."]], "kt3": [[0.06, 2.32, "Mission three, codename Fresh Powder."], [2.99, 5.81, "Situation: the last test before we rejoin the route."], [6.32, 9.07, "Mission: thirty minutes, easy, back to the FOB."], [9.67, 11.98, "Execution: zone two, nothing harder."], [12.47, 16.06, "If the kit holds up, we move out next week, back on the original route."]]};
+const OPS_SUBS = {"intro": [[0.05, 2.34, "This is Operation Frostline."], [2.86, 6.77, "Six weeks deployed in a cold northern country, with one job: recce."], [7.27, 10.19, "Watch, map, report, and never be seen."], [10.47, 13.26, "The enemy isn't the problem."], [13.62, 14.8, "The distance is."], [15.49, 17.29, "Each week you'll get three missions."], [17.7, 20.62, "Two runs minimum, every week, no excuses."], [21.18, 22.89, "All three earns the clasp."], [23.55, 27.71, "At the end of week six there's a final objective, and it's the bleep test."], [28.48, 32.47, "Recce troops move further, faster and quieter than anyone else."], [33.06, 33.78, "Time to become one."], [34.42, 34.79, "Good luck."]], "w1m1": [[0.12, 2.16, "Operation Frostline, week one."], [2.59, 3.22, "Insertion."], [4.19, 6.43, "Mission one, codename Birch Line."], [7.36, 9.05, "Situation: you're in country."], [9.54, 13.31, "Snow on the ground, forest to the east, and nobody knows we're here."], [14.3, 18.48, "Mission: a thirty-minute route recce along the treeline."], [19.01, 20.37, "Execution: zone two the whole way."], [21.02, 24.4, "If you can't hold a conversation, you're too fast, and too loud."], [25.05, 25.49, "Move out."]], "w1m2": [[0.3, 2.61, "Mission two, codename Grey Hare."], [3.24, 6.85, "Situation: the route north crosses open farmland with no cover."], [7.74, 14.94, "Mission: eight bounds of four hundred metres across open ground, walking two hundred between each to recover in cover."], [15.71, 19.17, "Execution: hard but controlled, seven out of ten."], [19.82, 21.73, "Every bound at the same pace."], [22.23, 23.59, "Don't empty the tank on the first one."]], "w1m3": [[0.05, 2.55, "Mission three, codename Long Night."], [3.24, 6.92, "Situation: we need eyes on the river crossing before first light."], [7.66, 11.58, "Mission: forty minutes of continuous movement to the observation post."], [12.31, 15.0, "Execution: slow and steady, zone two."], [15.53, 16.67, "Walk the hills if you have to."], [17.17, 19.81, "Arriving fresh matters more than arriving fast."]], "w2m1": [[0.06, 0.61, "Week two."], [1.31, 1.83, "Route recce."], [2.63, 4.78, "Mission one, codename Amber Post."], [5.56, 10.65, "Situation: the observation post is in, and command wants the road network mapped."], [11.16, 13.48, "Mission: thirty-five minutes along the eastern roads."], [14.1, 17.73, "Execution: zone two, eyes open, breathing quiet."], [18.35, 19.84, "This is the work nobody sees."], [20.36, 21.68, "It's also the work that wins."]], "w2m2": [[0.05, 2.38, "Mission two, codename Iron Ferry."], [3.15, 9.55, "Situation: a patrol has been seen near the crossing, and we need to move between two hides, fast."], [10.1, 15.14, "Mission: five bounds of eight hundred metres, walking four hundred between each."], [15.55, 16.77, "Execution: steady and strong."], [17.46, 18.93, "Hold your pace on the last one."], [19.35, 20.44, "That's the one that counts."]], "w2m3": [[0.05, 2.9, "Mission three, codename North Wind."], [3.58, 8.68, "Situation: the weather's turning and the patrol window is closing."], [9.26, 14.25, "Mission: forty-five minutes, long and slow, to the far side of the valley."], [14.54, 16.7, "Execution: zone two, and fuel before you go."], [17.55, 21.59, "If you're deployed on a live exercise this weekend, the field day counts."], [21.94, 22.7, "Make it a good one."]], "w2m3c": [[0.06, 2.45, "Mission three, codename White Wolf."], [2.9, 8.05, "Situation: the road network is mapped, and an enemy patrol has walked straight into it."], [8.5, 9.59, "Command is sending us in."], [10.34, 13.23, "Mission: a full day of live contact."], [13.93, 17.79, "Execution: short rushes, cover to cover, and stay low."], [18.38, 22.7, "Drink between every engagement, eat at lunch, and keep moving all day."], [23.29, 25.54, "Five hours in the field earns the star."]], "fob": [[0.06, 0.66, "Change of plan."], [1.25, 4.02, "The weather has closed in, and the troop needs to regroup."], [4.54, 6.73, "We're establishing a forward operating base."], [7.25, 10.09, "Mission: one week to rest, refit and recover."], [10.71, 13.98, "Execution: sleep, eat well, and sort your kit."], [14.59, 17.56, "An airdrop is inbound with new kit. We test it next week."]], "kt1": [[0.06, 0.56, "Kit trial."], [1.17, 3.46, "Mission one, codename Cold Start."], [4.05, 8.99, "Situation: an airdrop landed overnight at the FOB, with new boots and new insoles."], [9.46, 11.66, "Command wants them proven before we go back out."], [12.32, 15.71, "Mission: twenty-five minutes, easy, on a loop from the FOB."], [16.32, 17.87, "Execution: zone two."], [18.35, 20.7, "Short and smooth, and pay attention to your feet."], [21.13, 23.38, "Any hot spots, any pain, report it."]], "kt2": [[0.06, 2.44, "Mission two, codename First Tracks."], [3.0, 6.0, "Situation: the new boots need to prove themselves at pace."], [6.58, 11.63, "Mission: six bounds of four hundred metres at a steady pace, walking two hundred between each."], [12.29, 14.76, "Execution: half a step slower than last time."], [15.19, 19.24, "Smooth and relaxed. If your feet complain, finish on the cross trainer."]], "kt3": [[0.06, 2.32, "Mission three, codename Fresh Powder."], [2.99, 5.81, "Situation: the last test before we rejoin the route."], [6.32, 9.07, "Mission: thirty minutes, easy, back to the FOB."], [9.67, 11.98, "Execution: zone two, nothing harder."], [12.47, 16.06, "If the kit holds up, we move out next week, back on the original route."]], "w3m1": [[0.03, 0.66, "Sector four."], [0.86, 1.32, "Lie-up."], [1.57, 3.58, "Mission one, codename Still Water."], [4.1, 8.17, "Situation: one man has followed us since the treeline, and we never saw him."], [8.71, 11.08, "So we stop moving, and make him come to us."], [12.01, 16.69, "Mission: thirty minutes, easy, along the frozen lake, laying a false trail."], [17.24, 19.04, "Execution: properly easy."], [19.48, 23.42, "He's reading your tracks, so give him somebody tired and careless."], [23.8, 26.09, "Zone two, and not a step faster."]], "w3m2": [[0.03, 2.5, "Mission two, codename Snow Fox."], [2.98, 5.88, "Situation: Red Kestrel has taken the bait."], [6.18, 8.43, "He's on the false trail, and he's close."], [9.05, 14.71, "Mission: twenty minutes easy to draw him in, then six quick pick-ups of twenty seconds to break away."], [15.13, 19.9, "Execution: fast feet, loose shoulders, and full recovery after every one."], [19.9, 21.08, "You're not sprinting."], [21.39, 22.25, "You're disappearing."]], "w3m3": [[0.03, 2.67, "Mission three, codename Long Shadow."], [3.22, 7.4, "Situation: Kestrel is one man short, and we don't know where the twelfth is."], [7.89, 9.32, "The lie-up ends tonight."], [9.82, 13.24, "Mission: forty minutes to reposition the patrol before he reports in."], [13.66, 16.27, "Execution: zone two, nothing harder."], [16.57, 19.18, "Stay in the shadows, and look twice at everything."]], "w3m3c": [[0.03, 2.64, "Mission three, codename Quiet Storm."], [3.04, 9.79, "Situation: the twelfth man has walked straight into our lie-up, and the rest of Kestrel's patrol is right behind him."], [10.69, 13.1, "Mission: a day of live contact."], [13.31, 17.86, "Execution: this is still a lie-up week, so pick your moments."], [18.13, 22.51, "Sprint when it matters, walk when it doesn't, and drink at every opportunity."], [22.97, 25.7, "Five hours in the field earns the star."]], "w4m1": [[0.04, 0.84, "Sector five."], [1.08, 1.81, "Deep recce."], [2.44, 4.42, "Mission one, codename Red Kestrel."], [5.25, 10.52, "Situation: there's a road out here that doesn't exist, and Kestrel is guarding it himself."], [11.29, 15.92, "Mission: thirty-five minutes, easy, following it from inside the trees."], [16.66, 18.34, "Execution: zone two."], [18.8, 21.82, "Stay off the road, stay quiet, and don't race him."], [22.23, 22.91, "He'd like that."]], "w4m2": [[0.03, 2.29, "Mission two, codename Cold Iron."], [2.87, 7.16, "Situation: the road runs out onto open ice, with no cover for a long way."], [7.77, 12.32, "Mission: six bounds of eight hundred metres, walking four hundred between each."], [12.98, 15.62, "Execution: the same pace, every time."], [16.37, 19.47, "Sprint the first one, and you'll be caught in the open on the last."]], "w4m3": [[0.03, 2.09, "Mission three, codename Deep Snow."], [2.84, 6.71, "Situation: the railway runs north, into the deepest snow in the country."], [7.3, 10.42, "Mission: fifty minutes, continuous, to the end of the line."], [10.98, 12.71, "This is the longest move of the operation."], [13.49, 16.08, "Execution: start slower than you think you need to."], [16.49, 19.62, "Eat something before you go, drink, and follow the rails."]], "w4m3c": [[0.03, 2.93, "Mission three, codename Deep Strike."], [3.58, 9.21, "Situation: the railway ends at a tunnel, and Kestrel's whole company is camped on top of it."], [9.84, 12.41, "Command wants to know how hard they'll fight for it."], [13.24, 17.15, "Mission: the biggest day of the operation, in live contact."], [17.91, 23.99, "Execution: eat well the night before, have breakfast early, and pace yourself across the whole day."], [24.64, 26.69, "The last fight counts as much as the first."], [27.14, 29.28, "Five hours in the field earns the star."]], "w5m1": [[0.03, 0.87, "Sector six."], [1.22, 2.37, "Close target recce."], [2.99, 5.85, "Mission one, codename Glass Eye."], [6.62, 11.78, "Situation: there's something alive inside that mountain, and command wants eyes on it."], [12.46, 18.56, "Mission: thirty-five minutes, easy, in a wide loop around the tunnel, looking for a way to see in."], [19.32, 21.27, "Execution: zone two."], [21.73, 23.06, "Save your legs for mission two."]], "w5m2": [[0.03, 2.23, "Mission two, codename Knife Edge."], [2.98, 8.83, "Situation: the last approach to that door is a ledge, twenty metres long, with cover at each end."], [9.41, 12.9, "The station sends out a pulse, and it hears anything caught in the open."], [13.54, 15.86, "We've marked out a copy of it back here, so you can learn it."], [16.52, 23.05, "Mission: eight rounds of one minute, shuttling at bleep level nine to ten pace, with one minute of rest between."], [23.82, 28.66, "Execution: touch every line, turn hard, and be in cover before it sounds."], [29.27, 29.96, "Learn the rhythm."], [30.49, 31.31, "You're going to need it."]], "w5m3": [[0.03, 2.29, "Mission three, codename New Dawn."], [2.69, 7.82, "Situation: they can hear every radio we've got, so the final plan can't go by radio."], [8.08, 8.99, "It goes by runner."], [9.29, 9.77, "That's you."], [10.85, 14.53, "Mission: fifty minutes, easy, to carry it to the rest of the troop."], [15.08, 17.4, "Execution: zone two all the way."], [17.96, 20.99, "Don't write it down, don't say it out loud, and don't be late."]], "w5m3c": [[0.03, 2.58, "Mission three, codename Iron Dawn."], [3.45, 10.26, "Situation: they can hear our radios, so the final plan is going by runner, and somebody has to keep Kestrel busy while it does."], [10.99, 14.83, "Mission: a full day of live contact, as loud as you like."], [15.48, 19.18, "Execution: move with purpose, stay low, and keep your head up."], [19.45, 22.33, "Look after your legs, because the final objective is close."], [22.73, 24.59, "Five hours in the field earns the star."]], "w6m1": [[0.0, 0.9, "Sector seven."], [1.23, 1.88, "Extraction."], [2.3, 4.77, "Mission one, codename Last Light."], [5.35, 9.04, "Situation: we've changed the radios, so I can talk to you again, for now."], [9.67, 12.23, "The plan's set, and the window opens at the end of this week."], [12.53, 16.1, "Mission: thirty minutes, easy, to learn the way out before we need it."], [16.57, 18.31, "Execution: zone two."], [18.65, 19.34, "Stay sharp."], [19.61, 21.14, "Most people get caught on the way home."]], "w6m2": [[0.03, 2.36, "Mission two, codename Sharp Steel."], [2.77, 6.07, "Situation: one last check of the legs before the final objective."], [6.5, 10.76, "Mission: four bounds of four hundred metres, walking two hundred between each."], [11.34, 13.45, "Execution: quick, but comfortable."], [13.87, 15.47, "Leave it feeling sharp, not tired."], [16.17, 17.86, "After this one, the radio goes off."]], "w6m3": [[0.03, 0.91, "Final objective."], [1.33, 3.08, "No radio for this one, so listen now."], [3.65, 8.62, "Situation: one ledge, one door, and a pulse that gets faster the longer you're out there."], [9.23, 10.33, "You know the number you started on."], [10.94, 12.7, "Mission: the full benchmark."], [12.7, 15.48, "Bleep test, press-ups, sit-ups, pull-ups."], [15.95, 19.37, "Execution: eat ninety minutes before, and warm up properly."], [19.91, 24.71, "On the bleep test, be over the line before every sound, and keep going until you genuinely can't."], [25.26, 26.59, "This is what all of it was for."], [27.14, 28.07, "Go and beat that number."]]};
 const NATO = ['ALPHA','BRAVO','CHARLIE','DELTA','ECHO','FOXTROT','GOLF','HOTEL','INDIA','JULIET','KILO','LIMA','MIKE','NOVEMBER','OSCAR','PAPA','QUEBEC','ROMEO'];
 let CINE = null;
 const rhex = n => [...Array(n)].map(() => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('');
-function cineBeats(id){
+function cineBeats(id, rec){
   const est = () => { let t = 0.3; return opsText(id).split(/(?<=[.!?])\s+/).map(s => { const d = Math.max(1.2, s.length / 14); const r = [t, t + d, s]; t += d + 0.45; return r; }); };
-  const subs = (ops.buf && OPS_SUBS[id]) ? OPS_SUBS[id] : est();
+  const subs = rec && OPS_SUBS[id] ? OPS_SUBS[id] : est();
   let beat = 'title';
   return subs.map(([a, b, txt], i) => {
     if (/^situation/i.test(txt)) beat = 'situation'; else if (/^mission:/i.test(txt)) beat = 'mission'; else if (/^execution/i.test(txt)) beat = 'execution'; else if (i === 0) beat = 'title';
@@ -1941,10 +2356,10 @@ async function cinePlay(id){
   $('#cineTxt').textContent = 'DECRYPTING TRANSMISSION…';
   const pl = $('#cinePlane'); pl.classList.add('snap'); cineSetCam(cineCam(id, 'start')); void pl.offsetWidth; pl.classList.remove('snap');
   const holoSrc = Promise.all(holoImgs.map(f => holoPrep('photos/' + encodeURI(f))));
-  const bedP = loadBed(bedFor(id, m || {})); await Promise.all([loadOps(), loadSfxB()]); const holos = await holoSrc, bedBuf = await bedP;
+  const bedP = loadBed(bedFor(id, m || {})); const [clip] = await Promise.all([opsClip(vk), loadSfxB()]), holos = await holoSrc, bedBuf = await bedP;
   if (!document.getElementById('cine')) return;
   $('#cineTxt').textContent = '';
-  const beats = cineBeats(vk), dur = beats.length ? beats[beats.length - 1].b + 1.4 : 10;
+  const beats = cineBeats(vk, clip), dur = beats.length ? beats[beats.length - 1].b + 1.4 : 10;
   const deadline = intro ? c.start + 'T00:00:00' : addDaysStr(m.sun, 1) + 'T00:00:00';
   CINE = { id, beats, dur, cur: -1, beat: null, raf: 0, timers: [], holos, holoState: 0, ev: {} };
   mapIn();
@@ -1954,7 +2369,7 @@ async function cinePlay(id){
   const tStart = a.currentTime + 0.5;
   if (bedBuf) { const bs = a.createBufferSource(), bg = a.createGain(); bs.buffer = bedBuf; bg.gain.value = 0.0001; bs.connect(bg).connect(out());
     bs.start(tStart); bg.gain.setTargetAtTime(0.3, tStart, 0.4); ops.srcs.push(bs); CINE.bed = bg; }
-  if (ops.buf && ops.map[vk]) { const [off, d] = ops.map[vk], s = a.createBufferSource(); s.buffer = ops.buf; s.connect(out()); const t0 = tStart; s.start(t0, off, d); ops.srcs.push(s); CINE.clock = () => a.currentTime - t0; }
+  if (clip) { const s = a.createBufferSource(); s.buffer = clip.buf; s.connect(out()); const t0 = tStart; s.start(t0, clip.off, clip.d); ops.srcs.push(s); CINE.clock = () => a.currentTime - t0; }
   else { const st = performance.now() + 500; CINE.clock = () => (performance.now() - st) / 1000; setTimeout(() => sayOps([vk]), 500); }
   const step = () => {
     if (!CINE || !document.getElementById('cine')) return;
@@ -1994,28 +2409,29 @@ function cineStop(){ document.body.classList.remove('cine-on'); if (CINE) { canc
 
 let opsTab = 'map';
 function vOps(){
-  const S = campaignState(), R = ringState(), CT = commandoTests(), c = CAMPAIGN, chit = activeChit();
+  const S = campaignState(), R = holdState(), CT = commandoTests(), c = CAMPAIGN, chit = activeChit();
   const weeks = S.weeks.map((mon, w) => { const wm = S.ms.filter(m => m.week === w);
     return `<div class="opsweek ${w === S.wi && !S.inFob ? 'cur' : ''}"><div class="row"><b>Sector ${w + 1} · ${esc(c.phases[w])}</b><span class="spacer"></span><span class="muted small">${fmtDay(mon)} – ${fmtDay(S.ends[w])}</span></div>
       ${wm.map(m => `<button class="item mrow" data-a="ops-brief" data-v="${m.id}"><span>${mIcon(m.status, m)} <b>${esc(m.name)}</b> <span class="muted small">${esc(m.detail)}</span></span><span class="muted small">›</span></button>`).join('')}</div>`; }).join('');
   const proj = S.result ? S.result : (S.done + (S.total - S.done - S.missed) === S.total ? 'gold' : S.total - S.missed >= Math.ceil(S.total * 0.8) ? 'medal' : 'none');
-  const seg = `<div class="opseg"><button class="${opsTab === 'map' ? 'on' : ''}" data-a="ops-tab" data-v="map">Map</button><button class="${opsTab === 'rec' ? 'on' : ''}" data-a="ops-tab" data-v="rec">Record</button></div>`;
+  const tabs = [['map', 'Map']].concat(CAMPAIGN.hold !== undefined && S.started && todayStr() >= fobMon() ? [['base', 'Base']] : [], [['rec', 'Record']]); if (!tabs.some(t => t[0] === opsTab)) opsTab = 'map';
+  const seg = `<div class="opseg" style="grid-template-columns:repeat(${tabs.length},1fr)">${tabs.map(([k, l]) => `<button class="${opsTab === k ? 'on' : ''}" data-a="ops-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if (opsTab === 'base') return seg + vBase(S, R);
   if (opsTab === 'map') return `${seg}${vAoMap(S)}
-  <div class="opsbar"><button class="tb" data-a="ops-say" data-v="intro">▶ Intro briefing</button><span>${ops.none ? 'Briefings use your phone’s voice until the clips are uploaded.' : 'Tap a mission for its briefing'}</span></div>
+  <div class="opsbar"><button class="tb" data-a="ops-say" data-v="intro">▶ Intro briefing</button><span>Tap a mission for its briefing</span></div>
   ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}`;
   return `${seg}
   <div class="page-h" style="margin-top:10px"><h1>${esc(c.name)}</h1><div class="sub">${fmtDay(c.start)} – ${fmtDay(S.last)} · ${S.done}/${S.total} missions${S.stars ? ' · ' + S.stars + ' ★' : ''}</div></div>
-  ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}${chit.notes ? ': ' + esc(chit.notes) : ''}. Ring, streak and the rank clock are paused. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}
+  ${chit ? `<div class="warn">🩹 Medical chit until ${fmtDay(chit.end)}${chit.notes ? ': ' + esc(chit.notes) : ''}. The weekly minimum, streak and rank clock are paused. <button class="btn sm" data-a="chit-end">End it</button></div>` : ''}
   <section><div class="label">Medal</div><div class="card"><div class="row">${proj !== 'none' ? ribbon(c, proj === 'gold', 72) : '<span class="no">No medal</span>'}<span class="muted small">${S.result ? 'Awarded' : 'On course for'}: ${proj === 'gold' ? 'medal with clasp (every mission + final objective)' : proj === 'medal' ? 'campaign medal (80%+ of missions)' : 'nothing. Under 80% of missions done'}</span></div></div></section>
   <section><details class="fold"><summary><span><b>Mission log</b><span>Every sector and how each mission went</span></span><span class="arr">▾</span></summary><div style="margin-top:10px">${weeks}</div></details></section>
-  <section><div class="label">Weekly run ring</div><div class="card">${vRingWeeks(R)}<div class="hint">Two runs of 20+ min every Mon–Sun. A stand-down, the FOB or a medical chit pauses it.</div></div></section>
+  <section><div class="label">Weeks held</div><div class="card">${vHoldWeeks(R)}<div class="hint">Two runs of 20+ min, Monday to Sunday${CAMPAIGN.hold === undefined ? '' : ', and from the FOB on a gym session too'}. A stand-down, the FOB or a medical chit pauses it.</div></div></section>
   ${vCommando(CT)}
   <section><button class="btn block sm" data-a="chit-open">${chit ? 'Extend medical chit' : 'Medical chit (injured or ill)'}</button></section>`;
 }
-function vRingWeeks(R){
-  if (!R.weeks.length) return `<div class="row">${ringSvg(R.cur.n, 48)}<span class="muted small">This week: ${R.cur.n} run${R.cur.n === 1 ? '' : 's'} so far. The ring counts from ${fmtDay(CAMPAIGN.start)}.</span></div>`;
-  return `<div class="row"><b style="font-size:22px">${R.streak}</b><span class="muted small">week streak · best ${R.best}</span></div>
-    <div class="weekdots">${R.weeks.map(w => `<span class="wd ${w.st}" title="${fmtDay(w.mon)}">${w.st === 'closed' ? '✓' : w.st === 'missed' ? '✗' : w.st === 'excused' ? (w.rest ? '–' : '🩹') : w.n}</span>`).join('')}</div>`;
+function vHoldWeeks(R){
+  return `<div class="row"><b style="font-size:22px">${R.streak}</b><span class="muted small">week${R.streak === 1 ? '' : 's'} held in a row · best ${R.best}</span></div>
+    <div class="weekdots">${R.weeks.map(w => `<span class="wd ${w.st}" title="${fmtDay(w.mon)}">${w.st === 'closed' ? '✓' : w.st === 'missed' ? '✗' : w.st === 'excused' ? (w.rest ? '–' : '🩹') : Math.min(2, w.runs) + Math.min(w.needL, w.lifts) + '/' + (2 + w.needL)}</span>`).join('')}</div>`;
 }
 function vCommando(CT){
   return `<section><div class="label">Commando tests${CT.all ? ' · green beret earned' : ''}</div><div class="card">
@@ -2034,37 +2450,43 @@ function opsBrief(id){
     <p>${esc(opsText(id))}</p><div class="two"><button class="btn block go" data-a="ops-say" data-v="${id}">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`);
 }
 
-/* new achievements since last look: debrief once */
+/* what is new since the last look: shown once, as a debrief */
+const storyKey = m => m.id + (m.combat ? 'c' : '');
+const secAt = mon => opsCal().secs.findIndex(x => mon >= x.start && mon <= x.end);
 function opsAchievements(){
-  const S = campaignState(), R = ringState(), CT = commandoTests(), out = [];
-  S.ms.forEach((m, i) => { if (m.done) out.push({ k: 'm:' + m.id + (fobN() > 1 && m.week >= CAMPAIGN.fob.at ? ':r' : ''), clip: m.kind === 'test' ? null : 'deb' + (1 + i % 4), t: 'Mission complete: ' + m.name }); });
+  const S = campaignState(), R = holdState(), CT = commandoTests(), out = [], today = todayStr();
+  if (CAMPAIGN.recap && S.started && !S.inFob && S.wi === CAMPAIGN.hold && today >= holdFrom()) out.push({ k: 'recap', clip: 'recap', t: 'The story so far', txt: CAMPAIGN.recap });
+  S.ms.forEach((m, i) => { if (!m.done) return; const id = storyKey(m) + '.db', txt = storyLine(id);
+    out.push({ k: 'm:' + m.id + (fobN() > 1 && m.week >= CAMPAIGN.fob.at ? ':r' : ''), clip: m.kind === 'test' ? null : txt ? id : 'deb' + (1 + i % 4), t: 'Mission complete: ' + m.name, txt, grade: m.grade }); });
   S.weeks.forEach((mon, w) => { const wm = S.ms.filter(m => m.week === w); if (wm.every(m => m.done)) out.push({ k: 'wk:' + mon, clip: 'week_clear', t: 'Sector ' + (w + 1) + ': all three missions complete' }); });
-  R.weeks.forEach(w => { if (w.st === 'closed') out.push({ k: 'ring:' + w.mon, clip: 'ring_closed', t: 'Weekly run ring closed' });
-    if (w.st === 'missed') out.push({ k: 'miss:' + w.mon, clip: 'ring_missed', t: 'Weekly run ring missed: streak reset', bad: 1 }); });
+  R.weeks.forEach(w => { const n = secAt(w.mon) + 1, nm = n ? 'Sector ' + n : 'Week';
+    if (w.st === 'closed') out.push({ k: 'ring:' + w.mon, clip: w.needL ? 'wk.held' : null, t: nm + ' held: two runs' + (w.needL ? ' and a gym session' : '') });
+    if (w.st === 'missed') out.push({ k: 'miss:' + w.mon, clip: 'wk.lost', t: nm + ' slipped: it needed ' + holdNeeds(w), bad: 1 }); });
+  fobParts().forEach((p, i) => out.push({ k: 'bs:' + (i + 1), clip: 'bs' + (i + 1), t: p.name, part: i + 1 }));
   CT.tests.forEach(t => { if (t.done) out.push({ k: 'ct:' + t.key, clip: t.key, t: 'Commando test complete: ' + t.name }); });
   if (CT.all) out.push({ k: 'beret', clip: 'green_beret', t: 'Green beret earned', big: 1 });
-  if (S.result) out.push({ k: 'final:' + CAMPAIGN.id, clip: 'final_' + S.result, t: S.result === 'gold' ? 'Campaign medal with clasp' : S.result === 'medal' ? 'Campaign medal' : 'Campaign over: no medal', big: 1 });
+  if (S.result) out.push({ k: 'final:' + CAMPAIGN.id, clip: 'final_' + S.result, t: S.result === 'gold' ? 'Campaign medal with clasp' : S.result === 'medal' ? 'Campaign medal' : 'Campaign over: no medal', txt: opsText('final_' + S.result), big: 1 });
   return out;
 }
 let opsQueue = [];
 function opsCheck(){
-  if (CAMPAIGN.off) return;
-  if (!B || !B.history) return;
+  if (CAMPAIGN.off || !B || !B.history || lv.P) return;
   const seen = store.get('cf_ops_seen', null), all = opsAchievements();
   if (!seen) { const s = {}; all.forEach(a => s[a.k] = 1); store.set('cf_ops_seen', s); return; }     // first run: nothing to celebrate retroactively
   const fresh = all.filter(a => !seen[a.k]); if (!fresh.length) return;
   fresh.forEach(a => seen[a.k] = 1); store.set('cf_ops_seen', seen);
-  opsQueue = fresh;
-  const big = fresh.find(a => a.big);
-  openModal(`<div class="brief debrief"><div class="eyebrow">Debrief</div>${big && big.k === 'beret' ? `<div style="text-align:center">${beret(90)}</div>` : ''}
+  const parts = fresh.filter(a => a.part), last = parts[parts.length - 1], big = fresh.find(a => a.big);
+  opsQueue = fresh.filter(a => !a.part || a === last);                                                  // several parts at once: only the newest speaks
+  openModal(`<div class="brief debrief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // ${fresh[0].k === 'recap' ? 'SITREP' : 'DEBRIEF'}</div>${big && big.k === 'beret' ? `<div style="text-align:center">${beret(90)}</div>` : ''}
     ${big && big.k.indexOf('final') === 0 && campaignState().result !== 'none' ? `<div style="text-align:center;margin:8px 0">${ribbon(CAMPAIGN, campaignState().result === 'gold', 110)}</div>` : ''}
-    ${fresh.map(a => `<div class="dline ${a.bad ? 'no' : ''}">${a.bad ? '✗' : '✓'} ${esc(a.t)}</div>`).join('')}
+    ${fresh.filter(a => !a.part).map(a => a.txt ? `<div class="dstory"><b>${a.grade ? `<i class="${GRADE[a.grade][2]}">${GRADE[a.grade][0]}</i> ` : ''}${esc(a.t)}</b><p>${esc(a.txt)}</p></div>` : `<div class="dline ${a.bad ? 'no' : ''}">${a.bad ? '✗' : '✓'} ${esc(a.t)}</div>`).join('')}
+    ${last ? `<div class="dbase">${fobSvg(last.part, parts.length)}<b>${esc(parts.map(a => a.t).join(', '))}</b><p>${esc(opsText(last.clip))}</p></div>` : ''}
     <div class="two" style="margin-top:14px"><button class="btn block go" data-a="ops-debrief">▶ Play</button><button class="btn block" data-a="ops-close">Carry on</button></div></div>`);
 }
 function chitModal(){
   const c = activeChit();
   openModal(`<h2>${c ? 'Extend medical chit' : 'Medical chit'}</h2><div class="form">
-    <div class="hint" style="margin-top:0">For a real injury or illness only. While it runs, the weekly ring, the streak and the rank clock are paused, not broken.</div>
+    <div class="hint" style="margin-top:0">For a real injury or illness only. While it runs, the weekly minimum, the streak and the rank clock are paused, not broken.</div>
     <div class="f"><label>How long</label><div class="seg" id="chitLen">${[3, 7, 10, 14].map(d => `<button type="button" data-a="chit-len" data-v="${d}" class="${d === 7 ? 'on' : ''}">${d} days</button>`).join('')}</div></div>
     <div class="f"><label>What's wrong</label><input id="chitWhy" value="${esc(c ? c.notes : '')}" placeholder="e.g. left foot, cold"></div>
     <div class="two"><button class="btn block" data-a="modal-close">Cancel</button><button class="btn block go" data-a="chit-save">Log chit</button></div></div>`);
@@ -2091,7 +2513,7 @@ function vHome(){
   const draft = S ? `<button class="btn block gold" data-a="resume">Resume ${esc(S.template)} · started ${esc(S.start_time)}</button>` : '';
   return `<div class="home">${vHero()}
   ${updateReady ? '<button class="upd" data-a="app-update">Update ready: tap to load it</button>' : ''}
-  ${draft}${vStatusRow()}${vScriptNote()}${vWaterStrip()}
+  ${draft}${vLiveBack()}${vStatusRow()}${vScriptNote()}${vWaterStrip()}
   ${vTodayOps()}
   ${vRepair()}
   ${vCampaignBox()}
@@ -2110,11 +2532,12 @@ function vCampaignBox(){
   const nextAt = S2.started ? addDaysStr(S2.ends[S2.wi], 1) + 'T00:00:00' : c.start + 'T00:00:00';
   const lastWeek = S2.started && S2.wi === c.weeks - 1;
   const wm = S2.started ? S2.ms.filter(m => m.week === S2.wi) : [];
+  const R = holdState().cur, hold = !S2.started || lastWeek && !R.needL ? '' : `<button class="chold" data-a="${R.needL ? 'ops-base' : 'go'}" data-v="ops"><span>${R.met ? 'Ground held' : 'Hold the ground'}</span>${holdChips(R)}${R.needL ? '<b class="arr">Base ›</b>' : ''}</button>`;
   const pips = wm.filter(need).map(m => `<i class="${m.done ? 'dn' : m.status === 'missed' ? 'ms' : ''}"></i>`).join('');
   return `<div class="cbox"><div class="ch2"><span>OP ${esc(c.short)} // ${S2.started ? 'SECTOR ' + (S2.wi + 1) + ' · ' + esc(c.phases[S2.wi]).toUpperCase() : 'INSERTION'}</span>
       <span class="cclk"><small>${S2.started ? (lastWeek ? 'EXTRACTION IN' : 'NEXT SECTOR IN') : 'STARTS IN'}</small>${aoClockText(nextAt)}</span></div>
     ${rec ? `<div class="crec"><span><small>// ${rec.optional ? 'OPTIONAL' : 'RECOMMENDED'}${rec.priority ? ' · PRIORITY' : ''}</small><b>${esc(rec.name.toUpperCase())}</b><em>${esc(rec.detail)}</em></span><div class="cbtns">${S2.started && rec.kind !== 'test' ? `<button class="tb" data-a="ml-open" data-v="${rec.id}">Prep</button>` : ''}<button class="tb" data-a="ops-brief" data-v="${rec.id}">Brief</button></div></div>` : `<div class="crec"><span><b>All missions done this week</b></span></div>`}
-    <button class="cruns" data-a="go" data-v="ops">${S2.started ? `<span class="pips">${pips}</span><span>${wm.filter(m => m.done).length}/${wm.filter(need).length} missions this ${S2.weeks[S2.wi] < mondayOf(todayStr()) ? 'sector' : 'week'}</span>` : `<span>3 missions a week · 6 weeks</span>`}<span class="arr">Map ›</span></button></div>`;
+    ${hold}<button class="cruns" data-a="go" data-v="ops">${S2.started ? `<span class="pips">${pips}</span><span>${wm.filter(m => m.done).length}/${wm.filter(need).length} missions this ${S2.weeks[S2.wi] < mondayOf(todayStr()) ? 'sector' : 'week'}</span>` : `<span>3 missions a week · 6 weeks</span>`}<span class="arr">Map ›</span></button></div>`;
 }
 function vNextEvent(){
   const e = (B.upcoming || []).filter(x => x.countdown !== 'no' && x.date >= todayStr())[0]; if (!e) return '';
@@ -2161,7 +2584,7 @@ function vTodayOps(){
     const m = runMission(f.v, S2); return m ? '→ ' + m.name.toUpperCase() : ''; };
   const sub = f => f.kind === 'start' && B.templates[f.v] ? (B.templates[f.v].kind === 'circuit' ? B.templates[f.v].rounds + ' rounds' : B.templates[f.v].kind === 'drill' ? 'Stretches + glute and core' : nEx(B.templates[f.v].items.length)) : '';
   const rows = infos.filter(f => !/^rest/i.test(f.it)).map(f => `<button class="trow ${f.done ? 'done' : ''} ${f === main ? 'main' : ''}" ${f.kind === 'dailyc' ? 'data-a="go" data-v="daily"' : `data-a="plan-item" data-v="${esc(f.it)}"`}>
-      <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' ? 'START' : 'LOG') : '›'}</span></button>`).join('');
+      <span class="ck">${f.done ? '✓' : ''}</span><span class="tl"><b>${esc(f.label)}</b><em>${esc(objFor(f) || sub(f))}</em></span><span class="tgo">${f.done ? '' : f === main ? (f.kind === 'start' || objFor(f) ? 'START' : 'LOG') : '›'}</span></button>`).join('');
   const left = infos.filter(f => !f.done).length;
   const tom = planItems(planFor(addDaysStr(today, 1))).map(x => itemInfo(x).label).join(' + ') || 'nothing planned';
   return `<div class="tops"><div class="th2"><span class="eyebrow2"><small>TODAY</small>${fmtDay(today).toUpperCase()}</span><button class="sitpill ${sitDone() ? '' : 'due'}" data-a="sit-open">SITREP</button><button class="sitpill wk" data-a="go" data-v="schedule">WEEK</button><span class="tleft">${hasRest ? 'REST' : infos.length ? (left ? left + ' TO DO' : 'ALL DONE') : ''}</span></div>
@@ -2174,16 +2597,6 @@ function runMission(v, S2){
   const wm = S2.ms.filter(m => m.week === S2.wi && !m.done && m.status !== 'blocked' && m.status !== 'missed' && m.kind !== 'test' && !m.combat);
   const want = /interval/i.test(v) ? 'intervals' : /long/i.test(v) ? 'long' : /stride/i.test(v) ? 'strides' : 'easy';
   return wm.find(x => x.priority) || wm.find(x => x.kind === want) || wm.find(x => !x.optional) || null;
-}
-// this week's missions as chips + the run ring; tap for the AO map
-function vOpsStrip(){
-  const S2 = campaignState(), c = CAMPAIGN, R = ringState();
-  if (!S2.started) return '';
-  if (S2.ended || S2.result === 'gold') return `<section><button class="ostrip" data-a="go" data-v="ops"><span class="ol">OP ${esc(c.short)} // COMPLETE</span><span class="oc">${S2.done}/${S2.total}</span><span class="or2">Debrief ›</span></button></section>`;
-  const chip = m => { const cl = m.done ? 'dn ' + (m.grade ? GRADE[m.grade][2] : '') : m.status === 'missed' ? 'ms' : m.status === 'blocked' ? 'lk' : 'op';
-    return `<span class="oc ${cl}">${m.done ? (m.grade ? GRADE[m.grade][0] : '✓') : m.status === 'missed' ? '✕' : m.status === 'blocked' ? '🔒︎' : esc(m.name.split(' ')[0].toUpperCase())}</span>`; };
-  return `<section><button class="ostrip" data-a="go" data-v="ops"><span class="ol">WK ${S2.wi + 1}/${c.weeks}</span>${S2.ms.filter(m => m.week === S2.wi).map(chip).join('')}
-    <span class="or2 ${R.cur.n >= 2 ? 'ok' : ''}">${R.cur.n}/2 ring</span></button></section>`;
 }
 // every countdown, including the campaign start
 function vCountdowns(){
@@ -2236,10 +2649,10 @@ function tabbar(){
 }
 
 function vRankOps(){
-  const S = campaignState(), CT = commandoTests(), R = ringState();
+  const S = campaignState(), CT = commandoTests(), R = holdState();
   const medals = S.result && S.result !== 'none' ? [{ c: CAMPAIGN, gold: S.result === 'gold' }] : [];
   return `<section><div class="label">Medals</div><div class="card"><div class="row">${medals.length ? medals.map(m => ribbon(m.c, m.gold, 60)).join('') : '<span class="muted small">No campaign medals yet.</span>'}${CT.all ? beret(36) : ''}</div>
-    <div class="muted small" style="margin-top:6px">${R.streak}-week run streak · Commando tests ${CT.tests.filter(t => t.done).length}/4 · <a href="#" data-a="go" data-v="ops">Campaign ›</a></div></div></section>`;
+    <div class="muted small" style="margin-top:6px">${R.streak} week${R.streak === 1 ? '' : 's'} held in a row · Commando tests ${CT.tests.filter(t => t.done).length}/4 · <a href="#" data-a="go" data-v="ops">Campaign ›</a></div></div></section>`;
 }
 function vRank(embedded){
   const P = B.progress || {}, R = B.ranks || [], X = B.xpRules || {};
@@ -3524,6 +3937,8 @@ document.addEventListener('click', e => {
     case 'home': go('home'); break;
     case 'back': goBack(); break;
     case 'ops-tab': opsTab = v; render(); break;
+    case 'ops-base': opsTab = 'base'; go('ops'); break;
+    case 'lv-open': closeModal(); lvOpen(v); break;
     case 'start':
       closeModal();
       if (S) return confirmBox('Session in progress', 'Discard ' + S.template + ' and start ' + v + '?', 'Discard & start', () => { S = null; startSession(v); });
@@ -3555,6 +3970,7 @@ document.addEventListener('click', e => {
       if (bt.running) btSession();
       toast(bt.lock ? 'Keeps going with the screen locked. Your music will pause.' : 'Plays over your music. Keep the screen on.'); break;
     case 'bleep-open': bleepOpen(); break;
+    case 'final-go': closeModal(); bleepOpen(); break;
     case 'cf-save': connectSave(); break;
     case 'save-run': saveRun(); break;
     case 'run-paste': {
@@ -3946,9 +4362,9 @@ function vSitrep(){
   const stat = (k, v, s) => `<div class="sits"><span>${k}</span><b>${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
   // 01 last week
   const ratio = w.planned ? w.hit / w.planned : 1;
-  const fobWk = !CAMPAIGN.off && isFobWeek(last), restWk = fobWk || isStandDown(last), lightWk = isLightWeek(last);
+  const hw = holdWeek(last), held = hw.needL > 0 && hw.met, fobWk = !CAMPAIGN.off && isFobWeek(last), restWk = fobWk || isStandDown(last), lightWk = isLightWeek(last);
   const verdict = fobWk ? 'FOB week: rest, refit and recover. ' + (isFobWeek(mon) ? 'Missions resume ' + fmtDay(fobEnd()) + '.' : 'Fresh start from here.')
-    : restWk ? 'Stood down. Nothing counted against you. Fresh start from here.' : lightWk && ratio >= 0.75 ? 'Light week, done as planned.' : !w.planned && !w.active ? 'Quiet week: nothing was logged.' : ratio >= 1 ? 'Full week. Every planned session done.' : ratio >= 0.75 ? 'Solid week, with a gap or two.' : ratio >= 0.5 ? 'Patchy week. Tighten it up.' : 'Week lost. Go LIGHT this week and rebuild.';
+    : restWk ? 'Stood down. Nothing counted against you. Fresh start from here.' : lightWk && ratio >= 0.75 ? 'Light week, done as planned.' : !w.planned && !w.active ? 'Quiet week: nothing was logged.' : ratio >= 1 ? 'Full week. Every planned session done.' : ratio >= 0.75 ? 'Solid week, with a gap or two.' : held ? 'Short of the plan, but you held the ground. That was the job.' : ratio >= 0.5 ? 'Patchy week. Tighten it up.' : 'Week lost. Go LIGHT this week and rebuild.';
   const mc = {}; w.missed.forEach(x => { const k = x.replace(/^\w{3} /, ''); mc[k] = (mc[k] || 0) + 1; });
   const missed = !restWk && Object.keys(mc).length ? 'Missed: ' + Object.keys(mc).map(k => k + (mc[k] > 1 ? ' ×' + mc[k] : '')).join(', ') + '.' : '';
   const orders = [missed].concat(weekOrders(w).filter(x => !/target|^Missed:/i.test(x) && !/^Full week|^Nothing flagged/.test(x))).filter(Boolean).slice(0, 4);
@@ -3957,7 +4373,7 @@ function vSitrep(){
     const ms = lw >= 0 || S.ended ? S.ms.filter(m => m.week === (S.ended ? CAMPAIGN.weeks - 1 : lw)) : [];
     if (isFobWeek(last)) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // FOB</div><div class="sitm ok"><span>◆</span><b>${esc(CAMPAIGN.fob.name)}</b><em>Rest week, no missions</em></div></div>`;
     else if (restWk) ops = '';
-    else if (ms.length) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // SECTOR ${ms[0].week + 1}</div>${ms.filter(m => m.done || !m.optional).map(m => `<div class="sitm ${m.done ? 'ok' : m.status === 'missed' ? 'ms' : ''}"><span>${m.done && m.grade ? GRADE[m.grade][0] : m.done ? '✓' : '✗'}</span><b>${esc(m.name)}</b><em>${m.done && m.grade ? GRADE[m.grade][1] : m.done ? 'Complete' : 'Missed'}</em></div>`).join('')}</div>`; }
+    else if (ms.length) ops = `<div class="sitops"><div class="sitk">OP ${esc(CAMPAIGN.short)} // SECTOR ${ms[0].week + 1}</div>${ms.filter(m => m.done || !m.optional).map(m => `<div class="sitm ${m.done ? 'ok' : m.status === 'missed' ? 'ms' : ''}"><span>${m.done && m.grade ? GRADE[m.grade][0] : m.done ? '✓' : '✗'}</span><b>${esc(m.name)}</b><em>${m.done && m.grade ? GRADE[m.grade][1] : m.done ? 'Complete' : 'Missed'}</em></div>`).join('')}${hw.needL ? `<div class="sitm ${held ? 'ok' : 'ms'}"><span>${held ? '✓' : '✗'}</span><b>${held ? 'GROUND HELD' : 'GROUND LOST'}</b><em>${hw.runs} run${hw.runs === 1 ? '' : 's'}, ${hw.lifts} gym session${hw.lifts === 1 ? '' : 's'}</em></div>` : ''}</div>`; }
   const ib = (B.inbody || []).filter(x => x.weight_kg), ibl = ib[ib.length - 1], ibp = ib[ib.length - 2];
   const dlt = (a, b, u) => a !== null && b !== null && a !== undefined && b !== undefined ? ` (${a - b > 0 ? '+' : ''}${Math.round((a - b) * 10) / 10}${u})` : '';
   const body = ibl && ibl.date >= addDaysStr(last, -7) ? `<div class="sitln">InBody ${esc(fmtDay(ibl.date))}: <b>${ibl.weight_kg} kg</b>${ibp ? dlt(ibl.weight_kg, ibp.weight_kg, '') : ''}${ibl.pbf_pct ? ` · <b>${ibl.pbf_pct}%</b> fat${ibp && ibp.pbf_pct ? dlt(ibl.pbf_pct, ibp.pbf_pct, '') : ''}` : ''}</div>` : '';
@@ -4533,10 +4949,11 @@ document.addEventListener('click', e => {
     case 'ao-centre': { const S = campaignState(); aoCentre(aoCurrent(S).at || AO.lz); break; }
     case 'ops-say': if (v === 'intro' || OPS_MIN.some(m => m.id === v)) cinePlay(v); else sayOps([v]); break;
     case 'ops-stop': stopOps(); break;
+    case 'ops-line': sayOps([v]); break;
     case 'ops-close': stopOps(); closeModal(); break;
     case 'fob-info': { const f = CAMPAIGN.fob; openModal(`<div class="brief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // FOB</div><h2>${esc(f.name)}</h2>
       <div class="small muted">${esc(fmtDay(fobMon()))} – ${esc(fmtDay(addDaysStr(fobEnd(), -1)))}</div><p class="bdesc"><b>Task:</b> ${esc(f.detail)}</p><p class="small">${esc(f.brief)}</p>
-      <div class="hint">No missions at the FOB, and the weekly run ring is excused. Missions resume ${esc(fmtDay(fobEnd()))}.</div><div class="two" style="margin-top:14px"><button class="btn block go" data-a="fob-play">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`); break; }
+      <div class="hint">No missions at the FOB, and no weekly minimum. Missions resume ${esc(fmtDay(fobEnd()))}.</div><div class="two" style="margin-top:14px"><button class="btn block go" data-a="fob-play">▶ Play briefing</button><button class="btn block" data-a="ops-close">Close</button></div></div>`); break; }
     case 'fob-play': sayOps(['fob']); break;
     case 'ml-open': stopOps(); closeModal(); mlOpen(v); break;
     case 'ops-debrief': sayOps(opsQueue.map(a => a.clip).filter(Boolean)); break;
@@ -4581,7 +4998,7 @@ if (window.visualViewport) {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(e => console.log('sw', e));
   // once the app has settled, make sure the app itself and the voice cues are saved on the phone
-  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead()).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
 }
 window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
