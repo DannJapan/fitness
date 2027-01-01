@@ -2,9 +2,9 @@
 // Bump VERSION whenever index.html changes so phones pick up the new version.
 // Audio, photos and fonts live in their own caches and survive updates. Audio files carry a number (?v=) set in index.html.
 // Bump MEDIA only if a photo is replaced under the same file name.
-const VERSION = 'cf-v65', MEDIA = 'cf-media-1', FONTS = 'cf-fonts-1', WAIT = 2000;
+const VERSION = 'cf-v66', MEDIA = 'cf-media-1', FONTS = 'cf-fonts-1', WAIT = 2000;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mark-sm.png'];
-const isMedia = u => /\/(audio|photos)\/[^?]+\.(mp3|json|webp|jpe?g|png)$/i.test(u.pathname) && !/\/photos\.json$/.test(u.pathname);
+const isMedia = u => /\/(audio|photos|base)\/[^?]+\.(mp3|json|webp|jpe?g|png|bin|js)$/i.test(u.pathname) && !/\/photos\.json$/.test(u.pathname);
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

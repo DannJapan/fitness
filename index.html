@@ -755,13 +755,17 @@ body.typing #rest{display:none!important}
 .pkbar{position:relative;width:min(310px,84vw);height:64px;border:1px solid #33535c;border-radius:32px}.pkbar em{position:absolute;inset:0;padding-left:56px;display:flex;align-items:center;justify-content:center;font:600 17px Rajdhani,var(--head);font-style:normal;letter-spacing:.05em}
 .pkbar i{position:absolute;left:3px;top:3px;width:56px;height:56px;border-radius:50%;background:#5f8b96;color:#000;display:flex;align-items:center;justify-content:center;font:700 34px/1 var(--head);font-style:normal;padding-bottom:4px;transition:transform .25s}.pkbar.on i{background:#8fdcea;transition:none}
 /* the base and the weekly minimum */
+.fob3{position:relative;height:min(82vw,360px);margin:8px -12px 0;background:radial-gradient(ellipse at 50% 46%,#26343c,#070d10 74%);overflow:hidden;-webkit-user-select:none;user-select:none}.fob3.flat{height:auto;background:none;margin:0}.fob3:not(.on):not(.flat)::after{content:'FEED COMING UP';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px var(--hud);letter-spacing:.2em;color:#5fc4d8;animation:lvup .8s .5s ease-in-out infinite alternate both}
+.fobtag{position:absolute;left:0;top:0;opacity:0;pointer-events:none;background:rgba(3,9,12,.88);border:1px solid #5fc4d8;padding:5px 10px 6px;text-align:center;transition:opacity .2s;white-space:nowrap;z-index:2}.fobtag b{display:block;font:700 16px var(--hud);letter-spacing:.06em;color:#e8f6f9}.fobtag i{display:block;font:600 13px Rajdhani,var(--head);color:#8fdcea}.fobtag.nx{border-color:var(--amber)}.fobtag.nx i{color:var(--amber)}
+.fobx{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;background:rgba(3,9,12,.6);border:1px solid #2b5660;color:#8fdcea;display:flex;align-items:center;justify-content:center;padding:0}.fobx svg{width:20px;height:20px}.fobhint{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(3,9,12,.9) 70%);text-align:center;font:600 15px Rajdhani,var(--head);color:#cfe3e8;pointer-events:none;z-index:2}
+.fob3.full{position:fixed;inset:0;height:auto;margin:0;z-index:80;background:#05090b}.fob3.full .fobx{top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:rgba(3,9,12,.8)}.fob3.full .fobhint{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);font-size:16px}
 .fobsvg{display:block;width:100%;height:auto}.fobsvg .new{animation:fobin .7s cubic-bezier(.2,.9,.3,1.2) both}@keyframes fobin{from{opacity:0;transform:translateY(-26px)}}
 .fobsvg .blip{animation:lvup .9s ease-in-out infinite alternate}.fobsvg .smoke{animation:lvup 2.4s ease-in-out infinite alternate}
 .hchip{font:700 12px var(--hud);font-style:normal;letter-spacing:.08em;border:1px solid var(--line2);color:var(--muted);padding:4px 9px 3px}.hchip.on{border-color:#6fd3e6;background:#6fd3e6;color:#04141a}
 .chold{width:100%;display:flex;align-items:center;gap:6px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:600 13px var(--hud);letter-spacing:.06em;padding:0 0 9px;margin-bottom:9px;min-height:36px;text-align:left}.chold>span{margin-right:auto}.chold .arr{color:#8fdcea;margin-left:4px}
 .basebox{background:#03090c;border:1px solid #12313a;margin-top:12px;padding:10px 12px 12px;font-family:Rajdhani,var(--head)}.basebox .top{display:flex;justify-content:space-between;gap:10px;font:700 13px Rajdhani,var(--head);letter-spacing:.14em;color:#8fdcea}
 .basebox .say{font:600 16px/1.4 Rajdhani,var(--head);color:#e8f6f9;margin:10px 0 0}.basebox .hchips{display:flex;gap:6px;margin-top:10px}
-.bparts{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:10px}.bparts span{display:flex;gap:8px;padding:5px 0;border-top:1px solid #12313a;font:600 15px Rajdhani,var(--head);color:#6f8f96}.bparts span.on{color:#e8f6f9}.bparts span.nx{color:var(--amber)}.bparts i{font-style:normal;width:16px;text-align:center}
+.bparts{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:10px}.bparts span{display:flex;gap:8px;padding:8px 0;cursor:pointer;border-top:1px solid #12313a;font:600 15px Rajdhani,var(--head);color:#6f8f96}.bparts span.on{color:#e8f6f9}.bparts span.nx{color:var(--amber)}.bparts i{font-style:normal;width:16px;text-align:center}
 .dstory{border-top:1px solid var(--line);padding:10px 0 4px}.dstory b{font:700 16px var(--hud);letter-spacing:.05em}.dstory i{font-style:normal}.dstory i.gold{color:#f5c542}.dstory i.bronze{color:#cd8b4f}.brief .dstory p{margin:6px 0 4px;color:#cfe3e8;font-size:15px}
 .dbase{border-top:1px solid var(--line);padding-top:8px}.dbase b{display:block;font:700 18px var(--hud);letter-spacing:.05em;margin-top:4px}.brief .dbase p{margin:2px 0 0;color:#cfe3e8}
 .dbq{display:block;width:100%;text-align:left;background:rgba(111,211,230,.07);border:1px solid rgba(111,211,230,.35);color:#e8f6f9;padding:10px 12px;margin:8px 0;font:500 14px/1.5 var(--body)}.dbq span{display:block;font:700 12px var(--hud);letter-spacing:.14em;color:#8fdcea;margin-bottom:3px}
@@ -829,7 +833,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v65';
+const APP_VERSION = 'cf-v66';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1065,6 +1069,7 @@ function render(){
   v.innerHTML = fn();
   tabbar();
   if (route === 'ops' && opsTab === 'map') { const keep = $('#aoMap') && aoView.placed ? Object.assign({}, aoView) : null; aoMount(); if (keep) { aoView = keep; aoApply(); } aoView.placed = true; } else aoView.placed = false;
+  document.body.style.overflow = ''; if (route === 'ops' && opsTab === 'base') fobMount();
   if (keepY !== null) window.scrollTo(0, keepY);
   if (route === 'run' || route === 'swim') bindShots();
   if (route === 'inbody') { const inp = $('#ibShotIn'); if (inp) inp.onchange = async () => { for (const f of inp.files) ibShots.push(await compress(f)); $('#ibThumbs').innerHTML = ibShots.map(x => `<img src="data:${x.mime};base64,${x.data}">`).join(''); }; }
@@ -2031,7 +2036,29 @@ const FOB_PARTS = [
     return fPoly(c(1.9), 'rgba(242,182,50,.07)', 'none') + fPoly(c(1.2), 'rgba(242,182,50,.10)', 'none') + fLine([fP(x, y), fP(x, y, 2.3)], ICE, 1.1) + fDot(fP(x, y, 2.35), 1.9, AMB); }).join('')],
   ['Flag', [7.2, 3.6, .8, .8], () => { const t = fP(7.5, 3.9, 4.6).split(',').map(Number); return fLine([fP(7.5, 3.9), fP(7.5, 3.9, 4.6)], '#e8f6f9', 1.1) + `<g class="wave"><path d="M${t[0]} ${t[1]}h19v11h-19z" fill="#1d3b5c" stroke="#e8f6f9" stroke-width=".6"/><path d="M${t[0]} ${t[1]}l19 11M${t[0] + 19} ${t[1]}l-19 11" stroke="#e8f6f9" stroke-width="2"/><path d="M${t[0] + 9.5} ${t[1]}v11M${t[0]} ${t[1] + 5.5}h19" stroke="#e8f6f9" stroke-width="3.4"/><path d="M${t[0] + 9.5} ${t[1]}v11M${t[0]} ${t[1] + 5.5}h19" stroke="#c8402f" stroke-width="1.8"/></g>`; }]
 ];
-const fobLifts = () => HX().sessions.filter(s => s.date >= holdFrom() && s.date <= todayStr() && isLift(s)).length;
+const fobList = () => HX().sessions.filter(s => s.date >= holdFrom() && s.date <= todayStr() && isLift(s)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0), fobLifts = () => fobList().length;
+// the same base in 3D: base/fob.js draws it, and is only fetched when it is needed. The drawing below stays for phones that can't
+const BASE_V = 1, baseFile = f => 'base/' + f + '?v=' + BASE_V; let fobFlat = false, fobJs = null;
+const fobBox = (n, o) => `<div class="fob3${fobFlat ? ' flat' : ''}" data-fob="${esc(JSON.stringify(Object.assign({ n }, o)))}">${fobFlat ? fobSvg(n, o.fresh, { runs: o.runs }, o.sign) : ''}<div class="fobtag"></div></div>`;
+async function fobMount(){
+  const el = $('#modal.show .fob3') || $('#view .fob3'); if (!el || fobFlat) return;
+  const o = JSON.parse(el.dataset.fob), F0 = window.FOB3D;
+  try {
+    if (!F0) await (fobJs = fobJs || new Promise((ok, no) => { const s = document.createElement('script'); s.src = baseFile('fob.js'); s.onload = ok; s.onerror = () => { fobJs = null; s.remove(); no(new Error('fob.js')); }; document.head.appendChild(s); }));
+    if (!el.isConnected) return; FOB3D.onpick = fobTag; FOB3D.onturn = () => { store.set('cf_fobhint', 1); document.querySelectorAll('.fob3:not(.full) .fobhint').forEach(h => h.remove()); };
+    if (await FOB3D.show(el, Object.assign(o, { keep: fobMount.on === el.closest('#modal') && !o.fresh }), { bin: baseFile('fob.bin'), pic: baseFile('fob.webp') })) { fobMount.on = el.closest('#modal'); el.classList.add('on'); }
+  } catch (e) { if (!el.isConnected) return; if (/webgl|fob3d: /i.test(e.message) || !window.DecompressionStream) fobFlat = true; el.className = 'fob3 flat'; el.innerHTML = fobSvg(o.n, o.fresh, { runs: o.runs }, o.sign); }
+}
+// a tap on a part: what it is, and the session that built it
+function fobTag(k){
+  const t = (FOB3D.canvas.parentNode || document).querySelector('.fobtag'), n = FOB3D.state.n; if (!t || !k) return; const p = FOB_PARTS[k - 1], s = fobList()[k - 1];
+  t.className = 'fobtag' + (k > n && k < 13 ? ' nx' : ''); t.innerHTML = k === 13 ? '<b>Main tent</b><i>Dug in with the FOB</i>' : `<b>${esc(p[0])}</b><i>${k > n ? 'Your next gym session builds this' : s ? 'Built by ' + esc(s.template || s.type || 'gym') + ', ' + fmtDay(s.date) : 'Built'}</i>`;
+}
+function fobFull(on){
+  const el = $('#view .fob3'); if (!el || !window.FOB3D || !el.classList.contains('on')) return; el.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : '';
+  const x = el.querySelector('.fobx'); if (x) { x.innerHTML = on ? '✕' : FOBX; x.setAttribute('aria-label', on ? 'Close' : 'Full screen'); } const h = el.querySelector('.fobhint'); if (h) h.remove(); if (on) el.insertAdjacentHTML('beforeend', '<div class="fobhint">Drag to turn, pinch to zoom, tap a part</div>'); FOB3D.pick(0); FOB3D.full(on);
+}
+const FOBX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const fobParts = () => FOB_PARTS.slice(0, fobLifts()).map(p => ({ name: p[0] }));
 // n parts built, the newest few dropping in; w: this week's runs, as markers up the route; sign: what the visitor left behind (1 to 3)
 function fobSvg(n, fresh, w, sign){
@@ -2053,9 +2080,9 @@ const fobSign = S => { const d = id => (S.ms.find(m => m.id === id) || {}).done;
 function vBase(S, R){
   const n = Math.min(FOB_PARTS.length, fobLifts()), on = todayStr() >= holdFrom(), w = on ? R.cur : { runs: 0, lifts: 0, needL: 1 }, rest = isStandDown(mondayOf(todayStr()));
   const say = !on ? `Building starts on ${fmtDay(holdFrom())}. Runs push the route north. Every gym session adds the next part of the base.` : S.ended ? 'The operation is over. The base stands.' : rest ? 'Stood down this week. Nothing to hold.' : w.met ? 'Ground held this week. Anything more is a bonus.' : 'To hold the ground this week: ' + holdNeeds(w) + '.';
-  return `<div class="basebox"><div class="top"><span>FOB // ${n} OF ${FOB_PARTS.length} BUILT</span><span>${on && !S.ended ? 'SECTOR ' + (S.wi + 1) : ''}</span></div>${fobSvg(n, 0, w, fobSign(S))}
+  return `<div class="basebox"><div class="top"><span>FOB // ${n} OF ${FOB_PARTS.length} BUILT</span><span>${on && !S.ended ? 'SECTOR ' + (S.wi + 1) : ''}</span></div>${fobBox(n, { runs: Math.min(2, w.runs), sign: fobSign(S), next: on && n < FOB_PARTS.length }).replace(/<\/div>$/, fobFlat ? '</div>' : `<button class="fobx" data-a="fob-full" aria-label="Full screen">${FOBX}</button>${store.get('cf_fobhint', 0) ? '' : '<div class="fobhint">Drag to turn it. Tap a part for its story.</div>'}</div>`)}
     ${on && !rest && !S.ended ? `<div class="hchips">${holdChips(w)}</div>` : ''}<p class="say">${esc(say)}</p>
-    <div class="bparts">${FOB_PARTS.map((p, i) => `<span class="${i < n ? 'on' : i === n ? 'nx' : ''}"><i>${i < n ? '✓' : i === n ? '▸' : '·'}</i>${p[0]}${i === n ? ', next' : ''}</span>`).join('')}</div></div>
+    <div class="bparts">${FOB_PARTS.map((p, i) => `<span class="${i < n ? 'on' : i === n ? 'nx' : ''}"${i <= n ? ` data-a="fob-part" data-v="${i + 1}"` : ''}><i>${i < n ? '✓' : i === n ? '▸' : '·'}</i>${p[0]}${i === n ? ', next' : ''}</span>`).join('')}</div></div>
     ${S.ended ? '' : '<button class="btn block" style="margin-top:12px" data-a="lv-open" data-v="drill">▶ Sound check, 2 minutes</button><div class="hint">Hear how a live mission sounds before one counts. Nothing is logged.</div>'}`;
 }
 function ribbon(c, clasp, w){
@@ -2520,8 +2547,9 @@ function opsCheck(){
   openModal(`<div class="brief debrief"><div class="eyebrow">OP ${esc(CAMPAIGN.short)} // ${fresh[0].k === 'recap' ? 'SITREP' : 'DEBRIEF'}</div>${big && big.k === 'beret' ? `<div style="text-align:center">${beret(90)}</div>` : ''}
     ${big && big.k.indexOf('final') === 0 && campaignState().result !== 'none' ? `<div style="text-align:center;margin:8px 0">${ribbon(CAMPAIGN, campaignState().result === 'gold', 110)}</div>` : ''}
     ${fresh.filter(a => !a.part).map(a => a.txt ? `<div class="dstory"><b>${a.grade ? `<i class="${GRADE[a.grade][2]}">${GRADE[a.grade][0]}</i> ` : ''}${esc(a.t)}</b><p>${esc(a.txt)}</p></div>` : `<div class="dline ${a.bad ? 'no' : ''}">${a.bad ? '✗' : '✓'} ${esc(a.t)}</div>`).join('')}
-    ${last ? `<div class="dbase">${fobSvg(last.part, parts.length)}<b>${esc(parts.map(a => a.t).join(', '))}</b><p>${esc(opsText(last.clip))}</p></div>` : ''}
+    ${last ? `<div class="dbase">${fobBox(last.part, { fresh: Math.min(3, parts.length), runs: 0, sign: 0 })}<b>${esc(parts.map(a => a.t).join(', '))}</b><p>${esc(opsText(last.clip))}</p></div>` : ''}
     <div class="two" style="margin-top:14px"><button class="btn block go" data-a="ops-debrief">▶ Play</button><button class="btn block" data-a="ops-close">Carry on</button></div></div>`);
+  fobMount();
 }
 function chitModal(){
   const c = activeChit();
@@ -3512,7 +3540,7 @@ function saveBench(){
 
 /* ================= modal ================= */
 function openModal(html){ $('#sheet').innerHTML = html; $('#modal').classList.add('show'); }
-function closeModal(){ $('#modal').classList.remove('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); if ($('#view .fob3')) fobMount(); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 function textPrompt(title, value, cb){
   openModal(`<h2>${esc(title)}</h2><div class="form"><div class="f"><input id="tp" value="${esc(value)}"></div>
@@ -4035,6 +4063,8 @@ document.addEventListener('click', e => {
     case 'ops-tab': opsTab = v; render(); break;
     case 'ops-base': opsTab = 'base'; go('ops'); break;
     case 'lv-open': closeModal(); lvOpen(v); break;
+    case 'fob-full': fobFull(!$('#view .fob3.full')); break;
+    case 'fob-part': if (window.FOB3D && !fobFlat) { const k = +v, el = $('#view .fob3'); FOB3D.face(k); fobTag(k); const r = el.getBoundingClientRect(); if (r.top < 60) window.scrollTo({ top: window.scrollY + r.top - 120, behavior: 'smooth' }); } break;
     case 'start':
       closeModal();
       if (S) return confirmBox('Session in progress', 'Discard ' + S.template + ' and start ' + v + '?', 'Discard & start', () => { S = null; startSession(v); });
@@ -5094,7 +5124,7 @@ if (window.visualViewport) {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(e => console.log('sw', e));
   // once the app has settled, make sure the app itself and the voice cues are saved on the phone
-  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead()).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
+  navigator.serviceWorker.ready.then(() => setTimeout(() => { if (navigator.serviceWorker.controller) ['index.html', aud('voice.mp3'), aud('voice.json')].concat(packsAhead(), CAMPAIGN.off ? [] : ['fob.js', 'fob.bin', 'fob.webp'].map(baseFile)).forEach(u => caches.match(u).then(h => h || fetch(u)).catch(() => {})); }, 4000));
 }
 window.addEventListener('offline', updateSync);
 let drawnDay = todayStr();
