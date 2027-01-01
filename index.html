@@ -822,7 +822,7 @@ body.typing #rest{display:none!important}
 <div id="toast"></div>
 
 <script>
-const APP_VERSION = 'cf-v63';
+const APP_VERSION = 'cf-v64';
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1673,7 +1673,7 @@ function lvTrack(P, from){
   const L = packs.live.got, sil = L.b.subarray(0, MF.b), lay = lvLay(P), n = Math.ceil((P.total + P.tail + 2 - from) / MF.s), H = mp3Head(n), b = new Uint8Array(H.length + n * MF.b);
   b.set(H); b.set(sil, H.length); for (let f = H.length + MF.b; f < b.length; f += f - H.length) b.copyWithin(f, H.length, Math.min(f, H.length + b.length - f));
   lay.forEach(({ t, p, c }) => { const at = Math.round((t - from) / MF.s), k = Math.min(c[1], n - at); if (at >= 0 && k > 0) b.set(p.b.subarray(c[0] * MF.b, (c[0] + k) * MF.b), H.length + at * MF.b); });
-  return new Blob([b], { type: 'audio/mpeg' });
+  return b;
 }
 const lvNow = () => !lv.P || lv.st === 'ready' ? 0 : lv.off + (lv.swap || !lv.el ? 0 : lv.el.currentTime);        // off: where in the session the current track starts
 const lvSeg = t => lv.P.G.find(g => t < g.b - .001) || lv.P.G[lv.P.G.length - 1];
@@ -1681,30 +1681,36 @@ const lvKeep = () => { if (!lv.m.drill && (lv.st === 'run' || lv.st === 'pause')
 function lvMake(){ Object.assign(lv, lvGet(lv.id)); lv.P = lvPlan(lv.m, lv.sp, ML, lv.R, lv.o); }
 // puts a fresh track in the player, starting t seconds into the session. Must be called straight from a tap, as iPhone requires
 function lvLoad(t, play){
-  const old = lv.url; lv.off = t; lv.swap = true; lv.url = URL.createObjectURL(lvTrack(lv.P, t));
-  if (!lv.el) { const el = lv.el = new Audio(); el.setAttribute('playsinline', ''); el.preload = 'auto';
-    el.addEventListener('playing', () => { lv.swap = false; }); el.addEventListener('ended', () => { if (!lv.swap) lvDone(); });
-    el.addEventListener('timeupdate', () => { if (document.hidden) lvLockScreen(); if (lv.st === 'run' && !lv.swap && lvNow() >= lv.P.total + lv.P.tail) lvDone(); });
-    el.addEventListener('error', () => { if (lv.st === 'run') { lv.swap = true; lv.off = lv.off || 0; lv.st = 'pause'; lvKeep(); lvDraw(1); toast('The sound stopped. Tap Resume.', true); } });
-    el.addEventListener('pause', () => { if (lv.st !== 'run' || lv.swap || el.ended) return; lv.st = 'pause'; lv.gap = Date.now(); keepAwake(false); lvKeep(); lvDraw(1); }); }      // a call, or the screen locked
-  lv.el.src = lv.url; if (old) setTimeout(() => URL.revokeObjectURL(old), 4000);
+  const b = lvTrack(lv.P, t), old = lv.url; lv.off = t; lv.swap = true;
+  if (!lvLockFor(lvSf())) { const c = lv.el && lv.el.mix ? lv.el.take() : (dropEl(lv.el), null); lv.el = lvHook(mixTrack(b, c)); lv.url = null; }
+  else { if (!lv.el || lv.el.mix) { dropEl(lv.el); lv.el = lvHook(new Audio()); lv.el.setAttribute('playsinline', ''); lv.el.preload = 'auto'; } lv.url = lv.el.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); }
+  if (old) setTimeout(() => URL.revokeObjectURL(old), 4000);
   if (play) lvPlay();
 }
+function lvHook(el){
+  const mine = f => () => { if (lv.el === el) f(); };
+  el.addEventListener('playing', mine(() => { lv.swap = false; })); el.addEventListener('ended', mine(() => { if (!lv.swap) lvDone(); }));
+  el.addEventListener('timeupdate', mine(() => { lv.beat = Date.now(); if (document.hidden) lvLockScreen(); if (lv.st === 'run' && !lv.swap && lvNow() >= lv.P.total + lv.P.tail) lvDone(); }));
+  el.addEventListener('error', mine(() => { if (lv.st === 'run') { lv.swap = true; lv.st = 'pause'; lvKeep(); lvDraw(1); toast('The sound stopped. Tap Resume.', true); } }));
+  el.addEventListener('pause', mine(() => { if (lv.st !== 'run' || lv.swap || el.ended) return;              // a call, or the screen locked. The gap counts from the last moment it was known to be going
+    lv.st = 'pause'; lv.gap = el.lostAt || (lv.beat && Date.now() - lv.beat > 2000 ? lv.beat : Date.now()); keepAwake(false); lvKeep(); lvDraw(1); }));
+  return el;
+}
 function lvPlay(){
-  resetAudio(); try { if (navigator.audioSession) navigator.audioSession.type = lvLockFor(lvSf()) ? 'playback' : 'ambient'; } catch (e) {}
-  const p = lv.el.play(); lv.st = 'run'; lv.gap = 0; if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; lv.st = 'pause'; lvDraw(1); toast('iPhone blocked the sound. Tap Resume.', true); });
-  if (!lvLockFor(lvSf())) keepAwake(true);              // in lock mode the phone may go dark in your pocket
-  try { if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('pause', () => lvPause()); navigator.mediaSession.setActionHandler('play', () => { if (lv.st === 'pause') lvPlay(); }); } } catch (e) {}
+  const lock = lvLockFor(lvSf()); resetAudio(); lv.st = 'run'; lv.gap = 0; lv.beat = Date.now(); sess();
+  const el = lv.el, p = el.play(); if (p && p.catch) p.catch(e => { if (lv.el !== el || e && e.name === 'AbortError') return; lv.st = 'pause'; lvDraw(1); toast('iPhone blocked the sound. Tap Resume.', true); });
+  if (!lock) keepAwake(true);              // in lock mode the phone may go dark in your pocket
+  if (lock) try { if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('pause', () => lvPause()); navigator.mediaSession.setActionHandler('play', () => { if (lv.st === 'pause') lvPlay(); }); } } catch (e) {}
   cancelAnimationFrame(lv.raf); lvDraw(1); lvLoop();
 }
 function lvPause(){ if (lv.st !== 'run') return; lv.st = 'pause'; lv.gap = 0; lv.el.pause(); keepAwake(false); lvKeep(); lvDraw(1); lvWord('lv.pause'); }
 // a single line outside the track, if it has been recorded
 const lvWord = id => { if (packs.live && packs.live.got && packs.live.got.m[id]) sayOps([id]); };
-function lvLoop(){ if (lv.st !== 'run') return; lv.raf = requestAnimationFrame(lvLoop); const now = performance.now(); if (now - (lv.drawn || 0) < 90) return; lv.drawn = now; lvDraw(); if (Date.now() - (lv.saved || 0) > 4000) { lv.saved = Date.now(); lvKeep(); } }
+function lvLoop(){ if (lv.st !== 'run') return; lv.raf = requestAnimationFrame(lvLoop); const now = performance.now(); if (now - (lv.drawn || 0) < 90) return; lv.drawn = now; if (!lv.swap && lv.el && !lv.el.paused) lv.beat = Date.now(); lvDraw(); if (Date.now() - (lv.saved || 0) > 4000) { lv.saved = Date.now(); lvKeep(); } }
 const lvBig = (g, N) => ({ lead: 'STAND BY', warm: 'WARM-UP', quick: 'QUICK FEET', work: `BOUND ${g.i + 1} OF ${N}`, walk: 'IN COVER', easy: 'ZONE 2', pick: `PICK-UP ${g.i + 1} OF ${N}`, jog: 'EASE OFF', shut: `ROUND ${g.i + 1} OF ${N}`, rest: 'IN COVER', cool: 'COOL-DOWN' }[g.k]);
 const lvNext = g => lv.P.G.slice(lv.P.G.indexOf(g) + 1).find(x => x.b - x.a > .5);
 const lvHot = g => ['work', 'pick', 'shut', 'quick'].includes(g.k);
-function lvLockScreen(){ try { const g = lvSeg(lvNow()), k = lv.P.G.indexOf(g); if (k === lv.ms || !('mediaSession' in navigator)) return; lv.ms = k;
+function lvLockScreen(){ try { const g = lvSeg(lvNow()), k = lv.P.G.indexOf(g); if (k === lv.ms || !lvLockFor(lvSf()) || !('mediaSession' in navigator)) return; lv.ms = k;
   navigator.mediaSession.metadata = new MediaMetadata({ title: lvBig(g, lv.sp.of) + (lv.P.tm && g.v ? ' · ' + kmh(g.v) + ' km/h' : ''), artist: lv.m.name, artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {} }
 function lvOpen(id){
   const { m, sp, R } = lvGet(id); if (!m || m.kind === 'test') return; stopRest(); stopOps();
@@ -1716,8 +1722,7 @@ function lvOpen(id){
     .catch(() => { if (lv.st === 'ready') { lv.ready = null; lvDraw(1); } });
 }
 const lvFresh = h => h && h.at > 60 && Date.now() - h.ms < 6 * 36e5;
-function lvClose(){ cancelAnimationFrame(lv.raf); lv.st = ''; if (lv.el) { lv.swap = true; lv.el.pause(); lv.el.removeAttribute('src'); } if (lv.url) URL.revokeObjectURL(lv.url); lv.url = null; lv.P = null; keepAwake(false); $('#live').classList.remove('show');
-  try { if (navigator.audioSession) navigator.audioSession.type = AUDIO_MODES[settings.audioMode] || 'ambient'; } catch (e) {} }
+function lvClose(){ cancelAnimationFrame(lv.raf); lv.st = ''; const el = lv.el; lv.el = null; dropEl(el); if (lv.url) URL.revokeObjectURL(lv.url); lv.url = null; lv.P = null; keepAwake(false); $('#live').classList.remove('show'); sess(); }
 // the run is over, or stopped early: work out what was done
 function lvDone(){
   if (lv.st === 'done' || !lv.P) return; const P = lv.P, t = Math.min(lvNow(), P.total); lv.st = 'done'; cancelAnimationFrame(lv.raf); lv.swap = true; if (lv.el) lv.el.pause(); keepAwake(false);
@@ -1845,7 +1850,7 @@ document.addEventListener('click', e => {
   else if (k === 'go') lvLoad(0, true);
   else if (k === 'resume') lvLoad(lv.back, true);
   else if (k === 'fresh' || k === 'back') { store.set('cf_live', null); ML = null; const id = lv.id; lvClose(); mlKeep(); lvOpen(id); }
-  else if (k === 'pause') lvPause(); else if (k === 'play') { if (lv.el.error || !lv.el.currentSrc) lvLoad(lvNow(), true); else lvPlay(); lvWord('lv.back'); }
+  else if (k === 'pause') lvPause(); else if (k === 'play') { if (lv.el.error || !lv.el.mix && !lv.el.currentSrc) lvLoad(lvNow(), true); else lvPlay(); lvWord('lv.back'); }
   else if (k === 'catch') { const t = lvNow() + (Date.now() - lv.gap) / 1000; if (t >= lv.P.total) { lv.off = lv.P.total; lv.swap = true; lvDone(); } else lvLoad(t, true); }
   else if (k === 'skip') lvSkip(); else if (k === 'sp') lvSpeed(Number(v));
   else if (k === 'stop') { if (lv.stop) { lv.stop = 0; lvDone(); if (lv.res.s >= 120) lvWord(lv.res.s >= RUN_MIN_S && lvGrade() === 'below' ? 'gr.below' : 'lv.stop'); } else { lv.stop = 1; lvCtl(lvSeg(lvNow())); setTimeout(() => { if (lv.stop && lv.P && lv.st !== 'done') { lv.stop = 0; lvCtl(lvSeg(lvNow())); } }, 4000); } }
@@ -3489,15 +3494,68 @@ function confirmBox(title, body, okLabel, cb){
 /* ================= audio ================= */
 let actx = null;
 const AUDIO_MODES = { mix: 'ambient', pause: 'playback' };
+// a live mission and the bleep test have their own switch; everything else follows Settings
+const sessWant = () => lv.P && (lv.st === 'run' || lv.st === 'pause') ? (lvLockFor(lvSf()) ? 'playback' : 'ambient') : bt.running ? (bt.lock ? 'playback' : 'ambient') : AUDIO_MODES[settings.audioMode] || 'ambient';
+function sess(){ try { if (navigator.audioSession) navigator.audioSession.type = sessWant(); } catch (e) {} }
+// cue volume, then a limiter so a loud setting never distorts
+function soundOut(a){
+  const g = a.createGain(), lim = a.createDynamicsCompressor(); g.gain.value = cueVol();
+  lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
+  g.connect(lim).connect(a.destination); return (a.__out = g);
+}
+/* ---------- Playing over music ----------
+   iPhone treats a web app's media player like a music app: starting it stops whatever else is playing, and the mix setting doesn't change that.
+   The audio engine, which the rep counter uses, may play on top. So "mix with music" feeds a track through the engine instead, decoded a few
+   seconds at a time. It has the parts of <audio> the app needs: play, pause, currentTime, and the playing, timeupdate, pause and ended events. */
+function mixTrack(b, ctx){
+  const L = {}, fire = k => (L[k] || []).forEach(f => f()), at = [], RATE = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+  let p = b[0] === 73 ? 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]) : 0, sr = 24000, skip = 0;      // past the name tag, then where every frame starts
+  while (p + 4 < b.length && b[p] === 255 && b[p + 1] >= 224) {
+    sr = [22050, 24000, 16000][b[p + 2] >> 2 & 3]; const n = Math.floor(72000 * RATE[b[p + 2] >> 4] / sr) + (b[p + 2] >> 1 & 1);
+    if (!at.length && !skip && b[p + 14] === 110 && b[p + 15] === 102) skip = b[p + 133] === 76 ? ((b[p + 154] << 4 | b[p + 155] >> 4) + 529) / sr : 1e-9;      // the info frame is silent, and says how much lead-in to drop
+    else at.push(p);
+    p += n;
+  }
+  at.push(Math.min(p, b.length));
+  const F = 576 / sr, N = Math.round(8 / F), end = (at.length - 1) * F - skip, tag = mp3Head(0).subarray(0, 45);
+  let pos = 0, c0 = 0, w0 = 0, on = false, next = 0, srcs = [], tm = 0, gen = 0, busy = 0;
+  const now = () => on && c0 ? Math.min(end, pos + Math.max(0, ctx.currentTime - c0)) : pos;
+  const halt = () => { pos = now(); on = false; c0 = 0; gen++; clearInterval(tm); srcs.forEach(x => { x.onended = null; try { x.stop(); } catch (e) {} }); srcs = []; T.paused = true; };
+  const lost = sec => { halt(); T.error = 'lost'; T.lostAt = Date.now() - Math.max(0, sec || 0) * 1000; fire('pause'); };      // a call, or the screen locked: the engine has stopped
+  async function feed(my){
+    if (busy === my) return; busy = my;
+    try { while (my === gen && next * N < at.length - 1 && next * N * F - skip < now() + 24) {
+      const k = next++, a = Math.max(0, k * N - 6), z = Math.min(at.length - 1, (k + 1) * N + 4), o = new Uint8Array(45 + at[z] - at[a]); o.set(tag); o.set(b.subarray(at[a], at[z]), 45);      // a few frames either side, so the joins are clean
+      const buf = await new Promise((res, rej) => ctx.decodeAudioData(o.buffer, res, rej)); if (my !== gen) return;
+      const t = k * N * F - skip, part = Math.max(0, pos - t); if (!c0) { c0 = ctx.currentTime + 0.08; w0 = Date.now() + 80; fire('playing'); }
+      let when = c0 + t + part - pos, off = (k * N - a) * F + part, dur = N * F - part; const late = ctx.currentTime - when; if (late > 0) { when += late; off += late; dur -= late; } if (dur <= 0) continue;
+      const x = ctx.createBufferSource(); x.buffer = buf; x.connect(ctx.__out); x.start(Math.max(0, when), off, dur); srcs.push(x); x.onended = () => { srcs = srcs.filter(y => y !== x); };
+    } } finally { if (busy === my) busy = 0; }
+  }
+  const tick = () => { if (!on || !c0) return; const gone = (Date.now() - w0) / 1000 - (ctx.currentTime - c0); if (ctx.state !== 'running' || gone > 2) return lost(gone);
+    if (now() >= end - 0.05) { halt(); T.ended = true; fire('ended'); return; } feed(gen).catch(() => lost(0)); fire('timeupdate'); };
+  const T = { mix: true, paused: true, ended: false, error: null, lostAt: 0, addEventListener: (k, f) => { (L[k] = L[k] || []).push(f); },
+    get ctx(){ return ctx; }, get currentTime(){ return now(); }, set currentTime(v){ const was = on; if (was) halt(); pos = Math.max(0, Math.min(end, v)); T.ended = false; if (was) T.play().catch(() => {}); },
+    play(){
+      if (on) return Promise.resolve(); on = true; T.paused = false; T.error = null; c0 = 0; const my = ++gen; next = Math.floor((pos + skip) / (N * F));
+      if (ctx && ctx.state !== 'running') { ctx.onstatechange = null; try { ctx.close(); } catch (e) {} ctx = null; }       // an engine that was stopped can come back silent, so start a new one
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (!ctx.__out) soundOut(ctx);
+      if (!ctx.__hum) { const o = ctx.createOscillator(), q = ctx.createGain(); o.frequency.value = 30; q.gain.value = 0.0004; o.connect(q).connect(ctx.destination); o.start(); ctx.__hum = o; }      // far too quiet to hear; keeps the engine awake between calls
+      ctx.onstatechange = () => { if (on && c0 && ctx.state !== 'running') lost(0); }; clearInterval(tm); tm = setInterval(tick, 500);
+      const up = ctx.state === 'running' ? Promise.resolve() : ctx.resume();
+      return Promise.race([up, new Promise((_, rej) => setTimeout(() => rej(new Error('blocked')), 2500))]).then(() => feed(my)).catch(e => { if (my === gen) { halt(); T.error = 'blocked'; throw e; } });
+    },
+    pause(){ if (on) halt(); }, take(){ halt(); const c = ctx; if (c) c.onstatechange = null; ctx = null; return c && c.state === 'running' ? c : null; },
+    close(){ halt(); if (ctx) { ctx.onstatechange = null; try { ctx.close(); } catch (e) {} } ctx = null; } };
+  return T;
+}
+// lets go of a media player completely. One that has played keeps hold of the phone's sound, and would stop music later on
+function dropEl(el){ if (!el) return; if (el.mix) return el.close(); el.pause(); el.removeAttribute('src'); el.load(); }
 function audio(){
   if (actx && actx.state === 'closed') { actx = null; voice.loading = null; }
   if (!actx) {
-    try { if (navigator.audioSession) navigator.audioSession.type = AUDIO_MODES[settings.audioMode] || 'ambient'; } catch (e) {}
-    actx = new (window.AudioContext || window.webkitAudioContext)();
-    const g = actx.createGain(); g.gain.value = cueVol();
-    const lim = actx.createDynamicsCompressor();
-    lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
-    g.connect(lim).connect(actx.destination); actx.__out = g;
+    sess();
+    actx = new (window.AudioContext || window.webkitAudioContext)(); soundOut(actx);
     loadVoice();
   }
   // iPhone can leave the clock 'suspended' or 'interrupted' (calls, notifications, switching apps)
@@ -3780,9 +3838,9 @@ function cadStop(){
   keepAwake(false); cadUI();
 }
 /* ================= bleep test (one generated audio track) ================= */
-// The whole test is a single audio file, so it keeps playing with the screen locked (in lock mode).
+// The whole test is a single audio file, so it keeps playing with the screen locked (in lock mode), or goes over your music (in mix mode).
 // Level and shuttle are worked out from where the track is up to.
-const bt = { el: null, url: null, J: null, running: false, adj: 0, lock: false, loading: null };
+const bt = { el: null, url: null, b: null, J: null, running: false, adj: 0, lock: false, loading: null };
 function overlayMode(m){
   const b = m === 'bleep';
   $('#cadPreset').style.display = b ? 'none' : ''; $('#btLock').style.display = b ? '' : 'none'; $('#cadGoal').classList.toggle('hide', b);
@@ -3790,14 +3848,19 @@ function overlayMode(m){
 }
 function btLoad(){
   if (bt.loading) return bt.loading;
-  bt.loading = Promise.all([fetch(aud('bleep.json')).then(r => r.json()), fetch(aud('bleep.mp3')).then(r => r.blob())])
-    .then(([J, blob]) => {
-      bt.J = J; bt.url = URL.createObjectURL(blob);
-      bt.el = new Audio(); bt.el.setAttribute('playsinline', ''); bt.el.preload = 'auto'; bt.el.src = bt.url;
-      bt.el.addEventListener('ended', () => { bt.running = false; keepAwake(false); btDraw(); $('#cadStart').textContent = 'Start'; });
-    }).catch(e => { bt.loading = null; throw e; });
+  bt.loading = Promise.all([fetch(aud('bleep.json')).then(r => r.json()), fetch(aud('bleep.mp3')).then(r => r.arrayBuffer())])
+    .then(([J, ab]) => { bt.J = J; bt.b = new Uint8Array(ab); }).catch(e => { bt.loading = null; throw e; });
   return bt.loading;
 }
+// gets the right player ready, t seconds in
+function btPick(t){
+  btDrop(); const el = bt.el = bt.lock ? new Audio() : mixTrack(bt.b), stop = (phase, label) => { bt.running = false; keepAwake(false); btDraw(); $('#cadStart').textContent = label; if (phase) $('#cadPhase').textContent = phase; };
+  if (bt.lock) { el.setAttribute('playsinline', ''); el.preload = 'auto'; el.src = bt.url = URL.createObjectURL(new Blob([bt.b], { type: 'audio/mpeg' })); if (t) el.addEventListener('loadedmetadata', () => { el.currentTime = t; }, { once: true }); }
+  else if (t) el.currentTime = t;
+  el.addEventListener('ended', () => { if (bt.el === el) stop('', 'Start'); });
+  el.addEventListener('pause', () => { if (bt.el === el && bt.running && !el.ended) stop('PAUSED', 'Resume'); });      // a call, or the screen locked
+}
+function btDrop(){ const el = bt.el; bt.el = null; dropEl(el); if (bt.url) URL.revokeObjectURL(bt.url); bt.url = null; }
 function btLockLabel(){ $('#btLock').textContent = bt.lock ? '🔒 Screen can lock' : '♪ Mix with music'; }
 function bleepOpen(){
   stopRest(); cadStop(); overlayMode('bleep');
@@ -3807,19 +3870,18 @@ function bleepOpen(){
   $('#cadTarget').textContent = 'Set two markers 20 m apart'; $('#cadStart').textContent = 'Start'; $('#cadLog').textContent = 'Stop & log';
   $('#cadBar').style.width = '0';
   $('#cad').classList.add('show');
-  btLoad().then(() => { if (cad.mode === 'bleep' && !bt.running) { $('#cadPhase').textContent = 'READY'; btDraw(); } })
+  btLoad().then(() => { if (cad.mode === 'bleep' && !bt.running) { btPick(0); $('#cadPhase').textContent = 'READY'; btDraw(); } })
     .catch(() => { $('#cadPhase').textContent = 'OFFLINE'; toast('Could not load the test audio. Open the app with signal once.', true); });
 }
-function btSession(){ try { if (navigator.audioSession) navigator.audioSession.type = bt.lock ? 'playback' : (AUDIO_MODES[settings.audioMode] || 'ambient'); } catch (e) {} }
 function bleepStart(){
   if (!bt.el) return toast('Test audio still loading…');
-  if (bt.running) { bt.el.pause(); bt.running = false; keepAwake(false); $('#cadStart').textContent = 'Resume'; $('#cadPhase').textContent = 'PAUSED'; return; }
+  if (bt.running) { bt.running = false; bt.el.pause(); keepAwake(false); $('#cadStart').textContent = 'Resume'; $('#cadPhase').textContent = 'PAUSED'; return; }
   resetAudio();                         // free the metronome's audio so the track has the session to itself
-  btSession();
-  const p = bt.el.play();               // called straight from the tap, as iPhone requires
-  if (p && p.catch) p.catch(e => { bt.running = false; toast('iPhone blocked the sound. Tap Start again.', true); $('#cadStart').textContent = 'Start'; });
-  bt.running = true; keepAwake(true); $('#cadStart').textContent = 'Pause';
-  try { if ('mediaSession' in navigator) {
+  if (bt.el.error) btPick(bt.el.currentTime);
+  bt.running = true; sess(); const el = bt.el, p = el.play();               // called straight from the tap, as iPhone requires
+  if (p && p.catch) p.catch(e => { if (bt.el !== el || e && e.name === 'AbortError') return; bt.running = false; toast('iPhone blocked the sound. Tap Start again.', true); $('#cadStart').textContent = 'Start'; });
+  keepAwake(true); $('#cadStart').textContent = 'Pause';
+  if (bt.lock) try { if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: 'Bleep test', artist: 'Commando Fit', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('pause', () => { if (bt.running) bleepStart(); });
     navigator.mediaSession.setActionHandler('play', () => { if (!bt.running) bleepStart(); });
@@ -3855,8 +3917,7 @@ function btDraw(){
   $('#cadFor').textContent = sc ? 'Score so far: ' + sc + (bt.adj ? ' (adjusted ' + (bt.adj > 0 ? '+' : '') + bt.adj + ')' : '') : 'Bleep test · 20 m shuttles';
 }
 function bleepClose(){
-  if (bt.el) { bt.el.pause(); bt.el.currentTime = 0; }
-  bt.running = false; keepAwake(false); try { if (navigator.audioSession) navigator.audioSession.type = AUDIO_MODES[settings.audioMode] || 'ambient'; } catch (e) {}
+  bt.running = false; btDrop(); keepAwake(false); sess();
   cad.mode = 'free'; overlayMode('cad'); $('#cad').classList.remove('show');
 }
 function bleepLog(){
@@ -3967,7 +4028,7 @@ document.addEventListener('click', e => {
     case 'cad-log': if (cad.mode === 'bleep') bleepLog(); else cadLog(); break;
     case 'cad-rep': if (cad.mode === 'bleep') { bt.adj += Number(v); btDraw(); break; } cad.reps = Math.max(0, cad.reps + Number(v)); cadUI(); break;
     case 'bt-lock': bt.lock = !bt.lock; settings.btLock = bt.lock; saveSettings(); btLockLabel();
-      if (bt.running) btSession();
+      if (bt.el) { const was = bt.running, t = bt.el.currentTime; if (was) bleepStart(); btPick(t); if (was) bleepStart(); btDraw(); }
       toast(bt.lock ? 'Keeps going with the screen locked. Your music will pause.' : 'Plays over your music. Keep the screen on.'); break;
     case 'bleep-open': bleepOpen(); break;
     case 'final-go': closeModal(); bleepOpen(); break;
